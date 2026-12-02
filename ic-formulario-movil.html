@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="1">
+<meta name="version" content="2">
 <meta name="theme-color" content="#E31E24">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -53,6 +53,7 @@
   .acc{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
   .acc button{ border:0; background:var(--papel); border-radius:16px; padding:14px 12px; text-align:left; box-shadow:var(--sombra); cursor:pointer; font:inherit; color:inherit; display:flex; flex-direction:column; gap:6px; min-height:96px; }
   .acc button:active{ transform:scale(.98); }
+  .acc button:last-child:nth-child(odd){ grid-column:1 / -1; min-height:0; }
   .acc .ic{ width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-size:19px; background:var(--rosa); }
   .acc b{ font-size:15px; font-weight:800; }
   .acc span.s{ font-size:12px; color:var(--gris); font-weight:600; }
@@ -137,28 +138,12 @@
   .btn.mini{ font-size:13px; padding:8px 12px; }
   .fila-b{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
 
-  /* ---------- proyecto ---------- */
-  .prog{ background:var(--papel); border-radius:18px; box-shadow:var(--sombra); padding:16px; display:flex; align-items:center; gap:14px; }
-  .anillo{ flex:none; width:74px; height:74px; border-radius:50%; display:grid; place-items:center; background:conic-gradient(var(--rojo) calc(var(--p)*1%), var(--linea) 0); }
-  .anillo span{ width:58px; height:58px; border-radius:50%; background:#fff; display:grid; place-items:center; font-weight:900; font-size:17px; }
-  .prog b{ font-size:16px; }
-  .prog p{ margin:2px 0 0; font-size:13px; color:var(--gris); }
-  .bloq{ background:var(--papel); border-radius:16px; box-shadow:var(--sombra); margin-top:10px; overflow:hidden; }
-  .bloq > summary{ list-style:none; cursor:pointer; padding:13px 14px; display:flex; align-items:center; gap:10px; }
-  .bloq > summary::-webkit-details-marker{ display:none; }
-  .bloq .nu{ flex:none; width:30px; height:30px; border-radius:10px; background:var(--rojo); color:#fff; font-weight:900; display:grid; place-items:center; font-size:14px; }
-  .bloq .nm{ flex:1; font-weight:800; }
-  .bloq .ct{ font-size:12px; font-weight:800; color:var(--gris); background:var(--humo); padding:3px 8px; border-radius:99px; }
-  .bloq .ct.ok{ background:var(--verde-cl); color:var(--verde); }
-  .bloq .cu{ padding:0 14px 12px; }
-  .bloq .que{ font-size:13.5px; color:var(--gris); margin:0 0 6px; }
-  .chk{ display:flex; gap:11px; align-items:flex-start; padding:9px 0; border-top:1px solid var(--linea); cursor:pointer; font-size:14.5px; }
-  .chk input{ flex:none; appearance:none; -webkit-appearance:none; width:22px; height:22px; border-radius:7px; border:2px solid #C5C5CC; margin:1px 0 0; display:grid; place-items:center; cursor:pointer; background:#fff; }
-  .chk input:checked{ background:var(--verde); border-color:var(--verde); }
-  .chk input:checked::after{ content:""; width:6px; height:11px; border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg) translate(-1px,-1px); }
-  .chk input:checked + span{ color:var(--gris); text-decoration:line-through; text-decoration-color:#B0B0B8; }
-  .alerta{ background:var(--rosa); border-radius:14px; padding:12px 14px; font-size:14px; margin-top:12px; color:#7A0E12; }
-  .alerta b{ color:var(--rojo-osc); }
+  /* ---------- teoría y desarrollo ---------- */
+  .te, .dv{ margin-top:12px; font-size:14px; }
+  .te h4, .dv h4{ margin:0 0 4px; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--rojo); }
+  .te p{ margin:0 0 7px; }
+  .dv ol{ margin:0; padding-left:20px; }
+  .dv li{ padding:2px 0; }
 
   /* ---------- QR ---------- */
   .qrc{ background:var(--papel); border-radius:22px; box-shadow:var(--sombra); padding:22px 18px; text-align:center; }
@@ -175,7 +160,7 @@
   .pasos-i b.n{ flex:none; color:var(--rojo); }
 
   /* ---------- barra inferior ---------- */
-  .nav{ position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:520px; z-index:30; background:rgba(255,255,255,.96); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid var(--linea); display:grid; grid-template-columns:repeat(5,1fr); padding:6px 4px calc(6px + var(--safe-b)); }
+  .nav{ position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:520px; z-index:30; background:rgba(255,255,255,.96); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid var(--linea); display:grid; grid-template-columns:repeat(4,1fr); padding:6px 4px calc(6px + var(--safe-b)); }
   .nav button{ border:0; background:none; font:inherit; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11px; font-weight:800; color:#8A8A92; cursor:pointer; padding:4px 0; border-radius:12px; }
   .nav button .i{ font-size:20px; line-height:1; width:46px; height:28px; display:grid; place-items:center; border-radius:99px; transition:background .15s; filter:grayscale(1); opacity:.75; }
   .nav button.on{ color:var(--rojo); }
@@ -199,7 +184,7 @@
     <div class="lg"><img src="marca/logo-tj.png" alt="Thomas Jefferson"></div>
     <div class="tx">
       <h1>Formulario de Investigación Cuantitativa</h1>
-      <p>Fórmulas · calculadoras · trabajo final</p>
+      <p>Fórmulas · teoría · calculadoras</p>
     </div>
     <button class="ib" id="btnCompartir" type="button" aria-label="Compartir">&#10150;</button>
   </header>
@@ -208,41 +193,40 @@
   <section class="vista" id="v-inicio">
     <div class="hero">
       <div class="cnt">
-        <span class="et">Tu bolsillo de fórmulas</span>
-        <h3>Todo lo que necesitas para tu trabajo final</h3>
-        <p>Fórmulas, funciones de Excel, criterios de decisión y calculadoras, en tu celular.</p>
+        <span class="et">Tu formulario de consulta</span>
+        <h3>Fórmulas con su teoría y desarrollo</h3>
+        <p>Cada fórmula explicada, deducida paso a paso y con su función de Excel.</p>
       </div>
       <img class="pj" src="personajes/tj-docente-presenta.webp" alt="" onerror="this.remove()">
     </div>
 
     <div class="acc">
-      <button type="button" data-ir="formulas"><span class="ic">&#8721;</span><b>Fórmulas</b><span class="s">Muestra, χ², T2B, t, NPS…</span></button>
+      <button type="button" data-ir="formulas"><span class="ic">&#8721;</span><b>Fórmulas</b><span class="s">Muestra, χ², t, r, NPS…</span></button>
       <button type="button" data-ir="calcular"><span class="ic">&#129518;</span><b>Calculadoras</b><span class="s">Pon tus datos y listo</span></button>
-      <button type="button" data-ir="proyecto"><span class="ic">&#9989;</span><b>Trabajo final</b><span class="s">Lista de control paso a paso</span></button>
       <button type="button" data-ir="qr"><span class="ic">&#9638;</span><b>Código QR</b><span class="s">Compártelo con tu grupo</span></button>
     </div>
 
-    <div class="rot">La ruta del proyecto</div>
+    <div class="rot">¿Qué fórmula uso?</div>
     <div class="ruta">
-      <div class="pa"><span class="nu">1</span><div><b>Problemática</b><span>Los cinco pilares y la pregunta de investigación.</span></div></div>
-      <div class="pa"><span class="nu">2</span><div><b>Objetivos</b><span>General y específicos; cada específico es una dimensión.</span></div></div>
-      <div class="pa"><span class="nu">3</span><div><b>Muestra y cuestionario</b><span>Tamaño de muestra, técnica y preguntas por bloques.</span></div></div>
-      <div class="pa"><span class="nu">4</span><div><b>Base de datos</b><span>Codificar: una fila por encuestado, una columna por variable.</span></div></div>
-      <div class="pa"><span class="nu">5</span><div><b>Tablas y pruebas</b><span>Frecuencias, T2B, cruces, χ², prueba t, NPS.</span></div></div>
-      <div class="pa"><span class="nu">6</span><div><b>Informe y conclusión</b><span>Ficha técnica, hallazgos, conclusión y recomendación.</span></div></div>
+      <div class="pa"><span class="nu">1</span><div><b>¿Cuántos debo encuestar?</b><span>Tamaño de muestra (proporción o media) y corrección finita.</span></div></div>
+      <div class="pa"><span class="nu">2</span><div><b>Resumir una variable</b><span>Frecuencias, media, mediana, desviación o CV según el nivel de medición.</span></div></div>
+      <div class="pa"><span class="nu">3</span><div><b>Estimar un valor de la población</b><span>Intervalo de confianza y margen de error.</span></div></div>
+      <div class="pa"><span class="nu">4</span><div><b>Comparar con una norma</b><span>Prueba Z (proporción) o prueba t (media).</span></div></div>
+      <div class="pa"><span class="nu">5</span><div><b>Comparar dos grupos</b><span>Categorías: ji-cuadrada. Promedios: prueba t (independiente o pareada).</span></div></div>
+      <div class="pa"><span class="nu">6</span><div><b>Relacionar dos variables</b><span>Categóricas: χ² y V de Cramér. Numéricas: correlación y regresión.</span></div></div>
     </div>
 
     <div class="rot">Las 3 reglas de oro</div>
     <div class="ruta">
-      <div class="pa"><span class="nu">α</span><div><b>p &lt; 0,05 → diferencia real</b><span>Se rechaza H0. Si p ≥ 0,05 «puede ser casualidad» (no se demuestra H0).</span></div></div>
-      <div class="pa"><span class="nu">%</span><div><b>Para comparar grupos, % de columna</b><span>Cada grupo suma 100 %. Una diferencia de 10 puntos o más vale la pena contarla.</span></div></div>
+      <div class="pa"><span class="nu">α</span><div><b>p &lt; 0,05 → diferencia real</b><span>Se rechaza H0. Si p ≥ 0,05 no hay pruebas suficientes (no se demuestra H0).</span></div></div>
+      <div class="pa"><span class="nu">%</span><div><b>Para comparar grupos, % de columna</b><span>Cada grupo suma 100 %. Compara siempre sobre la misma base.</span></div></div>
       <div class="pa"><span class="nu">&#10148;</span><div><b>Dato → lectura → implicancia</b><span>Sin la lectura, la tabla es solo un número.</span></div></div>
     </div>
   </section>
 
   <!-- ================= FÓRMULAS ================= -->
   <section class="vista" id="v-formulas" hidden>
-    <h2 class="tv">Fórmulas<small>Toca una tarjeta para ver variables, Excel y ejemplo</small></h2>
+    <h2 class="tv">Fórmulas<small>Toca una tarjeta: teoría, desarrollo, Excel y ejemplo</small></h2>
     <div class="busca">
       <input id="buscar" type="search" placeholder="Buscar: muestra, ji, NPS, promedio…" autocomplete="off">
       <div class="chips" id="chips"></div>
@@ -331,7 +315,7 @@
     <!-- Prueba t -->
     <div class="calc" data-calc="tt" hidden>
       <h3>Prueba t: comparar dos medias</h3>
-      <p class="sub">Para dos grupos o dos recetas: t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂).</p>
+      <p class="sub">Para comparar dos grupos: t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂).</p>
       <div class="campos">
         <div class="campo"><label>Media 1</label><input id="tt-m1" type="number" inputmode="decimal" value="5.9"></div>
         <div class="campo"><label>Media 2</label><input id="tt-m2" type="number" inputmode="decimal" value="5.4"></div>
@@ -358,18 +342,6 @@
     </div>
   </section>
 
-  <!-- ================= PROYECTO ================= -->
-  <section class="vista" id="v-proyecto" hidden>
-    <h2 class="tv">Trabajo final<small>Marca lo que ya tienes: se guarda en tu celular</small></h2>
-    <div class="prog">
-      <div class="anillo" id="anillo" style="--p:0"><span id="pct">0 %</span></div>
-      <div><b id="progT">Empecemos</b><p id="progS">0 de 0 puntos listos</p></div>
-    </div>
-    <div id="checklist"></div>
-    <div class="alerta"><b>Errores que bajan nota:</b> dos preguntas en una · opciones que se cruzan (1 a 3 / 3 a 5) · preguntas que inducen · faltan «Otro» o «No sabe» · decir «causa» cuando solo hay relación · decir «demostramos H0» cuando p ≥ 0,05 · tablas sin lectura.</div>
-    <div class="fila-b"><button class="btn sec mini" id="btnReset" type="button">Borrar mis marcas</button></div>
-  </section>
-
   <!-- ================= QR ================= -->
   <section class="vista" id="v-qr" hidden>
     <h2 class="tv">Código QR<small>Escanéalo y tendrás el formulario en tu celular</small></h2>
@@ -392,14 +364,13 @@
     </div>
   </section>
 
-  <p class="pie">Thomas Jefferson · Investigación Cuantitativa · Casos con datos ficticios de clase (Quinua Fresh)</p>
+  <p class="pie">Thomas Jefferson · Investigación Cuantitativa · Formulario de consulta</p>
 </div>
 
 <nav class="nav" id="nav">
   <button type="button" data-v="inicio" class="on"><span class="i">&#127968;</span>Inicio</button>
   <button type="button" data-v="formulas"><span class="i">&#8721;</span>Fórmulas</button>
   <button type="button" data-v="calcular"><span class="i">&#129518;</span>Calcular</button>
-  <button type="button" data-v="proyecto"><span class="i">&#9989;</span>Proyecto</button>
   <button type="button" data-v="qr"><span class="i">&#9638;</span>QR</button>
 </nav>
 <div class="toast" id="toast"></div>
@@ -409,7 +380,6 @@
 'use strict';
 var $=function(id){ return document.getElementById(id); };
 var qq=function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
-var LS='ic_formulario_movil_v1';
 var URL_APP='https://eduardoaeges.github.io/cursos_edu/ic-formulario-movil.html';
 
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -422,114 +392,248 @@ function FR(a,b){ return '<span class="fr"><span>'+a+'</span><span>'+b+'</span><
 function RZ(a){ return '√<span class="rz">'+a+'</span>'; }
 
 /* ================= FÓRMULAS ================= */
-var CAT=['Todo','Muestreo','Descriptiva','Inferencia','Marketing','Excel'];
+var CAT=['Todo','Muestreo','Descriptiva','Inferencia','Relación','Indicadores'];
 var F=[
+/* ---------------- MUESTREO ---------------- */
+ { c:'Muestreo', t:'Población, muestra, parámetro y estadístico', k:'poblacion muestra parametro estadistico universo marco muestral',
+   fx:'Parámetro (población) ⟷ Estadístico (muestra)',
+   th:['Medida','Población (parámetro)','Muestra (estadístico)'],
+   tb:[['Tamaño','N','n'],['Media','μ','x̄'],['Desviación estándar','σ','s'],['Proporción','P','p̂'],['Correlación','ρ','r']],
+   te:'<h4>Teoría</h4><p>La <b>población</b> (universo) es el conjunto completo que interesa estudiar; la <b>muestra</b> es la parte que realmente se mide. Casi nunca se conoce el parámetro, así que se <b>estima</b> con el estadístico de la muestra y se acompaña de un margen de error.</p><p>Una muestra sirve solo si es <b>representativa</b>: cada elemento de la población debe tener una probabilidad conocida de ser elegido (muestreo probabilístico). Sin eso, el margen de error no tiene sentido estadístico.</p>',
+   tip:'Letras griegas = población (se desconoce). Letras latinas = muestra (se calcula).' },
  { c:'Muestreo', t:'Tamaño de muestra para una proporción', k:'n muestra proporcion z p q error',
    fx:'n<sub>0</sub> = '+FR('Z<sup>2</sup> · p · q','E<sup>2</sup>'),
-   v:[['n₀','tamaño de muestra (población grande o desconocida)'],['Z','valor de confianza: 1,645 (90 %) · 1,96 (95 %) · 2,576 (99 %)'],['p','proporción esperada; si no se sabe, 0,5'],['q','1 − p'],['E','error máximo aceptado, en decimal (5 % = 0,05)']],
+   v:[['n₀','tamaño de muestra (población grande o desconocida)'],['Z','valor crítico de la confianza: 1,645 (90 %) · 1,96 (95 %) · 2,576 (99 %)'],['p','proporción esperada del fenómeno; sin información previa, 0,5'],['q','1 − p'],['E','error máximo aceptado, en decimal (5 % = 0,05)']],
+   te:'<h4>Teoría</h4><p>Por el <b>teorema central del límite</b>, la proporción de la muestra p̂ se distribuye casi normal con media P y error estándar √(p·q/n). Con una confianza dada, p̂ no se aleja de P más de Z veces ese error estándar.</p><p>El producto p·q es máximo cuando p = 0,5 (0,25). Por eso, si no se sabe nada, se usa 0,5: es el caso que exige la muestra más grande y, por tanto, el más seguro.</p>',
+   dv:['Se exige que el error no pase de E:  <b>E = Z · √(p·q / n)</b>','Se eleva al cuadrado:  E² = Z²·p·q / n','Se despeja n:  <b>n = Z²·p·q / E²</b>','Se redondea siempre <b>hacia arriba</b> (nunca se encuesta una fracción).'],
    xl:'=REDONDEAR.MAS((1,96^2*0,5*0,5)/0,05^2;0)',
    ej:'Z = 1,96, p = q = 0,5, E = 0,05 → 3,8416 × 0,25 ÷ 0,0025 = 384,16 → n = 385.',
-   tip:'Siempre se <b>redondea hacia arriba</b>. Es la fórmula más usada en el trabajo final.' },
- { c:'Muestreo', t:'Corrección por población finita', k:'n finita poblacion N correccion',
+   tip:'Reducir el error a la mitad <b>cuadruplica</b> la muestra, porque E está al cuadrado.' },
+ { c:'Muestreo', t:'Corrección por población finita', k:'n finita poblacion N correccion fraccion muestreo',
    fx:'n = '+FR('n<sub>0</sub>','1 + '+FR('n<sub>0</sub> − 1','N')),
    v:[['n','muestra final ajustada'],['n₀','muestra calculada con la fórmula anterior'],['N','tamaño de la población conocida']],
-   xl:'=REDONDEAR.MAS(B1/(1+(B1-1)/B2);0)',
-   ej:'n₀ = 385 y N = 2 000 → 385 ÷ (1 + 384/2 000) = 323.',
-   tip:'Úsala cuando <b>conoces N</b> (por ejemplo, clientes registrados de una tienda).' },
- { c:'Muestreo', t:'Tamaño de muestra para una media', k:'n muestra media sigma varianza',
+   te:'<h4>Teoría</h4><p>La fórmula de n₀ supone una población muy grande. Cuando se muestrea una parte apreciable de una población pequeña, la información de cada encuestado se «repite» menos y el error real baja. Ese ajuste lo da el <b>factor de corrección finita</b> √((N − n)/(N − 1)).</p><p>Regla práctica: si n₀ es menos del 5 % de N, la corrección casi no cambia nada y se puede omitir.</p>',
+   dv:['Error con corrección:  E = Z·√(p·q/n) · √((N − n)/(N − 1))','Se despeja n y queda:  <b>n = n₀ / (1 + (n₀ − 1)/N)</b>','Se redondea hacia arriba.'],
+   xl:'=REDONDEAR.MAS(B1/(1+(B1-1)/B2);0)      (B1 = n₀ · B2 = N)',
+   ej:'n₀ = 385 y N = 2 000 → 385 ÷ (1 + 384/2 000) = 385 ÷ 1,192 = 323.' },
+ { c:'Muestreo', t:'Tamaño de muestra para una media', k:'n muestra media sigma varianza error',
    fx:'n = '+FR('Z<sup>2</sup> · σ<sup>2</sup>','E<sup>2</sup>'),
-   v:[['σ','desviación estándar esperada (de un piloto o estudio previo)'],['E','error aceptado en las mismas unidades (por ejemplo, S/ 0,50)']],
-   ej:'Z = 1,96, σ = S/ 4, E = S/ 0,50 → 3,8416 × 16 ÷ 0,25 = 245,9 → n = 246.' },
- { c:'Muestreo', t:'Margen de error (ficha técnica)', k:'margen error ficha tecnica e',
+   v:[['σ','desviación estándar esperada (de un piloto o de un estudio previo)'],['E','error aceptado, en las mismas unidades de la variable'],['Z','valor crítico de la confianza']],
+   te:'<h4>Teoría</h4><p>Se usa cuando lo que se estima es un <b>promedio</b> (gasto, tiempo, puntaje) y no un porcentaje. La media muestral tiene error estándar σ/√n; a mayor dispersión σ, hace falta más muestra para la misma precisión.</p><p>Como σ casi nunca se conoce, se estima con una <b>prueba piloto</b> de 20 a 30 casos o con un estudio previo.</p>',
+   dv:['Error de la media:  E = Z · σ / √n','Se despeja:  <b>n = Z²·σ² / E²</b>','Se redondea hacia arriba.'],
+   ej:'Z = 1,96, σ = 4, E = 0,5 → 3,8416 × 16 ÷ 0,25 = 245,9 → n = 246.' },
+ { c:'Muestreo', t:'Margen de error', k:'margen error ficha tecnica e precision',
    fx:'e = Z · '+RZ(FR('p · q','n')),
-   v:[['e','margen de error (±)'],['n','encuestas que lograste']],
+   v:[['e','margen de error (±)'],['n','encuestas válidas obtenidas'],['p','proporción observada; sin dato, 0,5']],
+   te:'<h4>Teoría</h4><p>Es la mitad del ancho del intervalo de confianza para una proporción, calculada con el peor caso (p = 0,5). Dice qué tan lejos puede estar el resultado de la muestra del valor real de la población, con la confianza elegida.</p><p>Es la misma fórmula del tamaño de muestra, leída al revés: aquí se conoce n y se obtiene E.</p>',
+   dv:['Se parte de  e = Z · √(p·q / n)','Se reemplazan Z, p, q y n.','Se expresa en puntos porcentuales: <b>± e × 100 %</b>'],
    xl:'=1,96*RAIZ(0,5*0,5/200)',
    ej:'n = 200, 95 % → 1,96 × √(0,25/200) = 0,0693 → ± 6,9 %.',
-   tip:'Va en la <b>ficha técnica</b> del informe junto al universo, muestra, confianza, método y fecha.' },
- { c:'Muestreo', t:'Muestreo sistemático', k:'sistematico k intervalo arranque',
+   tip:'Se reporta junto a la confianza: «margen de error ± 6,9 %, al 95 % de confianza».' },
+ { c:'Muestreo', t:'Muestreo sistemático', k:'sistematico k intervalo arranque salto',
    fx:'k = '+FR('N','n'),
-   v:[['k','intervalo: se elige 1 de cada k'],['Arranque','número al azar entre 1 y k']],
+   v:[['k','intervalo de selección: se toma 1 de cada k'],['Arranque','número al azar entre 1 y k'],['Selección','arranque, arranque + k, arranque + 2k, …']],
+   te:'<h4>Teoría</h4><p>Es probabilístico: solo el punto de partida es aleatorio y el resto sigue un patrón fijo. Es cómodo cuando existe una lista ordenada (registro de clientes, fichas, fila de personas).</p><p>Falla si la lista tiene un patrón periódico que coincide con k (por ejemplo, un día fijo de la semana), porque la muestra quedaría sesgada.</p>',
+   dv:['Calcular el salto:  <b>k = N / n</b> (se toma la parte entera).','Sortear el arranque entre 1 y k.','Sumar k repetidamente hasta completar n elementos.'],
    xl:'=ALEATORIO.ENTRE(1;k)',
-   ej:'N = 1 000, n = 200 → k = 5. Si el arranque es 3: 3, 8, 13, 18…' },
- { c:'Muestreo', t:'Muestreo estratificado proporcional', k:'estratificado estrato nh afijacion',
+   ej:'N = 1 000, n = 200 → k = 5. Si el arranque sale 3: 3, 8, 13, 18, 23…' },
+ { c:'Muestreo', t:'Muestreo estratificado proporcional', k:'estratificado estrato nh afijacion proporcional',
    fx:'n<sub>h</sub> = n · '+FR('N<sub>h</sub>','N'),
-   v:[['nₕ','encuestas en el estrato h'],['Nₕ','tamaño del estrato'],['N','población total']],
-   ej:'n = 200; distritos con 5 000, 3 000 y 2 000 personas → 100, 60 y 40 encuestas.',
-   tip:'Las encuestas de todos los estratos deben <b>sumar n</b>.' },
- { c:'Descriptiva', t:'Frecuencia relativa (%) y acumulada', k:'frecuencia porcentaje relativa acumulada tabla',
-   fx:'% = '+FR('f<sub>i</sub>','n')+' × 100',
-   v:[['fᵢ','casos de la categoría'],['n','base (total que respondió)'],['% acum.','suma de los % hasta esa fila (solo ordinal)']],
-   xl:'=B2/$B$6   ·   =SUMA(B2:B5)',
-   ej:'Semanal: 76 de 200 → 38 %. Diario 10 % + semanal 38 % = 48 % al menos una vez por semana.',
-   tip:'Siempre indica la <b>base</b>: «Base: 200 jóvenes que consumen quinua».' },
- { c:'Descriptiva', t:'Media, mediana, moda y desviación', k:'promedio media mediana moda desviacion estandar',
-   fx:'x̄ = '+FR('Σ x<sub>i</sub>','n'),
-   v:[['Media','promedio: escalas Likert y números (razón)'],['Mediana','el valor del medio; mejor si hay datos extremos'],['Moda','el valor más repetido (nominal)'],['s','desviación estándar: cuánto se alejan los datos de la media']],
-   xl:'=PROMEDIO(E2:E81)  =MEDIANA(E2:E81)  =MODA.UNO(B2:B81)  =DESVEST.M(E2:E81)',
-   ej:'80 precios que suman S/ 372 → media = S/ 4,65.' },
- { c:'Descriptiva', t:'Qué se calcula con cada nivel de medición', k:'nominal ordinal intervalo razon likert nivel medicion escala',
-   fx:'Nivel → medida',
-   tb:[['Nominal','categorías sin orden','frecuencias, %, moda'],['Ordinal','categorías con orden','%, % acumulado, mediana'],['Intervalo (Likert)','puntajes 1 a 5','media y T2B'],['Razón','cero real: S/, años','media, mediana, mín, máx']],
-   th:['Nivel','Qué es','Qué calcular'] },
- { c:'Descriptiva', t:'% de columna en una tabla cruzada', k:'tabla cruzada contingencia porcentaje columna comparar grupos segmentar',
+   v:[['nₕ','encuestas que corresponden al estrato h'],['Nₕ','tamaño del estrato h'],['N','población total (ΣNₕ)'],['n','muestra total']],
+   te:'<h4>Teoría</h4><p>La población se divide en <b>estratos</b> homogéneos por dentro y distintos entre sí (zona, edad, nivel socioeconómico) y se muestrea cada uno. Así se garantiza que todos los grupos estén representados y la estimación es más precisa que con un muestreo simple.</p><p>En la <b>afijación proporcional</b>, cada estrato recibe encuestas en la misma proporción que su peso en la población.</p>',
+   dv:['Peso del estrato:  Wₕ = Nₕ / N','Encuestas del estrato:  <b>nₕ = n · Wₕ</b>','Comprobar que  Σnₕ = n  (ajustar redondeos).'],
+   ej:'n = 200; estratos de 5 000, 3 000 y 2 000 personas (N = 10 000) → 100, 60 y 40 encuestas.' },
+ { c:'Muestreo', t:'Afijación óptima (Neyman)', k:'neyman optima afijacion estrato desviacion',
+   fx:'n<sub>h</sub> = n · '+FR('N<sub>h</sub> · σ<sub>h</sub>','Σ N<sub>k</sub> · σ<sub>k</sub>'),
+   v:[['σₕ','desviación estándar de la variable dentro del estrato h'],['Σ Nₖσₖ','suma de Nₖ·σₖ de todos los estratos']],
+   te:'<h4>Teoría</h4><p>Mejora la proporcional: asigna <b>más encuestas a los estratos más grandes y también a los más heterogéneos</b>, porque ahí cada encuesta aporta más información. Minimiza el error total para un n dado.</p><p>Requiere conocer o estimar σₕ de cada estrato.</p>',
+   dv:['Calcular Nₕ·σₕ para cada estrato.','Sumar todos los productos.','Repartir:  nₕ = n · (Nₕσₕ) / Σ(Nₖσₖ).'],
+   ej:'n = 200; N = 5 000, 3 000, 2 000 con σ = 10, 20, 5 → productos 50 000, 60 000, 10 000 (suma 120 000) → 83, 100 y 17 encuestas.' },
+
+/* ---------------- DESCRIPTIVA ---------------- */
+ { c:'Descriptiva', t:'Niveles de medición', k:'nominal ordinal intervalo razon likert nivel medicion escala',
+   fx:'El nivel de medición decide qué se puede calcular',
+   th:['Nivel','Característica','Medidas válidas'],
+   tb:[['Nominal','categorías sin orden (sexo, marca)','frecuencia, %, moda'],['Ordinal','categorías con orden (bajo, medio, alto)','% acumulado, mediana, moda'],['Intervalo','distancias iguales, cero arbitrario (escala Likert, °C)','media, desviación, T2B'],['Razón','tiene cero real (S/, edad, kg)','todo lo anterior y razones']],
+   te:'<h4>Teoría</h4><p>Cada nivel hereda las propiedades del anterior y agrega una nueva: <b>identidad</b> (nominal), <b>orden</b> (ordinal), <b>distancia igual</b> (intervalo) y <b>cero absoluto</b> (razón).</p><p>Usar una medida más «fuerte» que el nivel permitido da resultados sin sentido (por ejemplo, el promedio de códigos de marcas). En la práctica, las escalas Likert de 5 o más puntos se tratan como intervalo.</p>',
+   tip:'Primero se identifica el nivel de la variable; después se elige la medida y la prueba.' },
+ { c:'Descriptiva', t:'Frecuencia relativa y acumulada', k:'frecuencia porcentaje relativa acumulada tabla distribucion',
+   fx:'h<sub>i</sub> = '+FR('f<sub>i</sub>','n')+'   ·   % = h<sub>i</sub> × 100',
+   v:[['fᵢ','frecuencia absoluta: casos de la categoría i'],['n','base: total de respuestas válidas'],['hᵢ','frecuencia relativa (decimal)'],['Fᵢ','acumulada: suma de las frecuencias hasta la categoría i']],
+   te:'<h4>Teoría</h4><p>Una <b>tabla de frecuencias</b> resume una variable categórica o discreta. La relativa permite comparar entre muestras de distinto tamaño. La acumulada solo tiene sentido si las categorías tienen orden (ordinal o numérica).</p><p>Propiedad de control: Σfᵢ = n y Σhᵢ = 1 (100 %).</p>',
+   dv:['Contar los casos de cada categoría (fᵢ).','Dividir entre la base n.','Multiplicar por 100.','Acumular sumando hacia abajo (si hay orden).'],
+   xl:'=CONTAR.SI(B2:B201;1)/CONTARA(B2:B201)',
+   ej:'76 de 200 eligen «semanal» → 76/200 = 0,38 = 38 %. Si «diario» es 10 %, al menos semanal acumula 48 %.',
+   tip:'Todo porcentaje lleva su <b>base</b>: «Base: 200 encuestados».' },
+ { c:'Descriptiva', t:'Número de clases y amplitud (Sturges)', k:'sturges intervalos clases amplitud histograma rango agrupar',
+   fx:'k = 1 + 3,322 · log<sub>10</sub>(n)   ·   A = '+FR('Máx − Mín','k'),
+   v:[['k','número de clases (se redondea)'],['A','amplitud de cada clase (se redondea hacia arriba)'],['Rango','máximo − mínimo']],
+   te:'<h4>Teoría</h4><p>Para una variable numérica con muchos valores distintos hay que <b>agruparla en intervalos</b> antes de hacer la tabla o el histograma. Sturges sugiere cuántos: pocos intervalos ocultan la forma de los datos y demasiados la llenan de ruido.</p>',
+   dv:['Calcular k con Sturges y redondear.','Calcular el rango = máximo − mínimo.','Amplitud A = rango / k, redondeada hacia arriba.','Armar los intervalos desde el mínimo, sumando A.'],
+   xl:'=REDONDEAR(1+3,322*LOG10(200);0)',
+   ej:'n = 200 → k = 1 + 3,322 × 2,301 = 8,64 ≈ 9. Si el rango es 40 → A = 40 ÷ 9 = 4,4 → 5.' },
+ { c:'Descriptiva', t:'Media, mediana y moda', k:'promedio media mediana moda tendencia central',
+   fx:'x̄ = '+FR('Σ x<sub>i</sub>','n')+'   ·   Me = x<sub>((n+1)/2)</sub>',
+   v:[['x̄','media aritmética'],['Me','mediana: valor central de los datos ordenados (si n es par, promedio de los dos centrales)'],['Mo','moda: valor que más se repite']],
+   te:'<h4>Teoría</h4><p>Son las medidas de <b>tendencia central</b>: resumen los datos en un solo valor típico. La media usa todos los datos pero es sensible a los extremos; la mediana no se afecta por valores atípicos; la moda es la única válida para datos nominales.</p><p>Si media ≈ mediana, la distribución es simétrica. Si media &gt; mediana, hay cola a la derecha (pocos valores muy altos).</p>',
+   dv:['Media: sumar todos los valores y dividir entre n.','Mediana: ordenar de menor a mayor y tomar el del centro.','Moda: contar repeticiones y elegir la mayor.'],
+   xl:'=PROMEDIO(E2:E81)   =MEDIANA(E2:E81)   =MODA.UNO(E2:E81)',
+   ej:'Datos 4, 5, 5, 7, 9 → media = 30/5 = 6 · mediana = 5 · moda = 5.',
+   tip:'Con ingresos o gastos, que suelen tener valores extremos, conviene reportar la <b>mediana</b>.' },
+ { c:'Descriptiva', t:'Varianza y desviación estándar', k:'varianza desviacion estandar dispersion s2 variabilidad',
+   fx:'s<sup>2</sup> = '+FR('Σ (x<sub>i</sub> − x̄)<sup>2</sup>','n − 1')+'   ·   s = '+RZ('s<sup>2</sup>'),
+   v:[['s²','varianza muestral (unidades al cuadrado)'],['s','desviación estándar (mismas unidades que los datos)'],['n − 1','grados de libertad']],
+   te:'<h4>Teoría</h4><p>Miden la <b>dispersión</b>: cuánto se alejan, en promedio, los datos de su media. Se elevan al cuadrado las desviaciones porque, sin eso, las positivas y las negativas se cancelarían (Σ(xᵢ − x̄) = 0 siempre).</p><p>Se divide entre <b>n − 1</b> y no entre n porque la media ya se calculó con los mismos datos: se pierde un grado de libertad y dividir entre n subestimaría la varianza de la población.</p>',
+   dv:['Calcular la media x̄.','Restar x̄ a cada dato y elevar al cuadrado.','Sumar los cuadrados.','Dividir entre n − 1 → s².','Sacar raíz cuadrada → s.'],
+   xl:'=VAR.S(E2:E81)   =DESVEST.M(E2:E81)',
+   ej:'Datos 4, 6, 8, 10, 12: x̄ = 8 → (16 + 4 + 0 + 4 + 16) = 40 → s² = 40/4 = 10 → s = 3,16.' },
+ { c:'Descriptiva', t:'Coeficiente de variación', k:'coeficiente variacion cv dispersion relativa homogeneidad',
+   fx:'CV = '+FR('s','x̄')+' × 100',
+   v:[['CV','dispersión relativa, en %'],['Lectura','&lt; 15 % homogéneo · 15–30 % moderado · &gt; 30 % heterogéneo']],
+   te:'<h4>Teoría</h4><p>La desviación estándar depende de la unidad (no se puede comparar soles con kilos). El CV la divide entre la media y queda <b>adimensional</b>, así permite comparar la variabilidad de variables distintas o de grupos con medias muy diferentes.</p><p>No se usa si la media es cercana a cero.</p>',
+   dv:['Obtener x̄ y s.','Dividir s entre x̄.','Multiplicar por 100.'],
+   xl:'=DESVEST.M(E2:E81)/PROMEDIO(E2:E81)',
+   ej:'Grupo A: x̄ = 50, s = 5 → CV = 10 %. Grupo B: x̄ = 20, s = 8 → CV = 40 %. B es mucho más heterogéneo aunque su s sea mayor solo en términos relativos.' },
+ { c:'Descriptiva', t:'Cuartiles, percentiles y valores atípicos', k:'cuartil percentil mediana rango intercuartil atipico outlier boxplot caja',
+   fx:'RIC = Q<sub>3</sub> − Q<sub>1</sub>   ·   Límites: Q<sub>1</sub> − 1,5·RIC  y  Q<sub>3</sub> + 1,5·RIC',
+   v:[['Q₁','deja 25 % de los datos por debajo'],['Q₂','mediana (50 %)'],['Q₃','deja 75 % por debajo'],['RIC','rango intercuartil: ancho del 50 % central'],['Atípico','dato fuera de los límites']],
+   te:'<h4>Teoría</h4><p>Los <b>cuantiles</b> dividen los datos ordenados en partes iguales: cuartiles (4), deciles (10), percentiles (100). El percentil k deja k % de los datos por debajo.</p><p>La regla de Tukey (1,5 × RIC) detecta valores atípicos de forma resistente: no depende de la media ni de s, que son justamente los que los extremos distorsionan. Es el criterio del diagrama de caja.</p>',
+   dv:['Ordenar los datos.','Hallar Q₁ y Q₃.','RIC = Q₃ − Q₁.','Límite inferior = Q₁ − 1,5·RIC; superior = Q₃ + 1,5·RIC.','Todo dato fuera de esos límites es atípico.'],
+   xl:'=CUARTIL.INC(E2:E81;1)   =PERCENTIL.INC(E2:E81;0,9)',
+   ej:'Datos 2, 4, 6, 8, 10, 12, 14: Q₁ = 5, Q₃ = 11, RIC = 6 → límites −4 y 20. Un dato de 35 sería atípico.' },
+ { c:'Descriptiva', t:'Puntaje estándar (Z)', k:'z puntaje estandar tipificar normal estandarizar',
+   fx:'z = '+FR('x − x̄','s'),
+   v:[['z','cuántas desviaciones estándar está x de la media'],['Lectura','|z| &gt; 2 es poco común; |z| &gt; 3 es muy raro']],
+   te:'<h4>Teoría</h4><p>Convierte cualquier dato a una escala común con <b>media 0 y desviación 1</b>. Permite comparar valores de variables medidas en unidades distintas y es la base de las tablas normales.</p><p>En una distribución normal: ≈ 68 % de los datos están a ±1 s, ≈ 95 % a ±2 s y ≈ 99,7 % a ±3 s (regla empírica).</p>',
+   dv:['Restar la media al dato.','Dividir entre la desviación estándar.'],
+   xl:'=NORMALIZACION(x;media;desv)   =DISTR.NORM.ESTAND.N(z;VERDADERO)',
+   ej:'Nota 85, media 70, s = 10 → z = 1,5: está 1,5 desviaciones sobre el promedio (≈ percentil 93).' },
+ { c:'Descriptiva', t:'Tabla cruzada y porcentaje de columna', k:'tabla cruzada contingencia porcentaje columna fila comparar grupos',
    fx:'% col = '+FR('celda','total de su columna')+' × 100',
-   v:[['Regla','cada grupo (columna) suma 100 %'],['Lectura','en horizontal: compara el mismo dato entre grupos']],
-   ej:'Pide por app: jóvenes 70 % vs. adultos 52 % → 18 puntos de diferencia.',
-   tip:'Una diferencia de <b>10 puntos o más</b> vale la pena contarla. Cada grupo necesita <b>al menos 30 personas</b>.' },
- { c:'Inferencia', t:'Hipótesis, alfa y p-valor', k:'hipotesis h0 h1 alfa p valor significancia',
+   v:[['Regla','el grupo que se compara va en columnas y cada columna suma 100 %'],['Lectura','se compara en horizontal el mismo dato entre grupos']],
+   te:'<h4>Teoría</h4><p>Una <b>tabla de contingencia</b> cruza dos variables categóricas. Los porcentajes de columna eliminan el efecto del distinto tamaño de cada grupo y permiten ver si el comportamiento cambia entre ellos.</p><p>Una diferencia visible no basta para afirmar que existe relación: debe confirmarse con la <b>ji-cuadrada</b>.</p>',
+   dv:['Colocar la variable explicativa (grupo) en columnas.','Sumar cada columna.','Dividir cada celda entre el total de su columna.','Comparar las filas entre columnas.'],
+   xl:'=B2/B$5      (B5 = total de la columna)',
+   ej:'Lo prefiere: grupo A 70 % vs. grupo B 52 % → diferencia de 18 puntos.',
+   tip:'Cada grupo necesita <b>30 casos o más</b> para que su % sea confiable.' },
+
+/* ---------------- INFERENCIA ---------------- */
+ { c:'Inferencia', t:'Hipótesis, α, p-valor y errores', k:'hipotesis h0 h1 alfa p valor significancia error tipo potencia',
    fx:'p &lt; α → se rechaza H<sub>0</sub>',
-   v:[['H₀','«no pasa nada»: la diferencia es casualidad'],['H₁','«sí pasa algo»: la diferencia es real'],['α','riesgo de equivocarnos que aceptamos: 0,05'],['p','probabilidad de ver esa diferencia solo por casualidad']],
-   tip:'Si p ≥ 0,05 se dice «<b>no hay pruebas suficientes</b>», nunca «demostramos que no influye».' },
- { c:'Inferencia', t:'Frecuencia esperada', k:'esperada frecuencia ji chi',
-   fx:'E = '+FR('total fila × total columna','total general'),
-   ej:'Mujeres 100, eligen maracuyá 105, total 200 → E = 100 × 105 ÷ 200 = 52,5.',
-   tip:'Es lo que veríamos <b>si H₀ fuera cierta</b>. Cada esperada debería ser 5 o más.' },
- { c:'Inferencia', t:'Ji-cuadrada (χ²) de independencia', k:'ji chi cuadrada cuadrado independencia relacion tabla cruzada',
-   fx:'χ<sup>2</sup> = Σ '+FR('(O − E)<sup>2</sup>','E'),
-   v:[['O','frecuencia observada'],['E','frecuencia esperada'],['gl','(filas − 1) × (columnas − 1)']],
-   tb:[['1 (2×2)','3,84'],['2 (2×3)','5,99'],['3 (2×4)','7,81'],['4 (3×3)','9,49'],['6 (3×4)','12,59']], th:['gl','χ² crítico (α = 5 %)'],
-   xl:'=PRUEBA.CHICUAD(observados;esperados)   ·   =INV.CHICUAD.CD(0,05;gl)',
-   ej:'χ² = 1,07 + 1,18 + 1,07 + 1,18 = 4,51 > 3,84 → la preferencia cambia según el sexo.',
-   tip:'Úsala con <b>dos preguntas de categorías</b> (sexo × marca, distrito × lugar de compra). Se dice «hay relación», no «causa».' },
- { c:'Inferencia', t:'Prueba t: comparar dos medias', k:'prueba t medias comparar recetas grupos student',
+   v:[['H₀','hipótesis nula: «no hay diferencia / no hay relación»'],['H₁','alternativa: «sí hay diferencia / relación»'],['α','probabilidad máxima aceptada de rechazar H₀ siendo cierta (0,05)'],['p','probabilidad de obtener un resultado igual o más extremo si H₀ fuera cierta']],
+   th:['Decisión','H₀ es cierta','H₀ es falsa'],
+   tb:[['Rechazar H₀','Error tipo I (prob. α)','Decisión correcta (potencia 1 − β)'],['No rechazar H₀','Decisión correcta','Error tipo II (prob. β)']],
+   te:'<h4>Teoría</h4><p>La prueba de hipótesis es un «juicio»: H₀ es inocente hasta que los datos aporten evidencia suficiente en su contra. Se fija α <b>antes</b> de ver los datos.</p><p>Si p &lt; α, el resultado sería muy raro bajo H₀ y se rechaza. Si p ≥ α <b>no se demuestra</b> H₀: solo se dice que no hay pruebas suficientes.</p><p>Cuanto mayor es la muestra, mayor es la <b>potencia</b> (1 − β) para detectar diferencias reales.</p>',
+   dv:['Plantear H₀ y H₁.','Fijar α (0,05 por defecto).','Calcular el estadístico de prueba (Z, t o χ²).','Hallar el p-valor o comparar con el valor crítico.','Decidir y redactar la conclusión en palabras del problema.'],
+   tip:'Nunca escribas «se demuestra H₀». Escribe «no hay evidencia suficiente para rechazar H₀».' },
+ { c:'Inferencia', t:'Valores críticos de Z, t y χ²', k:'critico z t chi tabla distribucion valor critico normal',
+   fx:'Se rechaza H<sub>0</sub> si el estadístico supera el valor crítico',
+   th:['Confianza','Z (dos colas)','Z (una cola)'],
+   tb:[['90 %','1,645','1,282'],['95 %','1,960','1,645'],['99 %','2,576','2,326']],
+   te:'<h4>Teoría</h4><p>El <b>valor crítico</b> es el punto que deja en la cola el área α. En una prueba de <b>dos colas</b> (H₁: «distinto de») el área α se reparte mitad y mitad; en una de <b>una cola</b> (H₁: «mayor» o «menor») se concentra de un solo lado.</p><p>t de Student (dos colas, α = 5 %): gl 10 → 2,228 · gl 20 → 2,086 · gl 30 → 2,042 · gl 60 → 2,000 · gl 120 → 1,980 · gl ∞ → 1,960.</p><p>χ² (α = 5 %): gl 1 → 3,84 · 2 → 5,99 · 3 → 7,81 · 4 → 9,49 · 5 → 11,07 · 6 → 12,59 · 8 → 15,51 · 9 → 16,92.</p>',
+   xl:'=DISTR.NORM.ESTAND.INV(0,975)   =INV.T.2C(0,05;gl)   =INV.CHICUAD.CD(0,05;gl)',
+   tip:'Con muestras grandes (n &gt; 30) la t se parece a la Z: por eso se usa 1,96 de forma aproximada.' },
+ { c:'Inferencia', t:'Intervalo de confianza para una proporción', k:'intervalo confianza proporcion ic estimacion',
+   fx:'p̂ ± Z · '+RZ(FR('p̂ · (1 − p̂)','n')),
+   v:[['p̂','proporción observada en la muestra'],['Z','valor crítico de la confianza'],['n','tamaño de la muestra']],
+   te:'<h4>Teoría</h4><p>Un <b>intervalo de confianza</b> da un rango de valores plausibles para el parámetro. «95 % de confianza» significa que, si se repitiera el estudio muchas veces, el 95 % de los intervalos construidos así contendría el valor real. No es la probabilidad de que el valor esté en <i>este</i> intervalo.</p><p>Cuanto mayor la confianza o menor la muestra, más ancho el intervalo.</p>',
+   dv:['Calcular p̂ = x / n.','Error estándar: √(p̂·(1 − p̂)/n).','Margen: Z × error estándar.','Intervalo: p̂ − margen  a  p̂ + margen.'],
+   xl:'=B1-DISTR.NORM.ESTAND.INV(0,975)*RAIZ(B1*(1-B1)/B2)',
+   ej:'76 de 200: p̂ = 0,38 → EE = 0,0343 → margen = 1,96 × 0,0343 = 0,067 → IC 95 %: 31,3 % a 44,7 %.' },
+ { c:'Inferencia', t:'Intervalo de confianza para una media', k:'intervalo confianza media t student ic estimacion',
+   fx:'x̄ ± t<sub>(α/2; n−1)</sub> · '+FR('s',RZ('n')),
+   v:[['t','valor crítico de t con n − 1 grados de libertad'],['s/√n','error estándar de la media']],
+   te:'<h4>Teoría</h4><p>Como σ no se conoce y se estima con s, la media estandarizada ya no sigue la normal sino la <b>t de Student</b>, que tiene colas más pesadas para compensar esa incertidumbre. Con n grande, t ≈ Z.</p>',
+   dv:['Calcular x̄ y s.','Error estándar = s / √n.','Buscar t crítico con gl = n − 1.','Margen = t × error estándar.','Intervalo = x̄ ± margen.'],
+   xl:'=PROMEDIO(r)-INTERVALO.CONFIANZA.T(0,05;DESVEST.M(r);CONTAR(r))',
+   ej:'x̄ = 5,9, s = 1,0, n = 60, t ≈ 2,00 → margen = 2,00 × 0,129 = 0,26 → IC 95 %: 5,64 a 6,16.' },
+ { c:'Inferencia', t:'Prueba Z para una proporción', k:'prueba z proporcion norma una muestra hipotesis p0',
+   fx:'z = '+FR('p̂ − P<sub>0</sub>',RZ(FR('P<sub>0</sub> · Q<sub>0</sub>','n'))),
+   v:[['P₀','proporción que plantea H₀ (la norma o referencia)'],['Q₀','1 − P₀'],['Condición','n·P₀ ≥ 5 y n·Q₀ ≥ 5'],['Decisión','|z| &gt; 1,96 → se rechaza H₀ (α = 5 %, dos colas)']],
+   te:'<h4>Teoría</h4><p>Contrasta si una proporción observada difiere de un valor de referencia (una meta, una norma, un estándar). El error estándar se calcula con P₀ y no con p̂, porque se asume que H₀ es cierta mientras se prueba.</p>',
+   dv:['H₀: P = P₀   ·   H₁: P ≠ P₀','Calcular p̂ y el error estándar con P₀.','z = (p̂ − P₀)/EE.','Comparar |z| con 1,96 o hallar el p-valor.'],
+   xl:'=2*(1-DISTR.NORM.ESTAND.N(ABS(z);VERDADERO))   → p-valor',
+   ej:'Norma P₀ = 0,60; resultado 100 de 200 (p̂ = 0,50): EE = √(0,6×0,4/200) = 0,0346 → z = −2,89 → |z| &gt; 1,96 → no alcanza la norma (p ≈ 0,004).' },
+ { c:'Inferencia', t:'Prueba t para una media', k:'prueba t una media muestra norma referencia mu0',
+   fx:'t = '+FR('x̄ − μ<sub>0</sub>','s / '+RZ('n')),
+   v:[['μ₀','valor de referencia de H₀'],['gl','n − 1'],['Decisión','|t| &gt; t crítico(gl) → se rechaza H₀']],
+   te:'<h4>Teoría</h4><p>Compara el promedio de <b>una muestra</b> con un valor de referencia. Mide cuántos errores estándar separan la media observada del valor que supone H₀. Supone datos aproximadamente normales o n ≥ 30.</p>',
+   dv:['H₀: μ = μ₀   ·   H₁: μ ≠ μ₀','Error estándar = s/√n.','t = (x̄ − μ₀)/EE.','Comparar con el t crítico de n − 1 gl.'],
+   xl:'=PRUEBA.T(rango;rango_de_μ₀;2;1)  o  p-valor: =DISTR.T.2C(ABS(t);gl)',
+   ej:'x̄ = 5,9, μ₀ = 5,5, s = 1,0, n = 60 → t = 0,4 ÷ 0,129 = 3,10 &gt; 2,00 → la media supera la referencia.' },
+ { c:'Inferencia', t:'Prueba t para dos medias independientes', k:'prueba t medias comparar grupos student welch dos muestras',
    fx:'t = '+FR('x̄<sub>1</sub> − x̄<sub>2</sub>',RZ(FR('s<sub>1</sub><sup>2</sup>','n<sub>1</sub>')+' + '+FR('s<sub>2</sub><sup>2</sup>','n<sub>2</sub>'))),
-   v:[['x̄','media de cada grupo'],['s','desviación estándar'],['n','personas por grupo'],['Regla','|t| &gt; 1,96 → diferencia significativa (α = 5 %)']],
+   v:[['x̄','media de cada grupo'],['s','desviación estándar de cada grupo'],['n','tamaño de cada grupo'],['gl (Welch)','(a + b)² ÷ [a²/(n₁−1) + b²/(n₂−1)], con a = s₁²/n₁ y b = s₂²/n₂']],
+   te:'<h4>Teoría</h4><p>Compara los promedios de <b>dos grupos distintos</b> (personas diferentes en cada grupo). El numerador es la diferencia observada; el denominador, el error estándar de esa diferencia. t grande = diferencia grande frente al ruido.</p><p>La versión de Welch no exige igualdad de varianzas, por eso es la más segura.</p>',
+   dv:['H₀: μ₁ = μ₂   ·   H₁: μ₁ ≠ μ₂','Calcular x̄ y s de cada grupo.','Error estándar de la diferencia = √(s₁²/n₁ + s₂²/n₂).','t = (x̄₁ − x̄₂)/EE.','Si |t| &gt; 1,96 (muestras grandes) → diferencia significativa.'],
    xl:'=PRUEBA.T(rango1;rango2;2;3)   → devuelve el p-valor',
-   ej:'B 5,9 (s 1,0) vs. A 5,4 (s 1,1), 60 c/u → t = 0,5 ÷ 0,192 = 2,61 > 1,96: gana B.',
-   tip:'Más muestra = más poder: con las mismas medias, 100 por grupo sale significativo y 20 no.' },
- { c:'Marketing', t:'Top two boxes (T2B)', k:'t2b top two boxes intencion compra agrado likert',
+   ej:'x̄₁ = 5,9 (s 1,0) y x̄₂ = 5,4 (s 1,1), 60 por grupo → EE = 0,192 → t = 0,5 ÷ 0,192 = 2,61 &gt; 1,96: la diferencia es real.',
+   tip:'Significativo no es lo mismo que importante: revisa también el <b>tamaño</b> de la diferencia.' },
+ { c:'Inferencia', t:'Prueba t para datos pareados', k:'prueba t pareada antes despues mismos sujetos diferencias',
+   fx:'t = '+FR('d̄','s<sub>d</sub> / '+RZ('n')),
+   v:[['d','diferencia de cada par (después − antes)'],['d̄','media de las diferencias'],['s_d','desviación estándar de las diferencias'],['gl','n − 1']],
+   te:'<h4>Teoría</h4><p>Se usa cuando los dos datos provienen de <b>los mismos individuos</b> (antes y después, dos productos probados por la misma persona). Al trabajar con las diferencias se elimina la variación entre personas y la prueba gana potencia.</p><p>En el fondo es una prueba t de una media sobre las diferencias, con μ₀ = 0.</p>',
+   dv:['Calcular d = después − antes para cada par.','Obtener d̄ y s_d.','t = d̄ / (s_d/√n).','Comparar con t crítico de n − 1 gl.'],
+   xl:'=PRUEBA.T(antes;después;2;1)',
+   ej:'8 pares, d̄ = 1,5, s_d = 2 → t = 1,5 ÷ (2/√8) = 2,12; crítico (gl 7) = 2,365 → no es significativo.' },
+ { c:'Inferencia', t:'Frecuencia esperada', k:'esperada frecuencia ji chi independencia',
+   fx:'E = '+FR('total fila × total columna','total general'),
+   te:'<h4>Teoría</h4><p>Es la frecuencia que habría en cada celda <b>si las dos variables fueran independientes</b> (H₀ cierta). Se obtiene de multiplicar las probabilidades marginales: P(fila) × P(columna) × n.</p><p>Condición de validez de la ji-cuadrada: todas las esperadas deben ser ≥ 5 (o al menos el 80 % de ellas).</p>',
+   dv:['Sumar cada fila y cada columna.','Multiplicar total de fila × total de columna.','Dividir entre el total general.'],
+   ej:'Fila con 100 casos, columna con 105, total 200 → E = 100 × 105 ÷ 200 = 52,5.' },
+ { c:'Inferencia', t:'Ji-cuadrada (χ²) de independencia', k:'ji chi cuadrada cuadrado independencia relacion tabla cruzada asociacion',
+   fx:'χ<sup>2</sup> = Σ '+FR('(O − E)<sup>2</sup>','E'),
+   v:[['O','frecuencia observada'],['E','frecuencia esperada'],['gl','(filas − 1) × (columnas − 1)'],['Decisión','χ² &gt; crítico, o p &lt; 0,05 → se rechaza H₀']],
+   te:'<h4>Teoría</h4><p>Contrasta <b>H₀: las dos variables categóricas son independientes</b> contra H₁: están relacionadas. Mide cuánto se alejan las frecuencias observadas de las que habría sin relación. Cada diferencia se eleva al cuadrado (para que no se cancelen) y se divide entre E (para que pese en proporción).</p><p>Detecta <b>relación</b>, no causa. No dice qué tan fuerte es: para eso se usa V de Cramér.</p>',
+   dv:['H₀: independencia   ·   H₁: relación.','Calcular E de cada celda.','Calcular (O − E)²/E en cada celda y sumar.','gl = (f − 1)(c − 1) → buscar el crítico.','Decidir: χ² &gt; crítico → hay relación.'],
+   xl:'=PRUEBA.CHICUAD(observados;esperados)   → p-valor',
+   ej:'Observado 60, 40 / 45, 55; E = 52,5 y 47,5 → χ² = 1,07 + 1,18 + 1,07 + 1,18 = 4,51 &gt; 3,84 (gl = 1) → hay relación.',
+   tip:'Si alguna E &lt; 5, agrupa categorías o usa la prueba exacta de Fisher.' },
+ { c:'Inferencia', t:'V de Cramér (fuerza de la relación)', k:'cramer v fuerza asociacion tamano efecto chi',
+   fx:'V = '+RZ(FR('χ<sup>2</sup>','n · min(f − 1 ; c − 1)')),
+   v:[['V','de 0 (sin relación) a 1 (relación perfecta)'],['Lectura','≈ 0,1 pequeña · ≈ 0,3 mediana · ≈ 0,5 grande (tablas 2×2)']],
+   te:'<h4>Teoría</h4><p>La ji-cuadrada crece con n: con muestras enormes, relaciones insignificantes salen «significativas». V de Cramér normaliza χ² y entrega un <b>tamaño del efecto</b> entre 0 y 1, comparable entre estudios.</p>',
+   dv:['Calcular χ² y n.','Tomar el menor entre (filas − 1) y (columnas − 1).','Dividir y sacar raíz.'],
+   ej:'χ² = 4,51, n = 200, tabla 2×2 → V = √(4,51 ÷ 200) = 0,15: relación existente pero débil.' },
+
+/* ---------------- RELACIÓN ---------------- */
+ { c:'Relación', t:'Correlación de Pearson (r)', k:'correlacion pearson r coeficiente asociacion lineal covarianza dispersion',
+   fx:'r = '+FR('Σ (x − x̄)(y − ȳ)',RZ('Σ (x − x̄)<sup>2</sup> · Σ (y − ȳ)<sup>2</sup>')),
+   v:[['r','de −1 a +1'],['r &gt; 0','al subir x, y tiende a subir'],['r &lt; 0','al subir x, y tiende a bajar'],['r ≈ 0','no hay relación lineal'],['r²','coeficiente de determinación: % de la variación de y explicado por x']],
+   te:'<h4>Teoría</h4><p>Mide la <b>fuerza y el sentido de la relación lineal</b> entre dos variables numéricas. El numerador es la covarianza (cómo varían juntas); el denominador la normaliza para que no dependa de las unidades.</p><p>Guía de lectura de |r|: &lt; 0,3 débil · 0,3–0,7 moderada · &gt; 0,7 fuerte. <b>Correlación no es causalidad</b>: dos variables pueden moverse juntas por una tercera.</p>',
+   dv:['Calcular x̄ y ȳ.','Para cada par: (x − x̄), (y − ȳ) y su producto.','Sumar productos (Sxy) y los cuadrados (Sxx y Syy).','r = Sxy / √(Sxx · Syy).','Elevar al cuadrado para r².'],
+   xl:'=COEF.DE.CORREL(rangoX;rangoY)   =COEFICIENTE.R2(rangoY;rangoX)',
+   ej:'x = 1…5, y = 2, 4, 5, 4, 5 → Sxy = 6, Sxx = 10, Syy = 6 → r = 6 ÷ √60 = 0,77; r² = 0,60 (el 60 % de la variación de y se explica por x).' },
+ { c:'Relación', t:'Regresión lineal simple', k:'regresion lineal pendiente intercepto prediccion recta minimos cuadrados',
+   fx:'ŷ = a + b·x   ·   b = '+FR('S<sub>xy</sub>','S<sub>xx</sub>')+'   ·   a = ȳ − b·x̄',
+   v:[['b','pendiente: cuánto cambia y por cada unidad que sube x'],['a','intercepto: valor de y cuando x = 0'],['ŷ','valor predicho de y'],['Residuo','y − ŷ (lo que el modelo no explica)']],
+   te:'<h4>Teoría</h4><p>Ajusta la <b>recta que minimiza la suma de los cuadrados de los residuos</b> (método de mínimos cuadrados). Sirve para describir la relación y para predecir y a partir de x.</p><p>Solo debe usarse para predecir dentro del rango de x observado (interpolar); fuera de él (extrapolar) el modelo puede fallar.</p>',
+   dv:['Calcular x̄, ȳ, Sxy = Σ(x − x̄)(y − ȳ) y Sxx = Σ(x − x̄)².','Pendiente b = Sxy / Sxx.','Intercepto a = ȳ − b·x̄.','Predecir con ŷ = a + b·x.'],
+   xl:'=PENDIENTE(rangoY;rangoX)   =INTERSECCION.EJE(rangoY;rangoX)   =PRONOSTICO.LINEAL(x;rangoY;rangoX)',
+   ej:'Con los datos anteriores: b = 6 ÷ 10 = 0,6 · a = 4 − 0,6 × 3 = 2,2 → ŷ = 2,2 + 0,6x. Para x = 6 se predice 5,8.' },
+
+/* ---------------- INDICADORES ---------------- */
+ { c:'Indicadores', t:'Top two boxes (T2B)', k:'t2b top two boxes intencion compra agrado likert',
    fx:'T2B = '+FR('casilla 5 + casilla 4','total')+' × 100',
-   v:[['Escala 1–7','T2B = los que marcan 6 y 7'],['Top box','solo la casilla más alta'],['Norma de acción','mínimo exigido antes de ver los datos (por ejemplo, 60 %)']],
-   xl:'=CONTAR.SI(F2:F81;">=4")/CONTAR(F2:F81)',
-   ej:'38 + 62 de 200 → T2B = 50 %. Con norma de 60 %, el concepto no pasa.' },
- { c:'Marketing', t:'Net Promoter Score (NPS)', k:'nps promotores detractores pasivos recomendacion satisfaccion',
+   v:[['Escala 1–5','T2B = quienes marcan 4 y 5'],['Escala 1–7','T2B = quienes marcan 6 y 7'],['Top box','solo la casilla más alta'],['Norma de acción','mínimo exigido, fijado antes de ver los datos']],
+   te:'<h4>Teoría</h4><p>En escalas de actitud, el promedio esconde cómo se reparten las respuestas. El T2B agrupa a los <b>claramente favorables</b> y es más fácil de interpretar y comparar que una media. Se lee siempre frente a una <b>norma de acción</b> definida de antemano.</p>',
+   dv:['Contar las respuestas en las dos casillas más altas.','Dividir entre el total de respuestas válidas.','Multiplicar por 100.','Comparar con la norma.'],
+   xl:'=CONTAR.SI(F2:F201;">=4")/CONTAR(F2:F201)',
+   ej:'38 marcan 5 y 62 marcan 4, de 200 → (38 + 62) ÷ 200 = 50 %. Con norma de 60 %, no se cumple.' },
+ { c:'Indicadores', t:'Net Promoter Score (NPS)', k:'nps promotores detractores pasivos recomendacion satisfaccion lealtad',
    fx:'NPS = % promotores − % detractores',
-   v:[['9–10','promotores'],['7–8','pasivos (no cuentan)'],['0–6','detractores'],['Rango','de −100 a +100']],
+   v:[['9–10','promotores'],['7–8','pasivos (no suman ni restan)'],['0–6','detractores'],['Rango','de −100 a +100']],
+   te:'<h4>Teoría</h4><p>Se basa en una sola pregunta: «¿qué tan probable es que nos recomiendes? (0 a 10)». Los pasivos se excluyen del cálculo pero sí cuentan en el total, por lo que el NPS refleja el equilibrio entre quienes impulsan y quienes frenan la recomendación.</p>',
+   dv:['Clasificar cada respuesta en promotor, pasivo o detractor.','Calcular el % de promotores y el % de detractores sobre el total.','Restar. No se pone el signo %: el NPS se expresa como número.'],
    xl:'=(CONTAR.SI(G2:G201;">=9")-CONTAR.SI(G2:G201;"<=6"))/CONTAR(G2:G201)*100',
-   ej:'80 promotores y 50 detractores de 200 → 40 % − 25 % = NPS 15.' },
- { c:'Marketing', t:'Importancia vs. agrado por atributo', k:'atributo importancia agrado mejora producto',
-   fx:'Mejorar primero: importa mucho y gusta poco',
-   tb:[['Sabor','60 %','85 %','Mantener'],['Textura','35 %','70 %','Mejorar ya'],['Envase','70 %','30 %','Fortaleza secundaria'],['Precio','25 %','40 %','Revisar']], th:['Atributo','Agrado','Import.','Acción'] },
- { c:'Marketing', t:'Mapa de posicionamiento', k:'posicionamiento mapa imagen marca atributos dispersion',
-   fx:'Punto de cada marca = (promedio X ; promedio Y)',
-   v:[['Ejes','dos atributos de la batería (p. ej. saludable y precio accesible)'],['Cruce','los ejes se cruzan en el promedio del mercado'],['Lectura','cuadrante, cercanía (quién compite con quién) y distancia al ideal']],
-   xl:'=PROMEDIO(B2:B201) por marca → Insertar › Dispersión',
-   tip:'<b>Punto de diferencia</b>: donde tu marca destaca sola. <b>Punto de paridad</b>: donde todas se parecen.' },
- { c:'Marketing', t:'Segmentación', k:'segmentacion demografica geografica psicografica conductual perfil',
-   fx:'Segmentar = separar y comparar',
-   tb:[['Demográfica','edad, sexo, NSE'],['Geográfica','distrito, zona'],['Psicográfica','estilo de vida, valores'],['Conductual','frecuencia, lealtad, ocasión']], th:['Tipo','Ejemplos'],
-   tip:'El perfil de cada grupo responde: ¿quién es?, ¿qué hace?, ¿qué piensa?, ¿qué necesita?' },
- { c:'Excel', t:'Funciones para contar', k:'excel contar si conjunto contara',
-   fx:'CONTAR.SI · CONTAR.SI.CONJUNTO',
-   tb:[['=CONTAR.SI(B2:B81;1)','cuántos marcaron el código 1'],['=CONTAR.SI(F2:F81;">=4")','T2B en escala de 5'],['=CONTAR.SI.CONJUNTO(B2:B81;1;D2:D81;2)','código 1 y varón'],['=CONTARA(A2:A81)','encuestas registradas']], th:['Fórmula','Para qué'] },
- { c:'Excel', t:'Funciones estadísticas', k:'excel promedio mediana desvest prueba chicuad inv',
-   fx:'Estadística en Excel',
-   tb:[['=PROMEDIO(rango)','media'],['=MEDIANA(rango)','mediana'],['=MODA.UNO(rango)','moda'],['=DESVEST.M(rango)','desviación estándar'],['=MIN / =MAX','mínimo y máximo'],['=PRUEBA.CHICUAD(obs;esp)','p-valor de χ²'],['=PRUEBA.T(r1;r2;2;3)','p-valor de la t'],['=DISTR.NORM.ESTAND.INV(0,975)','Z = 1,96']], th:['Fórmula','Devuelve'],
-   tip:'En Excel en español el separador es <b>punto y coma ( ; )</b> y el decimal, <b>coma</b>.' },
- { c:'Excel', t:'La base de datos', k:'base datos codificacion libro codigos matriz fila columna',
-   fx:'1 fila = 1 encuestado · 1 columna = 1 variable',
-   v:[['Código','número de cada alternativa (1 Bodega, 2 Supermercado…)'],['Libro de códigos','hoja que explica cada variable y sus códigos'],['Nombre','corto y claro: P3_Lugar, P5_Intencion, D1_Sexo'],['Múltiple','una columna por opción (1 = marcó, 0 = no)']],
-   tip:'La fila 1 son los títulos; los datos empiezan en la fila 2.' }
+   ej:'80 promotores, 70 pasivos y 50 detractores (200) → 40 % − 25 % = NPS 15.' },
+ { c:'Indicadores', t:'Media de una escala Likert', k:'likert media promedio escala actitud puntaje ponderado',
+   fx:'x̄ = '+FR('Σ f<sub>i</sub> · x<sub>i</sub>','n'),
+   v:[['xᵢ','valor de la casilla (1 a 5)'],['fᵢ','cuántos marcaron esa casilla']],
+   te:'<h4>Teoría</h4><p>Es una media ponderada: cada valor de la escala se multiplica por su frecuencia. Resume la actitud promedio, pero se debe acompañar de la desviación estándar o del T2B porque medias iguales pueden esconder distribuciones muy distintas (todos en 3 vs. mitad en 1 y mitad en 5).</p>',
+   dv:['Multiplicar cada casilla por su frecuencia.','Sumar los productos.','Dividir entre el total de respuestas.'],
+   xl:'=SUMAPRODUCTO(valores;frecuencias)/SUMA(frecuencias)',
+   ej:'38 en 5, 62 en 4, 50 en 3, 30 en 2, 20 en 1 → (190 + 248 + 150 + 60 + 20) ÷ 200 = 3,34.' }
 ];
 
 var cat='Todo';
@@ -541,10 +645,12 @@ function tarjeta(f){
   var h='<details class="fc"><summary><span class="tg">'+esc(f.c)+'</span><span class="nm">'+esc(f.t)+'</span><span class="fl">&#9662;</span></summary><div class="cu">';
   h+='<div class="fx">'+f.fx+'</div>';
   if(f.v) h+='<ul class="dn">'+f.v.map(function(x){ return '<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'; }).join('')+'</ul>';
+  if(f.te) h+='<div class="te">'+f.te+'</div>';
+  if(f.dv) h+='<div class="dv"><h4>Desarrollo paso a paso</h4><ol>'+f.dv.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ol></div>';
   if(f.tb) h+='<table class="tb"><thead><tr>'+f.th.map(function(x){ return '<th>'+esc(x)+'</th>'; }).join('')+'</tr></thead><tbody>'+
     f.tb.map(function(r){ return '<tr>'+r.map(function(x,i){ return '<td'+(i>0&&/^[\d,\s%.]+$/.test(x)?' class="n"':'')+'>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table>';
   if(f.xl) h+='<div class="xl">'+esc(f.xl)+'</div>';
-  if(f.ej) h+='<div class="ej">'+esc(f.ej)+'</div>';
+  if(f.ej) h+='<div class="ej">'+f.ej+'</div>';
   if(f.tip) h+='<p class="tip">'+f.tip+'</p>';
   return h+'</div></details>';
 }
@@ -686,68 +792,6 @@ $('segCalc').addEventListener('click',function(e){
 });
 calcMu(); calcMe(); calcT2(); calcNp(); armaChi(); calcTt(); calcEs();
 
-/* ================= PROYECTO ================= */
-var PRO=[
- { t:'Problemática', q:'¿Qué quiero saber, de quién, dónde, cuándo y para qué decisión?', i:[
-   'Tema claro: producto o servicio, público y ciudad',
-   'Los cinco pilares: qué, a quiénes, dónde, cuándo y qué decisión se tomará',
-   'Pregunta: ¿Cuál es [qué medir] de [producto] entre [quiénes] en [dónde] durante [cuándo]?' ]},
- { t:'Objetivos e hipótesis', q:'La pregunta convertida en acción.', i:[
-   'Objetivo general con verbo: determinar, establecer, medir…',
-   'Objetivos específicos (cada uno es una dimensión del estudio)',
-   'Hipótesis H₀ y H₁ para al menos una relación o comparación',
-   'Matriz: variable → dimensión → indicador → pregunta → escala' ]},
- { t:'Diseño muestral', q:'¿A quiénes, cuántos, cómo y dónde?', i:[
-   'Población objetivo definida (edad, zona, condición de consumo)',
-   'Tamaño de muestra calculado con Z, p, q y E (y N si la conoces)',
-   'Técnica de muestreo justificada (aleatorio, sistemático, estratificado…)',
-   'Forma de captación: online, en punto de venta, etc.' ]},
- { t:'Cuestionario', q:'Una sección por objetivo, en lenguaje sencillo.', i:[
-   'Orden: presentación → filtro → usos → actitudes → perfil → cierre',
-   'Cada pregunta con su nivel de medición (nominal, ordinal, Likert, razón)',
-   'Opciones excluyentes y con «Otro» o «No sabe» cuando hace falta',
-   'Escala de intención o agrado de 5 puntos para el T2B',
-   'Pregunta NPS (0 a 10) si mides satisfacción' ]},
- { t:'Base de datos', q:'Del cuestionario a la matriz en Excel.', i:[
-   'Libro de códigos (cada alternativa con su número)',
-   'Una fila por encuestado y una columna por variable',
-   'Datos revisados: sin vacíos raros ni códigos fuera de rango' ]},
- { t:'Tablas y análisis', q:'Cada objetivo termina en una tabla o un número.', i:[
-   'Tablas de frecuencia con % y base (CONTAR.SI)',
-   'Media, mediana o T2B según el nivel de medición',
-   'Al menos una tabla cruzada con % de columna',
-   'Prueba ji-cuadrada o prueba t con su p-valor e interpretación',
-   'Gráficos adecuados: barras, circular, líneas o mapa de posicionamiento',
-   'Cada tabla con su lectura: dato → lectura → implicancia' ]},
- { t:'Informe final', q:'De lo más importante a lo más detallado.', i:[
-   'Resumen ejecutivo (se escribe al final, va al inicio)',
-   'Ficha técnica: universo, muestra, margen de error, confianza, método y fecha',
-   'Conclusiones que responden la pregunta de investigación con datos',
-   'Recomendaciones de marketing que nacen de un dato',
-   'Fuentes y anexos (cuestionario y base)' ]}
-];
-var CH={}; try{ CH=JSON.parse(localStorage.getItem(LS)||'{}')||{}; }catch(e){ CH={}; }
-function guarda(){ try{ localStorage.setItem(LS,JSON.stringify(CH)); }catch(e){} }
-var abiertos={0:true};
-function pintaPro(){
-  var tot=0, hechos=0, h='';
-  PRO.forEach(function(b,bi){
-    var hb=0; b.i.forEach(function(x,ii){ tot++; if(CH[bi+'.'+ii]){ hechos++; hb++; } });
-    h+='<details class="bloq" data-b="'+bi+'"'+(abiertos[bi]?' open':'')+'><summary><span class="nu">'+(bi+1)+'</span><span class="nm">'+esc(b.t)+'</span><span class="ct'+(hb===b.i.length?' ok':'')+'">'+hb+'/'+b.i.length+'</span></summary><div class="cu"><p class="que">'+esc(b.q)+'</p>'+
-      b.i.map(function(x,ii){ var k=bi+'.'+ii; return '<label class="chk"><input type="checkbox" data-k="'+k+'"'+(CH[k]?' checked':'')+'><span>'+esc(x)+'</span></label>'; }).join('')+'</div></details>';
-  });
-  $('checklist').innerHTML=h;
-  var p=tot?Math.round(hechos/tot*100):0;
-  $('anillo').style.setProperty('--p',p); $('pct').textContent=p+' %';
-  $('progT').textContent= p===100?'¡Trabajo completo! 🎉': p>=60?'Ya casi':'Vas avanzando';
-  if(p===0) $('progT').textContent='Empecemos';
-  $('progS').textContent=hechos+' de '+tot+' puntos listos';
-}
-$('checklist').addEventListener('change',function(e){ var k=e.target.dataset.k; if(!k) return; if(e.target.checked) CH[k]=1; else delete CH[k]; guarda(); pintaPro(); });
-$('checklist').addEventListener('toggle',function(e){ var d=e.target; if(d.dataset && d.dataset.b!=null) abiertos[d.dataset.b]=d.open; },true);
-$('btnReset').addEventListener('click',function(){ if(confirm('¿Borrar todas tus marcas del trabajo final?')){ CH={}; guarda(); pintaPro(); toast('Marcas borradas'); } });
-pintaPro();
-
 /* ================= QR ================= */
 var qrHecho=false;
 function urlApp(){ return /^https?:/.test(location.protocol) && location.hostname && location.hostname!=='localhost' ? location.href.split('#')[0].split('?')[0] : URL_APP; }
@@ -794,12 +838,12 @@ function copiar(){
 $('btnCopiar').addEventListener('click',copiar);
 $('btnCompartir').addEventListener('click',function(){
   var u=urlApp();
-  if(navigator.share) navigator.share({ title:'Formulario · Investigación Cuantitativa', text:'Fórmulas y guía del trabajo final', url:u }).catch(function(){});
+  if(navigator.share) navigator.share({ title:'Formulario · Investigación Cuantitativa', text:'Fórmulas con teoría y calculadoras', url:u }).catch(function(){});
   else { ir('qr'); }
 });
 
 /* ================= navegación ================= */
-var VISTAS=['inicio','formulas','calcular','proyecto','qr'];
+var VISTAS=['inicio','formulas','calcular','qr'];
 function ir(v,sinHash){
   if(VISTAS.indexOf(v)<0) v='inicio';
   VISTAS.forEach(function(x){ $('v-'+x).hidden = x!==v; });
