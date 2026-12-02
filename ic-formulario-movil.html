@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="version" content="1">
+<meta name="theme-color" content="#E31E24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Formulario IC">
+<title>Formulario · Investigación Cuantitativa</title>
+<link rel="icon" href="marca/logo-tj.png">
+<link rel="apple-touch-icon" href="marca/logo-tj.png">
+<style>
+  :root{
+    --rojo:#E31E24; --rojo-osc:#B5161B; --rosa:#FFE3E4; --gris:#505050; --tinta:#232326;
+    --humo:#F4F4F6; --linea:#E3E3E8; --papel:#fff; --verde:#1C6E4E; --verde-cl:#E2F3EA;
+    --ambar:#9A5B07; --ambar-cl:#FFF3DC; --sombra:0 2px 10px rgba(0,0,0,.07);
+    --nav:66px; --safe-b:env(safe-area-inset-bottom, 0px);
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; background:#EDEDF0; }
+  body{ font-family:'Nunito','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; color:var(--tinta); font-size:16px; line-height:1.45; }
+  [hidden]{ display:none !important; }
+  .app{ max-width:520px; margin:0 auto; min-height:100vh; background:var(--humo); position:relative; padding-bottom:calc(var(--nav) + var(--safe-b) + 18px); box-shadow:0 0 40px rgba(0,0,0,.08); }
+
+  /* ---------- cabecera ---------- */
+  .top{ position:sticky; top:0; z-index:20; background:var(--rojo); color:#fff; padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px; display:flex; align-items:center; gap:12px; box-shadow:0 2px 12px rgba(227,30,36,.35); }
+  .top .lg{ width:38px; height:38px; border-radius:10px; background:#fff; display:grid; place-items:center; flex:none; overflow:hidden; }
+  .top .lg img{ width:32px; height:auto; }
+  .top .tx{ flex:1; min-width:0; }
+  .top h1{ margin:0; font-size:17px; font-weight:800; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .top p{ margin:0; font-size:12px; opacity:.88; font-weight:600; }
+  .top .ib{ flex:none; width:38px; height:38px; border-radius:50%; border:0; background:rgba(255,255,255,.18); color:#fff; font-size:18px; cursor:pointer; }
+
+  /* ---------- vistas ---------- */
+  .vista{ padding:16px 14px 6px; animation:entra .22s ease; }
+  @keyframes entra{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+  h2.tv{ margin:4px 4px 12px; font-size:22px; font-weight:800; letter-spacing:-.3px; }
+  h2.tv small{ display:block; font-size:13px; font-weight:600; color:var(--gris); letter-spacing:0; }
+  .rot{ margin:18px 4px 8px; font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--rojo); }
+
+  /* ---------- héroe de inicio ---------- */
+  .hero{ background:linear-gradient(135deg,#E31E24 0%,#B5161B 100%); color:#fff; border-radius:20px; padding:18px; position:relative; overflow:hidden; box-shadow:0 8px 22px rgba(227,30,36,.28); }
+  .hero::after{ content:"χ²  T2B  NPS  n  t  e"; position:absolute; right:-10px; bottom:-14px; font-size:44px; font-weight:900; opacity:.09; white-space:nowrap; }
+  .hero .et{ display:inline-block; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; background:rgba(255,255,255,.2); padding:4px 9px; border-radius:99px; }
+  .hero h3{ margin:10px 0 4px; font-size:22px; line-height:1.2; font-weight:800; }
+  .hero p{ margin:0; font-size:14px; opacity:.93; }
+  .hero .pj{ position:absolute; right:6px; bottom:0; height:118px; opacity:.97; }
+  .hero .cnt{ max-width:68%; position:relative; z-index:1; }
+
+  .acc{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+  .acc button{ border:0; background:var(--papel); border-radius:16px; padding:14px 12px; text-align:left; box-shadow:var(--sombra); cursor:pointer; font:inherit; color:inherit; display:flex; flex-direction:column; gap:6px; min-height:96px; }
+  .acc button:active{ transform:scale(.98); }
+  .acc .ic{ width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-size:19px; background:var(--rosa); }
+  .acc b{ font-size:15px; font-weight:800; }
+  .acc span.s{ font-size:12px; color:var(--gris); font-weight:600; }
+
+  .ruta{ background:var(--papel); border-radius:16px; padding:6px 0; box-shadow:var(--sombra); }
+  .ruta .pa{ display:flex; gap:12px; padding:10px 14px; align-items:flex-start; }
+  .ruta .pa + .pa{ border-top:1px solid var(--linea); }
+  .ruta .nu{ flex:none; width:28px; height:28px; border-radius:50%; background:var(--rojo); color:#fff; font-weight:800; font-size:13px; display:grid; place-items:center; }
+  .ruta b{ display:block; font-size:14px; }
+  .ruta span{ font-size:13px; color:var(--gris); }
+
+  /* ---------- buscador y filtros ---------- */
+  .busca{ position:sticky; top:62px; z-index:10; background:var(--humo); padding:2px 0 8px; }
+  .busca input{ width:100%; border:2px solid var(--linea); background:#fff; border-radius:14px; padding:12px 14px 12px 40px; font:inherit; font-size:16px; outline:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23505050' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:13px center; }
+  .busca input:focus{ border-color:var(--rojo); }
+  .chips{ display:flex; gap:7px; overflow-x:auto; padding:8px 0 2px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar{ display:none; }
+  .chips button{ flex:none; border:2px solid var(--linea); background:#fff; color:var(--gris); font:inherit; font-size:13px; font-weight:700; padding:7px 13px; border-radius:99px; cursor:pointer; }
+  .chips button.on{ background:var(--rojo); border-color:var(--rojo); color:#fff; }
+
+  /* ---------- tarjetas de fórmula ---------- */
+  .fc{ background:var(--papel); border-radius:16px; box-shadow:var(--sombra); margin-bottom:10px; overflow:hidden; border-left:5px solid var(--rojo); }
+  .fc > summary{ list-style:none; cursor:pointer; padding:13px 14px; display:flex; align-items:center; gap:10px; }
+  .fc > summary::-webkit-details-marker{ display:none; }
+  .fc .tg{ flex:none; font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--rojo); background:var(--rosa); padding:3px 7px; border-radius:6px; }
+  .fc .nm{ flex:1; font-weight:800; font-size:15px; line-height:1.25; }
+  .fc .fl{ flex:none; color:var(--gris); transition:transform .2s; font-size:14px; }
+  .fc[open] .fl{ transform:rotate(180deg); }
+  .fc .cu{ padding:0 14px 14px; }
+  .fx{ background:var(--tinta); color:#fff; border-radius:12px; padding:13px 12px; font-family:'Cambria Math','STIX Two Math','Times New Roman',serif; font-size:20px; text-align:center; letter-spacing:.2px; overflow-x:auto; white-space:nowrap; }
+  .fx sub, .fx sup{ font-size:.62em; }
+  .fx .fr{ display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 3px; }
+  .fx .fr > span:first-child{ border-bottom:1.5px solid #fff; padding:0 4px 2px; }
+  .fx .fr > span:last-child{ padding:2px 4px 0; }
+  .fx .rz{ border-top:1.5px solid #fff; padding:1px 3px 0; margin-left:1px; }
+  .dn{ margin:10px 0 0; padding:0; list-style:none; font-size:14px; }
+  .dn li{ padding:4px 0; display:flex; gap:8px; }
+  .dn li b{ flex:none; min-width:34px; color:var(--rojo); font-family:'Cambria Math','Times New Roman',serif; font-size:16px; }
+  .xl{ margin-top:10px; background:#EAF4EE; border:1px solid #CBE5D6; border-radius:10px; padding:9px 11px; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:13px; color:#155B3F; overflow-x:auto; white-space:nowrap; }
+  .xl::before{ content:"Excel  "; font-family:'Nunito',system-ui,sans-serif; font-weight:800; font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--verde); }
+  .ej{ margin-top:10px; background:var(--ambar-cl); border-radius:10px; padding:9px 11px; font-size:13.5px; color:#5E3A06; }
+  .ej::before{ content:"Ejemplo · "; font-weight:800; }
+  .tip{ margin-top:10px; font-size:13.5px; color:var(--gris); border-left:3px solid var(--linea); padding-left:10px; }
+  .tip b{ color:var(--tinta); }
+  .tb{ width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px; }
+  .tb th{ background:var(--humo); text-align:left; padding:7px 8px; font-size:12px; color:var(--gris); }
+  .tb td{ padding:7px 8px; border-top:1px solid var(--linea); }
+  .tb td.n{ text-align:right; font-weight:800; font-variant-numeric:tabular-nums; }
+  .vacio{ text-align:center; color:var(--gris); padding:30px 10px; font-weight:600; }
+
+  /* ---------- calculadoras ---------- */
+  .seg{ display:flex; background:#fff; border-radius:14px; padding:4px; box-shadow:var(--sombra); overflow-x:auto; gap:2px; scrollbar-width:none; }
+  .seg::-webkit-scrollbar{ display:none; }
+  .seg button{ flex:1 0 auto; border:0; background:none; font:inherit; font-size:13px; font-weight:800; color:var(--gris); padding:9px 12px; border-radius:10px; cursor:pointer; white-space:nowrap; }
+  .seg button.on{ background:var(--rojo); color:#fff; }
+  .calc{ background:var(--papel); border-radius:18px; box-shadow:var(--sombra); padding:16px; margin-top:12px; }
+  .calc h3{ margin:0 0 2px; font-size:18px; font-weight:800; }
+  .calc .sub{ margin:0 0 12px; font-size:13px; color:var(--gris); }
+  .campos{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .campo{ display:flex; flex-direction:column; gap:4px; }
+  .campo.ancho{ grid-column:1 / -1; }
+  .campo label{ font-size:12px; font-weight:800; color:var(--gris); text-transform:uppercase; letter-spacing:.04em; }
+  .campo input, .campo select{ width:100%; border:2px solid var(--linea); border-radius:12px; padding:11px 12px; font:inherit; font-size:17px; font-weight:700; color:var(--tinta); background:#FFFDF2; outline:none; -moz-appearance:textfield; }
+  .campo select{ background:#fff; }
+  .campo input:focus, .campo select:focus{ border-color:var(--rojo); }
+  .campo input::-webkit-outer-spin-button, .campo input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .res{ margin-top:14px; border-radius:14px; padding:14px; background:var(--tinta); color:#fff; }
+  .res .k{ font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; opacity:.75; }
+  .res .v{ font-size:34px; font-weight:900; line-height:1.1; margin:2px 0 4px; font-variant-numeric:tabular-nums; }
+  .res .d{ font-size:13.5px; opacity:.9; }
+  .res .pasos{ margin-top:8px; font-size:13px; font-family:ui-monospace,Menlo,Consolas,monospace; opacity:.85; white-space:pre-wrap; }
+  .veredicto{ margin-top:10px; border-radius:12px; padding:11px 12px; font-size:14px; font-weight:700; }
+  .veredicto.si{ background:var(--verde-cl); color:var(--verde); }
+  .veredicto.no{ background:var(--ambar-cl); color:var(--ambar); }
+  .grid-chi{ overflow-x:auto; margin-top:6px; }
+  .grid-chi table{ border-collapse:separate; border-spacing:5px; }
+  .grid-chi th{ font-size:11px; color:var(--gris); font-weight:800; }
+  .grid-chi input{ width:64px; border:2px solid var(--linea); border-radius:10px; padding:9px 6px; font:inherit; font-size:16px; font-weight:700; text-align:center; background:#FFFDF2; outline:none; }
+  .grid-chi input:focus{ border-color:var(--rojo); }
+  .btn{ border:0; font:inherit; font-weight:800; font-size:15px; border-radius:12px; padding:12px 16px; cursor:pointer; background:var(--rojo); color:#fff; }
+  .btn.sec{ background:#fff; color:var(--rojo); border:2px solid var(--rojo); }
+  .btn.mini{ font-size:13px; padding:8px 12px; }
+  .fila-b{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+
+  /* ---------- proyecto ---------- */
+  .prog{ background:var(--papel); border-radius:18px; box-shadow:var(--sombra); padding:16px; display:flex; align-items:center; gap:14px; }
+  .anillo{ flex:none; width:74px; height:74px; border-radius:50%; display:grid; place-items:center; background:conic-gradient(var(--rojo) calc(var(--p)*1%), var(--linea) 0); }
+  .anillo span{ width:58px; height:58px; border-radius:50%; background:#fff; display:grid; place-items:center; font-weight:900; font-size:17px; }
+  .prog b{ font-size:16px; }
+  .prog p{ margin:2px 0 0; font-size:13px; color:var(--gris); }
+  .bloq{ background:var(--papel); border-radius:16px; box-shadow:var(--sombra); margin-top:10px; overflow:hidden; }
+  .bloq > summary{ list-style:none; cursor:pointer; padding:13px 14px; display:flex; align-items:center; gap:10px; }
+  .bloq > summary::-webkit-details-marker{ display:none; }
+  .bloq .nu{ flex:none; width:30px; height:30px; border-radius:10px; background:var(--rojo); color:#fff; font-weight:900; display:grid; place-items:center; font-size:14px; }
+  .bloq .nm{ flex:1; font-weight:800; }
+  .bloq .ct{ font-size:12px; font-weight:800; color:var(--gris); background:var(--humo); padding:3px 8px; border-radius:99px; }
+  .bloq .ct.ok{ background:var(--verde-cl); color:var(--verde); }
+  .bloq .cu{ padding:0 14px 12px; }
+  .bloq .que{ font-size:13.5px; color:var(--gris); margin:0 0 6px; }
+  .chk{ display:flex; gap:11px; align-items:flex-start; padding:9px 0; border-top:1px solid var(--linea); cursor:pointer; font-size:14.5px; }
+  .chk input{ flex:none; appearance:none; -webkit-appearance:none; width:22px; height:22px; border-radius:7px; border:2px solid #C5C5CC; margin:1px 0 0; display:grid; place-items:center; cursor:pointer; background:#fff; }
+  .chk input:checked{ background:var(--verde); border-color:var(--verde); }
+  .chk input:checked::after{ content:""; width:6px; height:11px; border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg) translate(-1px,-1px); }
+  .chk input:checked + span{ color:var(--gris); text-decoration:line-through; text-decoration-color:#B0B0B8; }
+  .alerta{ background:var(--rosa); border-radius:14px; padding:12px 14px; font-size:14px; margin-top:12px; color:#7A0E12; }
+  .alerta b{ color:var(--rojo-osc); }
+
+  /* ---------- QR ---------- */
+  .qrc{ background:var(--papel); border-radius:22px; box-shadow:var(--sombra); padding:22px 18px; text-align:center; }
+  .qrc .marco{ display:inline-block; padding:14px; border-radius:20px; background:#fff; border:3px solid var(--rojo); position:relative; }
+  .qrc #qr{ width:232px; height:232px; display:grid; place-items:center; }
+  .qrc #qr img, .qrc #qr canvas{ width:232px !important; height:232px !important; }
+  .qrc .lg{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:52px; height:52px; border-radius:12px; background:#fff; display:grid; place-items:center; box-shadow:0 0 0 4px #fff; }
+  .qrc .lg img{ width:44px; }
+  .qrc h3{ margin:14px 0 2px; font-size:19px; font-weight:800; }
+  .qrc .url{ font-size:12.5px; color:var(--gris); word-break:break-all; margin:4px 0 0; }
+  .pasos-i{ background:var(--papel); border-radius:16px; box-shadow:var(--sombra); padding:4px 14px; margin-top:12px; font-size:14px; }
+  .pasos-i div{ padding:10px 0; display:flex; gap:10px; }
+  .pasos-i div + div{ border-top:1px solid var(--linea); }
+  .pasos-i b.n{ flex:none; color:var(--rojo); }
+
+  /* ---------- barra inferior ---------- */
+  .nav{ position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:520px; z-index:30; background:rgba(255,255,255,.96); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid var(--linea); display:grid; grid-template-columns:repeat(5,1fr); padding:6px 4px calc(6px + var(--safe-b)); }
+  .nav button{ border:0; background:none; font:inherit; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11px; font-weight:800; color:#8A8A92; cursor:pointer; padding:4px 0; border-radius:12px; }
+  .nav button .i{ font-size:20px; line-height:1; width:46px; height:28px; display:grid; place-items:center; border-radius:99px; transition:background .15s; filter:grayscale(1); opacity:.75; }
+  .nav button.on{ color:var(--rojo); }
+  .nav button.on .i{ background:var(--rosa); filter:none; opacity:1; }
+
+  .toast{ position:fixed; left:50%; bottom:calc(var(--nav) + var(--safe-b) + 14px); transform:translate(-50%,20px); background:var(--tinta); color:#fff; padding:10px 16px; border-radius:99px; font-size:14px; font-weight:700; opacity:0; transition:.25s; z-index:40; pointer-events:none; white-space:nowrap; }
+  .toast.ver{ opacity:1; transform:translate(-50%,0); }
+  .pie{ text-align:center; font-size:12px; color:#9A9AA2; padding:18px 10px 4px; }
+
+  @media print{
+    .nav,.top .ib,.busca,.seg,.toast{ display:none !important; }
+    .app{ box-shadow:none; padding:0; }
+    .fc{ break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="lg"><img src="marca/logo-tj.png" alt="Thomas Jefferson"></div>
+    <div class="tx">
+      <h1>Formulario de Investigación Cuantitativa</h1>
+      <p>Fórmulas · calculadoras · trabajo final</p>
+    </div>
+    <button class="ib" id="btnCompartir" type="button" aria-label="Compartir">&#10150;</button>
+  </header>
+
+  <!-- ================= INICIO ================= -->
+  <section class="vista" id="v-inicio">
+    <div class="hero">
+      <div class="cnt">
+        <span class="et">Tu bolsillo de fórmulas</span>
+        <h3>Todo lo que necesitas para tu trabajo final</h3>
+        <p>Fórmulas, funciones de Excel, criterios de decisión y calculadoras, en tu celular.</p>
+      </div>
+      <img class="pj" src="personajes/tj-docente-presenta.webp" alt="" onerror="this.remove()">
+    </div>
+
+    <div class="acc">
+      <button type="button" data-ir="formulas"><span class="ic">&#8721;</span><b>Fórmulas</b><span class="s">Muestra, χ², T2B, t, NPS…</span></button>
+      <button type="button" data-ir="calcular"><span class="ic">&#129518;</span><b>Calculadoras</b><span class="s">Pon tus datos y listo</span></button>
+      <button type="button" data-ir="proyecto"><span class="ic">&#9989;</span><b>Trabajo final</b><span class="s">Lista de control paso a paso</span></button>
+      <button type="button" data-ir="qr"><span class="ic">&#9638;</span><b>Código QR</b><span class="s">Compártelo con tu grupo</span></button>
+    </div>
+
+    <div class="rot">La ruta del proyecto</div>
+    <div class="ruta">
+      <div class="pa"><span class="nu">1</span><div><b>Problemática</b><span>Los cinco pilares y la pregunta de investigación.</span></div></div>
+      <div class="pa"><span class="nu">2</span><div><b>Objetivos</b><span>General y específicos; cada específico es una dimensión.</span></div></div>
+      <div class="pa"><span class="nu">3</span><div><b>Muestra y cuestionario</b><span>Tamaño de muestra, técnica y preguntas por bloques.</span></div></div>
+      <div class="pa"><span class="nu">4</span><div><b>Base de datos</b><span>Codificar: una fila por encuestado, una columna por variable.</span></div></div>
+      <div class="pa"><span class="nu">5</span><div><b>Tablas y pruebas</b><span>Frecuencias, T2B, cruces, χ², prueba t, NPS.</span></div></div>
+      <div class="pa"><span class="nu">6</span><div><b>Informe y conclusión</b><span>Ficha técnica, hallazgos, conclusión y recomendación.</span></div></div>
+    </div>
+
+    <div class="rot">Las 3 reglas de oro</div>
+    <div class="ruta">
+      <div class="pa"><span class="nu">α</span><div><b>p &lt; 0,05 → diferencia real</b><span>Se rechaza H0. Si p ≥ 0,05 «puede ser casualidad» (no se demuestra H0).</span></div></div>
+      <div class="pa"><span class="nu">%</span><div><b>Para comparar grupos, % de columna</b><span>Cada grupo suma 100 %. Una diferencia de 10 puntos o más vale la pena contarla.</span></div></div>
+      <div class="pa"><span class="nu">&#10148;</span><div><b>Dato → lectura → implicancia</b><span>Sin la lectura, la tabla es solo un número.</span></div></div>
+    </div>
+  </section>
+
+  <!-- ================= FÓRMULAS ================= -->
+  <section class="vista" id="v-formulas" hidden>
+    <h2 class="tv">Fórmulas<small>Toca una tarjeta para ver variables, Excel y ejemplo</small></h2>
+    <div class="busca">
+      <input id="buscar" type="search" placeholder="Buscar: muestra, ji, NPS, promedio…" autocomplete="off">
+      <div class="chips" id="chips"></div>
+    </div>
+    <div id="lista"></div>
+  </section>
+
+  <!-- ================= CALCULADORAS ================= -->
+  <section class="vista" id="v-calcular" hidden>
+    <h2 class="tv">Calculadoras<small>Escribe tus datos: el resultado sale al instante</small></h2>
+    <div class="seg" id="segCalc">
+      <button type="button" data-c="mu" class="on">Muestra</button>
+      <button type="button" data-c="me">Margen error</button>
+      <button type="button" data-c="t2">T2B</button>
+      <button type="button" data-c="np">NPS</button>
+      <button type="button" data-c="ch">Ji-cuadrada</button>
+      <button type="button" data-c="tt">Prueba t</button>
+      <button type="button" data-c="es">Estratos</button>
+    </div>
+
+    <!-- tamaño de muestra -->
+    <div class="calc" data-calc="mu">
+      <h3>Tamaño de muestra (proporción)</h3>
+      <p class="sub">n₀ = Z²·p·q / E² y, si conoces la población, la corrección finita.</p>
+      <div class="campos">
+        <div class="campo"><label>Confianza</label><select id="mu-z"><option value="1.645">90 % · Z 1,645</option><option value="1.96" selected>95 % · Z 1,96</option><option value="2.576">99 % · Z 2,576</option></select></div>
+        <div class="campo"><label>Error E (%)</label><input id="mu-e" type="number" inputmode="decimal" value="5"></div>
+        <div class="campo"><label>p (%)</label><input id="mu-p" type="number" inputmode="decimal" value="50"></div>
+        <div class="campo"><label>Población N</label><input id="mu-n" type="number" inputmode="numeric" placeholder="vacío = infinita"></div>
+      </div>
+      <div class="res" id="mu-r"></div>
+      <p class="tip">Si no sabes p, usa <b>50 %</b>: da la muestra más grande (la más segura). Siempre se <b>redondea hacia arriba</b>.</p>
+    </div>
+
+    <!-- margen de error -->
+    <div class="calc" data-calc="me" hidden>
+      <h3>Margen de error de tu encuesta</h3>
+      <p class="sub">Para la ficha técnica: e = Z·√(p·q / n).</p>
+      <div class="campos">
+        <div class="campo"><label>Confianza</label><select id="me-z"><option value="1.645">90 % · Z 1,645</option><option value="1.96" selected>95 % · Z 1,96</option><option value="2.576">99 % · Z 2,576</option></select></div>
+        <div class="campo"><label>Muestra n</label><input id="me-n" type="number" inputmode="numeric" value="200"></div>
+        <div class="campo ancho"><label>p (%)</label><input id="me-p" type="number" inputmode="decimal" value="50"></div>
+      </div>
+      <div class="res" id="me-r"></div>
+    </div>
+
+    <!-- T2B -->
+    <div class="calc" data-calc="t2" hidden>
+      <h3>Top two boxes (T2B)</h3>
+      <p class="sub">Cuántas personas marcaron cada punto de la escala de 5.</p>
+      <div class="campos">
+        <div class="campo"><label>5 · Muy</label><input class="t2" type="number" inputmode="numeric" value="38"></div>
+        <div class="campo"><label>4</label><input class="t2" type="number" inputmode="numeric" value="62"></div>
+        <div class="campo"><label>3 · Neutro</label><input class="t2" type="number" inputmode="numeric" value="50"></div>
+        <div class="campo"><label>2</label><input class="t2" type="number" inputmode="numeric" value="30"></div>
+        <div class="campo"><label>1 · Nada</label><input class="t2" type="number" inputmode="numeric" value="20"></div>
+        <div class="campo"><label>Norma de acción (%)</label><input id="t2-norma" type="number" inputmode="decimal" value="60"></div>
+      </div>
+      <div class="res" id="t2-r"></div>
+    </div>
+
+    <!-- NPS -->
+    <div class="calc" data-calc="np" hidden>
+      <h3>Net Promoter Score (NPS)</h3>
+      <p class="sub">Pregunta 0 a 10: «¿Qué tan probable es que nos recomiendes?»</p>
+      <div class="campos">
+        <div class="campo"><label>Promotores 9–10</label><input class="np" type="number" inputmode="numeric" value="80"></div>
+        <div class="campo"><label>Pasivos 7–8</label><input class="np" type="number" inputmode="numeric" value="70"></div>
+        <div class="campo ancho"><label>Detractores 0–6</label><input class="np" type="number" inputmode="numeric" value="50"></div>
+      </div>
+      <div class="res" id="np-r"></div>
+    </div>
+
+    <!-- Ji-cuadrada -->
+    <div class="calc" data-calc="ch" hidden>
+      <h3>Ji-cuadrada (χ²) de independencia</h3>
+      <p class="sub">Escribe las frecuencias observadas de tu tabla cruzada.</p>
+      <div class="campos">
+        <div class="campo"><label>Filas</label><select id="ch-f"><option>2</option><option>3</option><option>4</option></select></div>
+        <div class="campo"><label>Columnas</label><select id="ch-c"><option>2</option><option>3</option><option>4</option></select></div>
+      </div>
+      <div class="grid-chi" id="ch-g"></div>
+      <div class="res" id="ch-r"></div>
+    </div>
+
+    <!-- Prueba t -->
+    <div class="calc" data-calc="tt" hidden>
+      <h3>Prueba t: comparar dos medias</h3>
+      <p class="sub">Para dos grupos o dos recetas: t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂).</p>
+      <div class="campos">
+        <div class="campo"><label>Media 1</label><input id="tt-m1" type="number" inputmode="decimal" value="5.9"></div>
+        <div class="campo"><label>Media 2</label><input id="tt-m2" type="number" inputmode="decimal" value="5.4"></div>
+        <div class="campo"><label>Desv. est. 1</label><input id="tt-s1" type="number" inputmode="decimal" value="1.0"></div>
+        <div class="campo"><label>Desv. est. 2</label><input id="tt-s2" type="number" inputmode="decimal" value="1.1"></div>
+        <div class="campo"><label>n 1</label><input id="tt-n1" type="number" inputmode="numeric" value="60"></div>
+        <div class="campo"><label>n 2</label><input id="tt-n2" type="number" inputmode="numeric" value="60"></div>
+      </div>
+      <div class="res" id="tt-r"></div>
+    </div>
+
+    <!-- estratificado / sistemático -->
+    <div class="calc" data-calc="es" hidden>
+      <h3>Muestreo estratificado y sistemático</h3>
+      <p class="sub">Reparte n en proporción a cada estrato: nₕ = n × Nₕ / N.</p>
+      <div class="campos">
+        <div class="campo ancho"><label>Muestra total n</label><input id="es-n" type="number" inputmode="numeric" value="200"></div>
+        <div class="campo"><label>Estrato A · Nₕ</label><input class="es" type="number" inputmode="numeric" value="5000"></div>
+        <div class="campo"><label>Estrato B · Nₕ</label><input class="es" type="number" inputmode="numeric" value="3000"></div>
+        <div class="campo"><label>Estrato C · Nₕ</label><input class="es" type="number" inputmode="numeric" value="2000"></div>
+        <div class="campo"><label>Estrato D · Nₕ</label><input class="es" type="number" inputmode="numeric" placeholder="opcional"></div>
+      </div>
+      <div class="res" id="es-r"></div>
+    </div>
+  </section>
+
+  <!-- ================= PROYECTO ================= -->
+  <section class="vista" id="v-proyecto" hidden>
+    <h2 class="tv">Trabajo final<small>Marca lo que ya tienes: se guarda en tu celular</small></h2>
+    <div class="prog">
+      <div class="anillo" id="anillo" style="--p:0"><span id="pct">0 %</span></div>
+      <div><b id="progT">Empecemos</b><p id="progS">0 de 0 puntos listos</p></div>
+    </div>
+    <div id="checklist"></div>
+    <div class="alerta"><b>Errores que bajan nota:</b> dos preguntas en una · opciones que se cruzan (1 a 3 / 3 a 5) · preguntas que inducen · faltan «Otro» o «No sabe» · decir «causa» cuando solo hay relación · decir «demostramos H0» cuando p ≥ 0,05 · tablas sin lectura.</div>
+    <div class="fila-b"><button class="btn sec mini" id="btnReset" type="button">Borrar mis marcas</button></div>
+  </section>
+
+  <!-- ================= QR ================= -->
+  <section class="vista" id="v-qr" hidden>
+    <h2 class="tv">Código QR<small>Escanéalo y tendrás el formulario en tu celular</small></h2>
+    <div class="qrc">
+      <div class="marco">
+        <div id="qr"><span style="color:#999;font-size:13px">Generando QR…</span></div>
+        <div class="lg"><img src="marca/logo-tj.png" alt=""></div>
+      </div>
+      <h3>Formulario · Investigación Cuantitativa</h3>
+      <p class="url" id="qrUrl"></p>
+      <div class="fila-b" style="justify-content:center">
+        <button class="btn mini" id="btnDescargar" type="button">&#11015; Descargar QR</button>
+        <button class="btn sec mini" id="btnCopiar" type="button">Copiar enlace</button>
+      </div>
+    </div>
+    <div class="pasos-i">
+      <div><b class="n">1</b><span>Abre la <b>cámara</b> del celular y apunta al código.</span></div>
+      <div><b class="n">2</b><span>Toca el enlace que aparece.</span></div>
+      <div><b class="n">3</b><span>Instálalo como app: en Android, menú <b>⋮ › Agregar a la pantalla principal</b>; en iPhone, <b>Compartir › Agregar a inicio</b>.</span></div>
+    </div>
+  </section>
+
+  <p class="pie">Thomas Jefferson · Investigación Cuantitativa · Casos con datos ficticios de clase (Quinua Fresh)</p>
+</div>
+
+<nav class="nav" id="nav">
+  <button type="button" data-v="inicio" class="on"><span class="i">&#127968;</span>Inicio</button>
+  <button type="button" data-v="formulas"><span class="i">&#8721;</span>Fórmulas</button>
+  <button type="button" data-v="calcular"><span class="i">&#129518;</span>Calcular</button>
+  <button type="button" data-v="proyecto"><span class="i">&#9989;</span>Proyecto</button>
+  <button type="button" data-v="qr"><span class="i">&#9638;</span>QR</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){ return document.getElementById(id); };
+var qq=function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+var LS='ic_formulario_movil_v1';
+var URL_APP='https://eduardoaeges.github.io/cursos_edu/ic-formulario-movil.html';
+
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function num(v){ v=String(v==null?'':v).replace(',','.').trim(); if(v==='') return NaN; return Number(v); }
+function fmt(x,d){ if(!isFinite(x)) return '—'; return x.toLocaleString('es-PE',{minimumFractionDigits:d||0, maximumFractionDigits:d==null?2:d}); }
+function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('ver'); clearTimeout(toast.t); toast.t=setTimeout(function(){ e.classList.remove('ver'); },1800); }
+
+/* helpers para escribir fórmulas */
+function FR(a,b){ return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>'; }
+function RZ(a){ return '√<span class="rz">'+a+'</span>'; }
+
+/* ================= FÓRMULAS ================= */
+var CAT=['Todo','Muestreo','Descriptiva','Inferencia','Marketing','Excel'];
+var F=[
+ { c:'Muestreo', t:'Tamaño de muestra para una proporción', k:'n muestra proporcion z p q error',
+   fx:'n<sub>0</sub> = '+FR('Z<sup>2</sup> · p · q','E<sup>2</sup>'),
+   v:[['n₀','tamaño de muestra (población grande o desconocida)'],['Z','valor de confianza: 1,645 (90 %) · 1,96 (95 %) · 2,576 (99 %)'],['p','proporción esperada; si no se sabe, 0,5'],['q','1 − p'],['E','error máximo aceptado, en decimal (5 % = 0,05)']],
+   xl:'=REDONDEAR.MAS((1,96^2*0,5*0,5)/0,05^2;0)',
+   ej:'Z = 1,96, p = q = 0,5, E = 0,05 → 3,8416 × 0,25 ÷ 0,0025 = 384,16 → n = 385.',
+   tip:'Siempre se <b>redondea hacia arriba</b>. Es la fórmula más usada en el trabajo final.' },
+ { c:'Muestreo', t:'Corrección por población finita', k:'n finita poblacion N correccion',
+   fx:'n = '+FR('n<sub>0</sub>','1 + '+FR('n<sub>0</sub> − 1','N')),
+   v:[['n','muestra final ajustada'],['n₀','muestra calculada con la fórmula anterior'],['N','tamaño de la población conocida']],
+   xl:'=REDONDEAR.MAS(B1/(1+(B1-1)/B2);0)',
+   ej:'n₀ = 385 y N = 2 000 → 385 ÷ (1 + 384/2 000) = 323.',
+   tip:'Úsala cuando <b>conoces N</b> (por ejemplo, clientes registrados de una tienda).' },
+ { c:'Muestreo', t:'Tamaño de muestra para una media', k:'n muestra media sigma varianza',
+   fx:'n = '+FR('Z<sup>2</sup> · σ<sup>2</sup>','E<sup>2</sup>'),
+   v:[['σ','desviación estándar esperada (de un piloto o estudio previo)'],['E','error aceptado en las mismas unidades (por ejemplo, S/ 0,50)']],
+   ej:'Z = 1,96, σ = S/ 4, E = S/ 0,50 → 3,8416 × 16 ÷ 0,25 = 245,9 → n = 246.' },
+ { c:'Muestreo', t:'Margen de error (ficha técnica)', k:'margen error ficha tecnica e',
+   fx:'e = Z · '+RZ(FR('p · q','n')),
+   v:[['e','margen de error (±)'],['n','encuestas que lograste']],
+   xl:'=1,96*RAIZ(0,5*0,5/200)',
+   ej:'n = 200, 95 % → 1,96 × √(0,25/200) = 0,0693 → ± 6,9 %.',
+   tip:'Va en la <b>ficha técnica</b> del informe junto al universo, muestra, confianza, método y fecha.' },
+ { c:'Muestreo', t:'Muestreo sistemático', k:'sistematico k intervalo arranque',
+   fx:'k = '+FR('N','n'),
+   v:[['k','intervalo: se elige 1 de cada k'],['Arranque','número al azar entre 1 y k']],
+   xl:'=ALEATORIO.ENTRE(1;k)',
+   ej:'N = 1 000, n = 200 → k = 5. Si el arranque es 3: 3, 8, 13, 18…' },
+ { c:'Muestreo', t:'Muestreo estratificado proporcional', k:'estratificado estrato nh afijacion',
+   fx:'n<sub>h</sub> = n · '+FR('N<sub>h</sub>','N'),
+   v:[['nₕ','encuestas en el estrato h'],['Nₕ','tamaño del estrato'],['N','población total']],
+   ej:'n = 200; distritos con 5 000, 3 000 y 2 000 personas → 100, 60 y 40 encuestas.',
+   tip:'Las encuestas de todos los estratos deben <b>sumar n</b>.' },
+ { c:'Descriptiva', t:'Frecuencia relativa (%) y acumulada', k:'frecuencia porcentaje relativa acumulada tabla',
+   fx:'% = '+FR('f<sub>i</sub>','n')+' × 100',
+   v:[['fᵢ','casos de la categoría'],['n','base (total que respondió)'],['% acum.','suma de los % hasta esa fila (solo ordinal)']],
+   xl:'=B2/$B$6   ·   =SUMA(B2:B5)',
+   ej:'Semanal: 76 de 200 → 38 %. Diario 10 % + semanal 38 % = 48 % al menos una vez por semana.',
+   tip:'Siempre indica la <b>base</b>: «Base: 200 jóvenes que consumen quinua».' },
+ { c:'Descriptiva', t:'Media, mediana, moda y desviación', k:'promedio media mediana moda desviacion estandar',
+   fx:'x̄ = '+FR('Σ x<sub>i</sub>','n'),
+   v:[['Media','promedio: escalas Likert y números (razón)'],['Mediana','el valor del medio; mejor si hay datos extremos'],['Moda','el valor más repetido (nominal)'],['s','desviación estándar: cuánto se alejan los datos de la media']],
+   xl:'=PROMEDIO(E2:E81)  =MEDIANA(E2:E81)  =MODA.UNO(B2:B81)  =DESVEST.M(E2:E81)',
+   ej:'80 precios que suman S/ 372 → media = S/ 4,65.' },
+ { c:'Descriptiva', t:'Qué se calcula con cada nivel de medición', k:'nominal ordinal intervalo razon likert nivel medicion escala',
+   fx:'Nivel → medida',
+   tb:[['Nominal','categorías sin orden','frecuencias, %, moda'],['Ordinal','categorías con orden','%, % acumulado, mediana'],['Intervalo (Likert)','puntajes 1 a 5','media y T2B'],['Razón','cero real: S/, años','media, mediana, mín, máx']],
+   th:['Nivel','Qué es','Qué calcular'] },
+ { c:'Descriptiva', t:'% de columna en una tabla cruzada', k:'tabla cruzada contingencia porcentaje columna comparar grupos segmentar',
+   fx:'% col = '+FR('celda','total de su columna')+' × 100',
+   v:[['Regla','cada grupo (columna) suma 100 %'],['Lectura','en horizontal: compara el mismo dato entre grupos']],
+   ej:'Pide por app: jóvenes 70 % vs. adultos 52 % → 18 puntos de diferencia.',
+   tip:'Una diferencia de <b>10 puntos o más</b> vale la pena contarla. Cada grupo necesita <b>al menos 30 personas</b>.' },
+ { c:'Inferencia', t:'Hipótesis, alfa y p-valor', k:'hipotesis h0 h1 alfa p valor significancia',
+   fx:'p &lt; α → se rechaza H<sub>0</sub>',
+   v:[['H₀','«no pasa nada»: la diferencia es casualidad'],['H₁','«sí pasa algo»: la diferencia es real'],['α','riesgo de equivocarnos que aceptamos: 0,05'],['p','probabilidad de ver esa diferencia solo por casualidad']],
+   tip:'Si p ≥ 0,05 se dice «<b>no hay pruebas suficientes</b>», nunca «demostramos que no influye».' },
+ { c:'Inferencia', t:'Frecuencia esperada', k:'esperada frecuencia ji chi',
+   fx:'E = '+FR('total fila × total columna','total general'),
+   ej:'Mujeres 100, eligen maracuyá 105, total 200 → E = 100 × 105 ÷ 200 = 52,5.',
+   tip:'Es lo que veríamos <b>si H₀ fuera cierta</b>. Cada esperada debería ser 5 o más.' },
+ { c:'Inferencia', t:'Ji-cuadrada (χ²) de independencia', k:'ji chi cuadrada cuadrado independencia relacion tabla cruzada',
+   fx:'χ<sup>2</sup> = Σ '+FR('(O − E)<sup>2</sup>','E'),
+   v:[['O','frecuencia observada'],['E','frecuencia esperada'],['gl','(filas − 1) × (columnas − 1)']],
+   tb:[['1 (2×2)','3,84'],['2 (2×3)','5,99'],['3 (2×4)','7,81'],['4 (3×3)','9,49'],['6 (3×4)','12,59']], th:['gl','χ² crítico (α = 5 %)'],
+   xl:'=PRUEBA.CHICUAD(observados;esperados)   ·   =INV.CHICUAD.CD(0,05;gl)',
+   ej:'χ² = 1,07 + 1,18 + 1,07 + 1,18 = 4,51 > 3,84 → la preferencia cambia según el sexo.',
+   tip:'Úsala con <b>dos preguntas de categorías</b> (sexo × marca, distrito × lugar de compra). Se dice «hay relación», no «causa».' },
+ { c:'Inferencia', t:'Prueba t: comparar dos medias', k:'prueba t medias comparar recetas grupos student',
+   fx:'t = '+FR('x̄<sub>1</sub> − x̄<sub>2</sub>',RZ(FR('s<sub>1</sub><sup>2</sup>','n<sub>1</sub>')+' + '+FR('s<sub>2</sub><sup>2</sup>','n<sub>2</sub>'))),
+   v:[['x̄','media de cada grupo'],['s','desviación estándar'],['n','personas por grupo'],['Regla','|t| &gt; 1,96 → diferencia significativa (α = 5 %)']],
+   xl:'=PRUEBA.T(rango1;rango2;2;3)   → devuelve el p-valor',
+   ej:'B 5,9 (s 1,0) vs. A 5,4 (s 1,1), 60 c/u → t = 0,5 ÷ 0,192 = 2,61 > 1,96: gana B.',
+   tip:'Más muestra = más poder: con las mismas medias, 100 por grupo sale significativo y 20 no.' },
+ { c:'Marketing', t:'Top two boxes (T2B)', k:'t2b top two boxes intencion compra agrado likert',
+   fx:'T2B = '+FR('casilla 5 + casilla 4','total')+' × 100',
+   v:[['Escala 1–7','T2B = los que marcan 6 y 7'],['Top box','solo la casilla más alta'],['Norma de acción','mínimo exigido antes de ver los datos (por ejemplo, 60 %)']],
+   xl:'=CONTAR.SI(F2:F81;">=4")/CONTAR(F2:F81)',
+   ej:'38 + 62 de 200 → T2B = 50 %. Con norma de 60 %, el concepto no pasa.' },
+ { c:'Marketing', t:'Net Promoter Score (NPS)', k:'nps promotores detractores pasivos recomendacion satisfaccion',
+   fx:'NPS = % promotores − % detractores',
+   v:[['9–10','promotores'],['7–8','pasivos (no cuentan)'],['0–6','detractores'],['Rango','de −100 a +100']],
+   xl:'=(CONTAR.SI(G2:G201;">=9")-CONTAR.SI(G2:G201;"<=6"))/CONTAR(G2:G201)*100',
+   ej:'80 promotores y 50 detractores de 200 → 40 % − 25 % = NPS 15.' },
+ { c:'Marketing', t:'Importancia vs. agrado por atributo', k:'atributo importancia agrado mejora producto',
+   fx:'Mejorar primero: importa mucho y gusta poco',
+   tb:[['Sabor','60 %','85 %','Mantener'],['Textura','35 %','70 %','Mejorar ya'],['Envase','70 %','30 %','Fortaleza secundaria'],['Precio','25 %','40 %','Revisar']], th:['Atributo','Agrado','Import.','Acción'] },
+ { c:'Marketing', t:'Mapa de posicionamiento', k:'posicionamiento mapa imagen marca atributos dispersion',
+   fx:'Punto de cada marca = (promedio X ; promedio Y)',
+   v:[['Ejes','dos atributos de la batería (p. ej. saludable y precio accesible)'],['Cruce','los ejes se cruzan en el promedio del mercado'],['Lectura','cuadrante, cercanía (quién compite con quién) y distancia al ideal']],
+   xl:'=PROMEDIO(B2:B201) por marca → Insertar › Dispersión',
+   tip:'<b>Punto de diferencia</b>: donde tu marca destaca sola. <b>Punto de paridad</b>: donde todas se parecen.' },
+ { c:'Marketing', t:'Segmentación', k:'segmentacion demografica geografica psicografica conductual perfil',
+   fx:'Segmentar = separar y comparar',
+   tb:[['Demográfica','edad, sexo, NSE'],['Geográfica','distrito, zona'],['Psicográfica','estilo de vida, valores'],['Conductual','frecuencia, lealtad, ocasión']], th:['Tipo','Ejemplos'],
+   tip:'El perfil de cada grupo responde: ¿quién es?, ¿qué hace?, ¿qué piensa?, ¿qué necesita?' },
+ { c:'Excel', t:'Funciones para contar', k:'excel contar si conjunto contara',
+   fx:'CONTAR.SI · CONTAR.SI.CONJUNTO',
+   tb:[['=CONTAR.SI(B2:B81;1)','cuántos marcaron el código 1'],['=CONTAR.SI(F2:F81;">=4")','T2B en escala de 5'],['=CONTAR.SI.CONJUNTO(B2:B81;1;D2:D81;2)','código 1 y varón'],['=CONTARA(A2:A81)','encuestas registradas']], th:['Fórmula','Para qué'] },
+ { c:'Excel', t:'Funciones estadísticas', k:'excel promedio mediana desvest prueba chicuad inv',
+   fx:'Estadística en Excel',
+   tb:[['=PROMEDIO(rango)','media'],['=MEDIANA(rango)','mediana'],['=MODA.UNO(rango)','moda'],['=DESVEST.M(rango)','desviación estándar'],['=MIN / =MAX','mínimo y máximo'],['=PRUEBA.CHICUAD(obs;esp)','p-valor de χ²'],['=PRUEBA.T(r1;r2;2;3)','p-valor de la t'],['=DISTR.NORM.ESTAND.INV(0,975)','Z = 1,96']], th:['Fórmula','Devuelve'],
+   tip:'En Excel en español el separador es <b>punto y coma ( ; )</b> y el decimal, <b>coma</b>.' },
+ { c:'Excel', t:'La base de datos', k:'base datos codificacion libro codigos matriz fila columna',
+   fx:'1 fila = 1 encuestado · 1 columna = 1 variable',
+   v:[['Código','número de cada alternativa (1 Bodega, 2 Supermercado…)'],['Libro de códigos','hoja que explica cada variable y sus códigos'],['Nombre','corto y claro: P3_Lugar, P5_Intencion, D1_Sexo'],['Múltiple','una columna por opción (1 = marcó, 0 = no)']],
+   tip:'La fila 1 son los títulos; los datos empiezan en la fila 2.' }
+];
+
+var cat='Todo';
+function pintaChips(){
+  $('chips').innerHTML=CAT.map(function(c){ return '<button type="button" class="'+(c===cat?'on':'')+'" data-c="'+c+'">'+c+'</button>'; }).join('');
+}
+function quitaTildes(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+function tarjeta(f){
+  var h='<details class="fc"><summary><span class="tg">'+esc(f.c)+'</span><span class="nm">'+esc(f.t)+'</span><span class="fl">&#9662;</span></summary><div class="cu">';
+  h+='<div class="fx">'+f.fx+'</div>';
+  if(f.v) h+='<ul class="dn">'+f.v.map(function(x){ return '<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'; }).join('')+'</ul>';
+  if(f.tb) h+='<table class="tb"><thead><tr>'+f.th.map(function(x){ return '<th>'+esc(x)+'</th>'; }).join('')+'</tr></thead><tbody>'+
+    f.tb.map(function(r){ return '<tr>'+r.map(function(x,i){ return '<td'+(i>0&&/^[\d,\s%.]+$/.test(x)?' class="n"':'')+'>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table>';
+  if(f.xl) h+='<div class="xl">'+esc(f.xl)+'</div>';
+  if(f.ej) h+='<div class="ej">'+esc(f.ej)+'</div>';
+  if(f.tip) h+='<p class="tip">'+f.tip+'</p>';
+  return h+'</div></details>';
+}
+function pintaLista(){
+  var q=quitaTildes($('buscar').value.trim());
+  var l=F.filter(function(f){
+    if(cat!=='Todo' && f.c!==cat) return false;
+    if(!q) return true;
+    return quitaTildes(f.t+' '+f.k+' '+f.c).indexOf(q)>=0;
+  });
+  $('lista').innerHTML = l.length ? l.map(tarjeta).join('') : '<p class="vacio">No encontré esa fórmula. Prueba con otra palabra.</p>';
+  if(q && l.length && l.length<=3) qq('#lista details').forEach(function(d){ d.open=true; });
+}
+$('chips').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; cat=b.dataset.c; pintaChips(); pintaLista(); });
+$('buscar').addEventListener('input',pintaLista);
+pintaChips(); pintaLista();
+
+/* ================= CALCULADORAS ================= */
+function res(id,k,v,d,pasos,ver){
+  var h='<div class="k">'+k+'</div><div class="v">'+v+'</div>'+(d?'<div class="d">'+d+'</div>':'')+(pasos?'<div class="pasos">'+esc(pasos)+'</div>':'');
+  $(id).innerHTML=h;
+  var old=$(id).nextElementSibling;
+  if(old && old.classList.contains('veredicto')) old.remove();
+  if(ver){ var dv=document.createElement('div'); dv.className='veredicto '+(ver[0]?'si':'no'); dv.innerHTML=ver[1]; $(id).after(dv); }
+}
+function sinDatos(id){ res(id,'Resultado','—','Completa los datos para calcular.'); }
+
+function calcMu(){
+  var z=num($('mu-z').value), e=num($('mu-e').value)/100, p=num($('mu-p').value)/100, N=num($('mu-n').value);
+  if(!(e>0) || !(p>0&&p<1)) return sinDatos('mu-r');
+  var n0=z*z*p*(1-p)/(e*e), n0r=Math.ceil(n0-1e-9);
+  var pasos='n₀ = '+fmt(z,3)+'² × '+fmt(p,2)+' × '+fmt(1-p,2)+' ÷ '+fmt(e,3)+'² = '+fmt(n0,2);
+  if(N>0){
+    var n=n0/(1+(n0-1)/N), nr=Math.ceil(n-1e-9);
+    pasos+='\nn = '+fmt(n0,2)+' ÷ (1 + ('+fmt(n0,2)+' − 1) ÷ '+fmt(N,0)+') = '+fmt(n,2);
+    res('mu-r','Encuestas necesarias',fmt(nr,0),'Sin corrección serían '+fmt(n0r,0)+'. Población N = '+fmt(N,0)+'.',pasos);
+  } else res('mu-r','Encuestas necesarias',fmt(n0r,0),'Población grande o desconocida.',pasos);
+}
+function calcMe(){
+  var z=num($('me-z').value), n=num($('me-n').value), p=num($('me-p').value)/100;
+  if(!(n>0) || !(p>0&&p<1)) return sinDatos('me-r');
+  var e=z*Math.sqrt(p*(1-p)/n);
+  res('me-r','Margen de error','± '+fmt(e*100,1)+' %','Escríbelo así en la ficha técnica.','e = '+fmt(z,3)+' × √('+fmt(p,2)+' × '+fmt(1-p,2)+' ÷ '+fmt(n,0)+') = '+fmt(e,4));
+}
+function calcT2(){
+  var v=qq('.t2').map(function(i){ return num(i.value)||0; }), tot=v.reduce(function(a,b){ return a+b; },0), norma=num($('t2-norma').value);
+  if(!(tot>0)) return sinDatos('t2-r');
+  var t2=(v[0]+v[1])/tot*100, tb=v[0]/tot*100, b2=(v[3]+v[4])/tot*100, media=(5*v[0]+4*v[1]+3*v[2]+2*v[3]+v[4])/tot;
+  var ver=isFinite(norma)?(t2>=norma?[true,'&#10004; Supera la norma de acción de '+fmt(norma,0)+' %: el concepto pasa.']:[false,'&#9888; No alcanza la norma de '+fmt(norma,0)+' %: vuelve a la etapa anterior.']):null;
+  res('t2-r','Top two boxes',fmt(t2,1)+' %','Top box '+fmt(tb,1)+' % · Bottom two '+fmt(b2,1)+' % · Media '+fmt(media,2)+' de 5 · Base '+fmt(tot,0),'T2B = ('+v[0]+' + '+v[1]+') ÷ '+tot+' × 100',ver);
+}
+function calcNp(){
+  var v=qq('.np').map(function(i){ return num(i.value)||0; }), tot=v[0]+v[1]+v[2];
+  if(!(tot>0)) return sinDatos('np-r');
+  var pp=v[0]/tot*100, pd=v[2]/tot*100, nps=pp-pd;
+  var zona=nps<0?'Negativo: hay más críticos que fans.':nps<30?'Positivo, con espacio para mejorar.':nps<70?'Muy bueno.':'Excelente.';
+  res('np-r','NPS',(nps>0?'+':'')+fmt(nps,0),zona+' Promotores '+fmt(pp,1)+' % · Pasivos '+fmt(v[1]/tot*100,1)+' % · Detractores '+fmt(pd,1)+' %','NPS = '+fmt(pp,1)+' − '+fmt(pd,1));
+}
+/* --- ji-cuadrada --- */
+var CHI_DEF=[[60,40],[45,55]];
+function armaChi(){
+  var f=+$('ch-f').value, c=+$('ch-c').value, old=leeChi();
+  var h='<table><tr><th></th>';
+  for(var j=0;j<c;j++) h+='<th>Col '+(j+1)+'</th>';
+  h+='</tr>';
+  for(var i=0;i<f;i++){
+    h+='<tr><th>Fila '+(i+1)+'</th>';
+    for(var j2=0;j2<c;j2++){
+      var v=(old&&old[i]&&old[i][j2]!=null&&!isNaN(old[i][j2]))?old[i][j2]:(CHI_DEF[i]&&CHI_DEF[i][j2]!=null?CHI_DEF[i][j2]:'');
+      h+='<td><input type="number" inputmode="numeric" data-i="'+i+'" data-j="'+j2+'" value="'+v+'"></td>';
+    }
+    h+='</tr>';
+  }
+  $('ch-g').innerHTML=h+'</table>';
+  calcCh();
+}
+function leeChi(){
+  var ins=qq('#ch-g input'); if(!ins.length) return null;
+  var m=[]; ins.forEach(function(x){ var i=+x.dataset.i, j=+x.dataset.j; (m[i]=m[i]||[])[j]=num(x.value); }); return m;
+}
+/* gamma incompleta regularizada para el p-valor */
+function lgamma(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];
+  var y=x, t=x+5.5; t-=(x+0.5)*Math.log(t); var s=1.000000000190015; for(var j=0;j<6;j++) s+=c[j]/++y; return -t+Math.log(2.5066282746310005*s/x); }
+function gammaP(a,x){
+  if(x<=0) return 0;
+  if(x<a+1){ var ap=a, sum=1/a, del=sum; for(var n=0;n<300;n++){ ap++; del*=x/ap; sum+=del; if(Math.abs(del)<Math.abs(sum)*1e-12) break; } return sum*Math.exp(-x+a*Math.log(x)-lgamma(a)); }
+  var b=x+1-a, c=1/1e-300, d=1/b, h=d;
+  for(var i=1;i<300;i++){ var an=-i*(i-a); b+=2; d=an*d+b; if(Math.abs(d)<1e-300) d=1e-300; c=b+an/c; if(Math.abs(c)<1e-300) c=1e-300; d=1/d; var dl=d*c; h*=dl; if(Math.abs(dl-1)<1e-12) break; }
+  return 1-Math.exp(-x+a*Math.log(x)-lgamma(a))*h;
+}
+function pChi(x,gl){ return 1-gammaP(gl/2,x/2); }
+var CRIT={1:3.84,2:5.99,3:7.81,4:9.49,6:12.59,9:16.92};
+function calcCh(){
+  var m=leeChi(); if(!m) return;
+  var f=m.length, c=m[0].length, ok=true, R=[], C=[], T=0, i, j;
+  for(i=0;i<f;i++) for(j=0;j<c;j++) if(!(m[i][j]>=0)) ok=false;
+  if(!ok) return sinDatos('ch-r');
+  for(i=0;i<f;i++){ R[i]=0; for(j=0;j<c;j++){ R[i]+=m[i][j]; C[j]=(C[j]||0)+m[i][j]; } T+=R[i]; }
+  if(!(T>0) || R.some(function(x){ return x===0; }) || C.some(function(x){ return x===0; })) return sinDatos('ch-r');
+  var chi=0, pocas=0, pasos=[];
+  for(i=0;i<f;i++) for(j=0;j<c;j++){ var E=R[i]*C[j]/T; if(E<5) pocas++; var d=Math.pow(m[i][j]-E,2)/E; chi+=d; pasos.push('F'+(i+1)+'C'+(j+1)+': ('+m[i][j]+' − '+fmt(E,2)+')² ÷ '+fmt(E,2)+' = '+fmt(d,2)); }
+  var gl=(f-1)*(c-1), p=pChi(chi,gl), cr=CRIT[gl];
+  var ver= p<0.05 ? [true,'&#10004; p &lt; 0,05'+(cr?' y χ² &gt; '+fmt(cr,2):'')+': hay relación entre las dos variables. Se rechaza H₀.'] : [false,'&#9888; p ≥ 0,05: no hay pruebas suficientes de relación. No se rechaza H₀.'];
+  res('ch-r','χ² calculada',fmt(chi,2),'gl = '+gl+(cr?' · crítico 5 % = '+fmt(cr,2):'')+' · p-valor = '+fmt(p,4)+(pocas?' · ojo: '+pocas+' celda(s) con esperada &lt; 5':''),pasos.join('\n'),ver);
+}
+$('ch-f').addEventListener('change',armaChi); $('ch-c').addEventListener('change',armaChi);
+$('ch-g').addEventListener('input',calcCh);
+
+/* --- prueba t --- */
+function normP(z){ /* p-valor bilateral con la normal (n grandes) */
+  var t=1/(1+0.2316419*Math.abs(z)), d=0.3989423*Math.exp(-z*z/2);
+  var q=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274)))); return 2*q; }
+function calcTt(){
+  var m1=num($('tt-m1').value), m2=num($('tt-m2').value), s1=num($('tt-s1').value), s2=num($('tt-s2').value), n1=num($('tt-n1').value), n2=num($('tt-n2').value);
+  if([m1,m2,s1,s2,n1,n2].some(function(x){ return !isFinite(x); }) || !(n1>1&&n2>1) || !(s1>=0&&s2>=0) || (s1===0&&s2===0)) return sinDatos('tt-r');
+  var ee=Math.sqrt(s1*s1/n1+s2*s2/n2), t=(m1-m2)/ee, p=normP(t);
+  var ver= Math.abs(t)>1.96 ? [true,'&#10004; |t| &gt; 1,96: la diferencia entre las medias es real (gana la media '+(m1>m2?'1':'2')+').'] : [false,'&#9888; |t| ≤ 1,96: la diferencia puede ser casualidad. Decide con T2B, atributos y costo.'];
+  res('tt-r','t calculada',fmt(t,2),'Diferencia '+fmt(m1-m2,2)+' · error estándar '+fmt(ee,3)+' · p ≈ '+fmt(p,4)+(n1<30||n2<30?' · con menos de 30 por grupo el criterio 1,96 es aproximado':''),'t = ('+m1+' − '+m2+') ÷ √('+s1+'²/'+n1+' + '+s2+'²/'+n2+') = '+fmt(t,3),ver);
+}
+/* --- estratos --- */
+function calcEs(){
+  var n=num($('es-n').value), v=qq('.es').map(function(i){ return num(i.value); }), L='ABCD';
+  var N=0; v.forEach(function(x){ if(x>0) N+=x; });
+  if(!(n>0) || !(N>0)) return sinDatos('es-r');
+  var ex=[], base=0;
+  v.forEach(function(x,i){ if(x>0){ var r=n*x/N; ex.push({l:L[i],N:x,r:r,f:Math.floor(r)}); base+=Math.floor(r); } });
+  var falta=Math.round(n)-base; ex.slice().sort(function(a,b){ return (b.r-b.f)-(a.r-a.f); }).forEach(function(e){ if(falta>0){ e.f++; falta--; } });
+  var k=N/n;
+  res('es-r','Encuestas por estrato',ex.map(function(e){ return e.l+' '+e.f; }).join(' · '),'Suman '+fmt(ex.reduce(function(a,e){ return a+e.f; },0),0)+' de '+fmt(n,0)+'. Si fuera sistemático: k = '+fmt(N,0)+' ÷ '+fmt(n,0)+' = '+fmt(k,2)+' (1 de cada '+Math.floor(k)+').',ex.map(function(e){ return 'n'+e.l+' = '+fmt(n,0)+' × '+fmt(e.N,0)+' ÷ '+fmt(N,0)+' = '+fmt(e.r,2); }).join('\n'));
+}
+
+var CALC={mu:calcMu, me:calcMe, t2:calcT2, np:calcNp, ch:calcCh, tt:calcTt, es:calcEs};
+qq('.calc').forEach(function(c){ c.addEventListener('input',function(){ var f=CALC[c.dataset.calc]; if(f) f(); }); c.addEventListener('change',function(){ var f=CALC[c.dataset.calc]; if(f && c.dataset.calc!=='ch') f(); }); });
+$('segCalc').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  qq('#segCalc button').forEach(function(x){ x.classList.toggle('on',x===b); });
+  qq('.calc').forEach(function(c){ c.hidden=c.dataset.calc!==b.dataset.c; });
+  b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+});
+calcMu(); calcMe(); calcT2(); calcNp(); armaChi(); calcTt(); calcEs();
+
+/* ================= PROYECTO ================= */
+var PRO=[
+ { t:'Problemática', q:'¿Qué quiero saber, de quién, dónde, cuándo y para qué decisión?', i:[
+   'Tema claro: producto o servicio, público y ciudad',
+   'Los cinco pilares: qué, a quiénes, dónde, cuándo y qué decisión se tomará',
+   'Pregunta: ¿Cuál es [qué medir] de [producto] entre [quiénes] en [dónde] durante [cuándo]?' ]},
+ { t:'Objetivos e hipótesis', q:'La pregunta convertida en acción.', i:[
+   'Objetivo general con verbo: determinar, establecer, medir…',
+   'Objetivos específicos (cada uno es una dimensión del estudio)',
+   'Hipótesis H₀ y H₁ para al menos una relación o comparación',
+   'Matriz: variable → dimensión → indicador → pregunta → escala' ]},
+ { t:'Diseño muestral', q:'¿A quiénes, cuántos, cómo y dónde?', i:[
+   'Población objetivo definida (edad, zona, condición de consumo)',
+   'Tamaño de muestra calculado con Z, p, q y E (y N si la conoces)',
+   'Técnica de muestreo justificada (aleatorio, sistemático, estratificado…)',
+   'Forma de captación: online, en punto de venta, etc.' ]},
+ { t:'Cuestionario', q:'Una sección por objetivo, en lenguaje sencillo.', i:[
+   'Orden: presentación → filtro → usos → actitudes → perfil → cierre',
+   'Cada pregunta con su nivel de medición (nominal, ordinal, Likert, razón)',
+   'Opciones excluyentes y con «Otro» o «No sabe» cuando hace falta',
+   'Escala de intención o agrado de 5 puntos para el T2B',
+   'Pregunta NPS (0 a 10) si mides satisfacción' ]},
+ { t:'Base de datos', q:'Del cuestionario a la matriz en Excel.', i:[
+   'Libro de códigos (cada alternativa con su número)',
+   'Una fila por encuestado y una columna por variable',
+   'Datos revisados: sin vacíos raros ni códigos fuera de rango' ]},
+ { t:'Tablas y análisis', q:'Cada objetivo termina en una tabla o un número.', i:[
+   'Tablas de frecuencia con % y base (CONTAR.SI)',
+   'Media, mediana o T2B según el nivel de medición',
+   'Al menos una tabla cruzada con % de columna',
+   'Prueba ji-cuadrada o prueba t con su p-valor e interpretación',
+   'Gráficos adecuados: barras, circular, líneas o mapa de posicionamiento',
+   'Cada tabla con su lectura: dato → lectura → implicancia' ]},
+ { t:'Informe final', q:'De lo más importante a lo más detallado.', i:[
+   'Resumen ejecutivo (se escribe al final, va al inicio)',
+   'Ficha técnica: universo, muestra, margen de error, confianza, método y fecha',
+   'Conclusiones que responden la pregunta de investigación con datos',
+   'Recomendaciones de marketing que nacen de un dato',
+   'Fuentes y anexos (cuestionario y base)' ]}
+];
+var CH={}; try{ CH=JSON.parse(localStorage.getItem(LS)||'{}')||{}; }catch(e){ CH={}; }
+function guarda(){ try{ localStorage.setItem(LS,JSON.stringify(CH)); }catch(e){} }
+var abiertos={0:true};
+function pintaPro(){
+  var tot=0, hechos=0, h='';
+  PRO.forEach(function(b,bi){
+    var hb=0; b.i.forEach(function(x,ii){ tot++; if(CH[bi+'.'+ii]){ hechos++; hb++; } });
+    h+='<details class="bloq" data-b="'+bi+'"'+(abiertos[bi]?' open':'')+'><summary><span class="nu">'+(bi+1)+'</span><span class="nm">'+esc(b.t)+'</span><span class="ct'+(hb===b.i.length?' ok':'')+'">'+hb+'/'+b.i.length+'</span></summary><div class="cu"><p class="que">'+esc(b.q)+'</p>'+
+      b.i.map(function(x,ii){ var k=bi+'.'+ii; return '<label class="chk"><input type="checkbox" data-k="'+k+'"'+(CH[k]?' checked':'')+'><span>'+esc(x)+'</span></label>'; }).join('')+'</div></details>';
+  });
+  $('checklist').innerHTML=h;
+  var p=tot?Math.round(hechos/tot*100):0;
+  $('anillo').style.setProperty('--p',p); $('pct').textContent=p+' %';
+  $('progT').textContent= p===100?'¡Trabajo completo! 🎉': p>=60?'Ya casi':'Vas avanzando';
+  if(p===0) $('progT').textContent='Empecemos';
+  $('progS').textContent=hechos+' de '+tot+' puntos listos';
+}
+$('checklist').addEventListener('change',function(e){ var k=e.target.dataset.k; if(!k) return; if(e.target.checked) CH[k]=1; else delete CH[k]; guarda(); pintaPro(); });
+$('checklist').addEventListener('toggle',function(e){ var d=e.target; if(d.dataset && d.dataset.b!=null) abiertos[d.dataset.b]=d.open; },true);
+$('btnReset').addEventListener('click',function(){ if(confirm('¿Borrar todas tus marcas del trabajo final?')){ CH={}; guarda(); pintaPro(); toast('Marcas borradas'); } });
+pintaPro();
+
+/* ================= QR ================= */
+var qrHecho=false;
+function urlApp(){ return /^https?:/.test(location.protocol) && location.hostname && location.hostname!=='localhost' ? location.href.split('#')[0].split('?')[0] : URL_APP; }
+function cargaQR(){
+  if(window.QRCode) return Promise.resolve();
+  return new Promise(function(ok,no){ var s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
+}
+function hazQR(){
+  if(qrHecho) return;
+  var u=urlApp(); $('qrUrl').textContent=u;
+  cargaQR().then(function(){
+    $('qr').innerHTML='';
+    new window.QRCode($('qr'),{ text:u, width:464, height:464, colorDark:'#232326', colorLight:'#ffffff', correctLevel:window.QRCode.CorrectLevel.H });
+    qrHecho=true;
+  }).catch(function(){
+    $('qr').innerHTML='<img alt="Código QR" src="https://api.qrserver.com/v1/create-qr-code/?size=464x464&ecc=H&data='+encodeURIComponent(u)+'">';
+    qrHecho=true;
+  });
+}
+$('btnDescargar').addEventListener('click',function(){
+  var cv=$('qr').querySelector('canvas'), im=$('qr').querySelector('img');
+  if(!cv && !im) return toast('El QR aún se está generando');
+  var W=560, c=document.createElement('canvas'); c.width=W; c.height=W+90; var x=c.getContext('2d');
+  x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height);
+  x.fillStyle='#E31E24'; x.fillRect(0,0,W,10);
+  function fin(){
+    try{ x.drawImage(cv||im,48,40,464,464); }catch(e){}
+    var lg=new Image(); lg.onload=function(){ x.fillStyle='#fff'; x.fillRect(W/2-40,40+232-40,80,80); x.drawImage(lg,W/2-34,40+232-34*lg.height/lg.width,68,68*lg.height/lg.width); sale(); }; lg.onerror=sale; lg.src='marca/logo-tj.png';
+  }
+  function sale(){
+    x.fillStyle='#232326'; x.font='800 24px Nunito, system-ui, sans-serif'; x.textAlign='center';
+    x.fillText('Formulario · Investigación Cuantitativa',W/2,548);
+    x.fillStyle='#505050'; x.font='600 16px Nunito, system-ui, sans-serif'; x.fillText('Escanea con la cámara del celular',W/2,578);
+    try{ var a=document.createElement('a'); a.download='qr-formulario-investigacion-cuantitativa.png'; a.href=c.toDataURL('image/png'); a.click(); }
+    catch(e){ toast('Mantén presionado el QR para guardarlo'); }
+  }
+  fin();
+});
+function copiar(){
+  var u=urlApp();
+  if(navigator.clipboard) navigator.clipboard.writeText(u).then(function(){ toast('Enlace copiado'); },function(){ prompt('Copia el enlace:',u); });
+  else prompt('Copia el enlace:',u);
+}
+$('btnCopiar').addEventListener('click',copiar);
+$('btnCompartir').addEventListener('click',function(){
+  var u=urlApp();
+  if(navigator.share) navigator.share({ title:'Formulario · Investigación Cuantitativa', text:'Fórmulas y guía del trabajo final', url:u }).catch(function(){});
+  else { ir('qr'); }
+});
+
+/* ================= navegación ================= */
+var VISTAS=['inicio','formulas','calcular','proyecto','qr'];
+function ir(v,sinHash){
+  if(VISTAS.indexOf(v)<0) v='inicio';
+  VISTAS.forEach(function(x){ $('v-'+x).hidden = x!==v; });
+  qq('#nav button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===v); });
+  if(v==='qr') hazQR();
+  window.scrollTo(0,0);
+  if(!sinHash) history.replaceState(null,'','#'+v);
+}
+$('nav').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) ir(b.dataset.v); });
+qq('[data-ir]').forEach(function(b){ b.addEventListener('click',function(){ ir(b.dataset.ir); }); });
+ir((location.hash||'#inicio').slice(1),true);
+})();
+</script>
+</body>
+</html>
