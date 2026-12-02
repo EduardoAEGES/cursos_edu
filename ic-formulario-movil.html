@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="3">
+<meta name="version" content="4">
 <meta name="theme-color" content="#E31E24">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -201,6 +201,26 @@
   .campo input:focus, .campo select:focus, .grid-chi input:focus, .busca input:focus{ outline:2px dotted var(--rojo); }
   .ruta, .pasos-i, .qrc{ box-shadow:0 4px 0 #D0D0D6, 0 7px 12px rgba(0,0,0,.12); }
 
+  /* ---------- gráficos, práctica y ajuste a la pantalla ---------- */
+  html,body{ overflow-x:clip; } .app{ overflow-x:clip; }
+  .fx{ white-space:nowrap; overflow-x:auto; padding:12px 10px; }
+  .fxi{ display:inline-block; }
+  .gr{ margin:12px 0 0; padding:10px 6px 8px; background:#fff; border-radius:12px; outline:1.5px dotted #B8B8C0; outline-offset:-4px; box-shadow:inset 0 2px 5px rgba(0,0,0,.06); }
+  .gr figcaption{ font-size:12px; font-weight:800; color:var(--gris); padding:2px 8px 4px; }
+  .gr .svg{ width:100%; height:auto; display:block; }
+  .gr .cp{ margin:2px 8px 4px; font-size:12.5px; color:var(--gris); }
+  .punt{ margin:0 4px 10px; font-size:13px; color:var(--gris); }
+  .qz{ margin-top:14px; padding:14px; border-radius:14px; background:#FFF8F8; outline:2px dotted var(--rojo); outline-offset:-5px; }
+  .qz h4{ margin:0 0 4px; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--rojo); }
+  .qz .qp{ margin:4px 0 10px; font-weight:800; font-size:14.5px; }
+  .qo{ display:block; width:100%; text-align:left; border:0; margin:0 0 9px; padding:11px 12px; border-radius:12px; font:inherit; font-size:14.5px; font-weight:700; color:var(--tinta); background:linear-gradient(#fff,#ECECF0); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), inset 0 -3px 0 rgba(0,0,0,.12), 0 3px 0 rgba(0,0,0,.25); cursor:pointer; overflow-wrap:anywhere; }
+  .qo:active:not(:disabled){ transform:translateY(2px); box-shadow:inset 0 2px 4px rgba(0,0,0,.25), 0 1px 0 rgba(0,0,0,.25); }
+  .qo b{ color:var(--rojo); margin-right:4px; }
+  .qo:disabled{ cursor:default; }
+  .qo.ok{ background:linear-gradient(#3C9B73,#1C6E4E); color:#fff; } .qo.ok b{ color:#fff; }
+  .qo.no{ background:linear-gradient(#F0B355,#C77D12); color:#fff; } .qo.no b{ color:#fff; }
+  .qx{ margin-top:4px; font-size:13.5px; padding:10px 12px; border-radius:10px; background:#fff; outline:1.5px dotted #B8B8C0; outline-offset:-4px; }
+
   @media print{
     .nav,.top .ib,.busca,.seg,.toast{ display:none !important; }
     .app{ box-shadow:none; padding:0; }
@@ -263,6 +283,7 @@
       <input id="buscar" type="search" placeholder="Buscar: muestra, ji, NPS, promedio…" autocomplete="off">
       <div class="chips" id="chips"></div>
     </div>
+    <p class="punt" id="punt"></p>
     <div id="lista"></div>
   </section>
 
@@ -656,6 +677,235 @@ var F=[
    tip:'Si alguna E &lt; 5, agrupa categorías o usa la prueba exacta de Fisher.' }
 ];
 
+/* ================= GRÁFICOS Y PRÁCTICA ================= */
+var RJ='#E31E24', GR1='#BDBDC5', GR2='#505050', INK='#232326', LN='#E3E3E8', VD='#1C6E4E';
+function nice(m){ if(!(m>0)) return 1; var p=Math.pow(10,Math.floor(Math.log10(m))), f=m/p, s=[1,2,4,6,8,10]; for(var i=0;i<s.length;i++) if(f<=s[i]+1e-9) return s[i]*p; return 10*p; }
+function dd(v){ return v%1?1:0; }
+function sv(h,inner,lab){ return '<svg class="svg" viewBox="0 0 320 '+h+'" role="img" aria-label="'+esc(lab||'Gráfico')+'">'+inner+'</svg>'; }
+function tx(x,y,t,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'" font-size="'+(o.s||10)+'" fill="'+(o.c||INK)+'" text-anchor="'+(o.a||'middle')+'" font-weight="'+(o.w||700)+'">'+t+'</text>'; }
+function barP(x,y,w,h,fill,tt){ if(!(h>0)) return ''; var r=Math.min(3,w/2,h); return '<path d="M'+x+' '+(y+h)+'V'+(y+r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'H'+(x+w-r)+'Q'+(x+w)+' '+y+' '+(x+w)+' '+(y+r)+'V'+(y+h)+'Z" fill="'+fill+'"><title>'+esc(tt||'')+'</title></path>'; }
+
+function chBars(o){
+  var W=320,H=o.h||190,L=36,R=12,T=o.leg?34:20,B=36;
+  var S=o.series||[[o.t,o.v]], cats=o.cats, n=cats.length, ns=S.length, mx=0, i, j;
+  S.forEach(function(s){ s[1].forEach(function(v){ if(v>mx) mx=v; }); });
+  (o.hm||[]).forEach(function(h){ if(h[0]>mx) mx=h[0]; });
+  mx=nice(o.max?o.max:mx*1.12);
+  var pw=W-L-R, ph=H-T-B, cw=pw/n, cols=[GR2,RJ,GR1];
+  function Y(v){ return T+ph-v/mx*ph; }
+  var g='';
+  [0,.5,1].forEach(function(f){ var yy=Y(mx*f); g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="'+LN+'"'+(f?' stroke-dasharray="2 3"':'')+'/>'+tx(L-5,yy+3,fmt(mx*f,dd(mx*f))+(o.u||''),{a:'end',s:9,c:'#6E6E76',w:600}); });
+  var gap=2, bw=Math.min(36,(cw*.72-gap*(ns-1))/ns);
+  for(i=0;i<n;i++){
+    var x0=L+i*cw+(cw-(bw*ns+gap*(ns-1)))/2;
+    for(j=0;j<ns;j++){
+      var v=S[j][1][i], x=x0+j*(bw+gap), fill=ns>1?cols[j]:((o.hi&&o.hi.indexOf(i)<0)?GR1:RJ);
+      g+=barP(x,Y(v),bw,ph*v/mx,fill,cats[i].replace('|',' ')+(ns>1?' · '+S[j][0]:'')+': '+fmt(v,dd(v))+(o.u||''));
+      if(o.vals!==false && v>0) g+=tx(x+bw/2,Y(v)-4,fmt(v,dd(v))+(o.u||''),{s:ns>1&&n>3?8.5:9.5});
+    }
+    cats[i].split('|').forEach(function(t,k){ g+=tx(L+i*cw+cw/2,H-B+14+k*11,t,{s:9.5,c:'#4A4A52',w:600}); });
+  }
+  (o.hm||[]).forEach(function(h){ var yy=Y(h[0]); g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="'+INK+'" stroke-width="1.5" stroke-dasharray="5 3"/>'+tx(W-R,yy-4,h[1],{a:'end',s:9.5}); });
+  (o.vm||[]).forEach(function(v){ var xx=L+(v[0]+.5)*cw; g+='<line x1="'+xx+'" x2="'+xx+'" y1="'+(T-4)+'" y2="'+(T+ph)+'" stroke="'+INK+'" stroke-width="1.5" stroke-dasharray="5 3"/>'+tx(xx,T-8,v[1],{s:9.5}); });
+  if(ns>1) S.forEach(function(s,k){ var lx=L+k*118; g+='<rect x="'+lx+'" y="6" width="10" height="10" rx="2" fill="'+cols[k]+'"/>'+tx(lx+14,15,s[0],{a:'start',s:10}); });
+  return sv(H,g,o.t);
+}
+function chH(o){
+  var rows=o.d, W=320, L=92, R=50, rh=30, H=rows.length*rh+32, T=18, mx=0;
+  rows.forEach(function(r){ if(r[1]>mx) mx=r[1]; }); if(o.ref&&o.ref>mx) mx=o.ref;
+  mx=o.max||nice(mx*1.08);
+  var pw=W-L-R, g='';
+  function X(v){ return L+v/mx*pw; }
+  g+='<line x1="'+L+'" x2="'+L+'" y1="'+(T-4)+'" y2="'+(H-10)+'" stroke="'+LN+'" stroke-width="1.5"/>';
+  rows.forEach(function(r,i){ var y=T+i*rh, fill=(o.hi&&o.hi.indexOf(i)<0)?GR1:RJ;
+    g+=tx(L-8,y+16,r[0],{a:'end',s:10,c:'#4A4A52',w:600});
+    g+='<rect x="'+L+'" y="'+(y+5)+'" width="'+Math.max(2,X(r[1])-L)+'" height="16" rx="3" fill="'+fill+'"><title>'+esc(r[0])+': '+r[1]+(o.u||'')+'</title></rect>';
+    g+=tx(X(r[1])+5,y+17,fmt(r[1],dd(r[1]))+(o.u||''),{a:'start',s:10}); });
+  if(o.ref){ g+='<line x1="'+X(o.ref)+'" x2="'+X(o.ref)+'" y1="'+(T-6)+'" y2="'+(H-10)+'" stroke="'+INK+'" stroke-width="1.5" stroke-dasharray="5 3"/>'+tx(X(o.ref),T-9,o.refl||'',{s:9.5}); }
+  return sv(H,g,o.t);
+}
+function chDonut(o){
+  var cx=88,cy=84,r=54,sw=24,C=2*Math.PI*r,tot=0,off=0,g='',cols=[RJ,GR1,GR2];
+  o.d.forEach(function(d){ tot+=d[1]; });
+  o.d.forEach(function(d,i){ var len=d[1]/tot*C; g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+cols[i]+'" stroke-width="'+sw+'" stroke-dasharray="'+Math.max(0,len-2)+' '+(C-len+2)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 '+cx+' '+cy+')"><title>'+esc(d[0])+': '+d[1]+'</title></circle>'; off+=len; });
+  g+=tx(cx,cy+6,o.big,{s:22,w:800})+tx(cx,cy+21,o.sub,{s:9.5,c:'#6E6E76',w:600});
+  o.d.forEach(function(d,i){ var y=58+i*30; g+='<rect x="178" y="'+y+'" width="11" height="11" rx="2" fill="'+cols[i]+'"/>'+tx(194,y+9.5,esc(d[0]),{a:'start',s:11})+tx(194,y+22,fmt(d[1],0)+' ('+fmt(d[1]/tot*100,0)+' %)',{a:'start',s:10,c:'#6E6E76',w:600}); });
+  return sv(168,g,o.t);
+}
+function chStack(o){
+  var W=320,H=224,L=40,T=36,B=34,n=o.cols.length,S=o.series,colr=[RJ,GR2,GR1],ph=H-T-B,cw=(W-L-14)/n,bw=Math.min(84,cw*.62),g='';
+  [0,50,100].forEach(function(p){ var y=T+ph-p/100*ph; g+='<line x1="'+L+'" x2="'+(W-14)+'" y1="'+y+'" y2="'+y+'" stroke="'+LN+'"'+(p?' stroke-dasharray="2 3"':'')+'/>'+tx(L-5,y+3,p+' %',{a:'end',s:9,c:'#6E6E76',w:600}); });
+  o.cols.forEach(function(c,i){ var x=L+i*cw+(cw-bw)/2, acc=0;
+    S.forEach(function(s,k){ var v=s[1][i], h=v/100*ph, y=T+ph-acc-h; acc+=h;
+      g+='<rect x="'+x+'" y="'+(y+1)+'" width="'+bw+'" height="'+Math.max(0,h-2)+'" rx="3" fill="'+colr[k]+'"><title>'+esc(c+' · '+s[0])+': '+v+' %</title></rect>'+tx(x+bw/2,y+h/2+4,v+' %',{s:11,c:k===2?INK:'#fff',w:800}); });
+    g+=tx(x+bw/2,H-B+15,c,{s:10,c:'#4A4A52',w:600}); });
+  S.forEach(function(s,k){ var lx=L+k*118; g+='<rect x="'+lx+'" y="8" width="10" height="10" rx="2" fill="'+colr[k]+'"/>'+tx(lx+14,17,s[0],{a:'start',s:10}); });
+  return sv(H,g,o.t);
+}
+function chSeg(o){
+  var g=tx(160,24,o.head,{s:17,w:800}), x=10, tot=0;
+  o.d.forEach(function(d){ tot+=d[1]; });
+  o.d.forEach(function(d){ var w=d[1]/tot*300; g+='<rect x="'+x+'" y="40" width="'+Math.max(0,w-2)+'" height="32" rx="4" fill="'+d[2]+'"><title>'+esc(d[0])+': '+d[1]+' %</title></rect>'+tx(x+w/2-1,61,d[1]+' %',{s:12,c:d[2]===GR1?INK:'#fff',w:800})+tx(x+w/2-1,90,d[0],{s:9.5,c:'#4A4A52',w:600}); x+=w; });
+  return sv(104,g,o.t);
+}
+function chCurve(o){
+  var W=320,cr=o.crits||[],H=170+cr.length*11,L=12,R=12,T=28,B=34+cr.length*11,x;
+  function pdf(z){ return Math.exp(-z*z/2)/2.5066282746; }
+  function X(z){ return L+(z+3.6)/7.2*(W-L-R); }
+  function Y(p){ return T+(H-T-B)*(1-p/0.42); }
+  function area(a,b){ var d='M'+X(a)+' '+Y(0); for(var z=a;z<=b+1e-9;z+=.05) d+='L'+X(z)+' '+Y(pdf(z)); return d+'L'+X(b)+' '+Y(0)+'Z'; }
+  var g='', fl='<path fill="'+RJ+'" fill-opacity=".32" d="';
+  if(o.crit&&o.tails===2) g+=fl+area(-3.6,-o.crit)+'"/>'+fl+area(o.crit,3.6)+'"/>';
+  if(o.left!=null) g+=fl+area(-3.6,o.left)+'"/>';
+  var d=''; for(x=-3.6;x<=3.6001;x+=.05) d+=(d?'L':'M')+X(x)+' '+Y(pdf(x));
+  g+='<path d="'+d+'" fill="none" stroke="'+GR2+'" stroke-width="2"/><line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="'+GR1+'" stroke-width="1.5"/>';
+  for(x=-3;x<=3;x++) g+='<line x1="'+X(x)+'" x2="'+X(x)+'" y1="'+Y(0)+'" y2="'+(Y(0)+4)+'" stroke="'+GR1+'"/>'+tx(X(x),Y(0)+15,x,{s:9,c:'#6E6E76',w:600});
+  var lab=function(c,t,row){ var yy=Y(0)+26+row*11; return '<line x1="'+X(c)+'" x2="'+X(c)+'" y1="'+Y(pdf(c))+'" y2="'+Y(0)+'" stroke="'+RJ+'" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="'+X(-c)+'" x2="'+X(-c)+'" y1="'+Y(pdf(c))+'" y2="'+Y(0)+'" stroke="'+RJ+'" stroke-width="1.5" stroke-dasharray="4 3"/>'+tx(X(c)-2,yy,t,{a:'end',s:9.5,c:RJ,w:800}); };
+  if(o.crit&&!cr.length) g+=lab(o.crit,'±'+fmt(o.crit,2),0);
+  cr.forEach(function(c,i){ g+=lab(c[0],'±'+fmt(c[0],c[0]===1.645?3:c[0]===2.576?3:2)+' ('+c[1]+')',i); });
+  if(o.tl&&o.crit) g+=tx(X(-o.crit-.8),Y(0)-16,o.tl,{s:9,c:RJ})+tx(X(o.crit+.8),Y(0)-16,o.tl,{s:9,c:RJ});
+  if(o.stat!=null){ var s=Math.max(-3.5,Math.min(3.5,o.stat)); g+='<line x1="'+X(s)+'" x2="'+X(s)+'" y1="'+(T-6)+'" y2="'+Y(0)+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="'+X(s)+'" cy="'+(T-6)+'" r="4" fill="'+INK+'"/>'+tx(X(s),T-14,o.sl||'',{s:11,w:800}); }
+  if(o.al) g+=tx(X(-.2),Y(.12),o.al,{s:12,w:800});
+  return sv(H,g,o.t);
+}
+function chScatter(o){
+  var W=320,H=o.h||236,L=44,R=18,T=14,B=42,xr=o.xr,yr=o.yr,g='';
+  function X(v){ return L+(v-xr[0])/(xr[1]-xr[0])*(W-L-R); }
+  function Y(v){ return T+(H-T-B)*(1-(v-yr[0])/(yr[1]-yr[0])); }
+  g+='<line x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(H-B)+'" stroke="'+GR1+'" stroke-width="1.5"/><line x1="'+L+'" x2="'+(W-R)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="'+GR1+'" stroke-width="1.5"/>';
+  o.xt.forEach(function(v){ g+=tx(X(v),H-B+14,fmt(v,dd(v)),{s:9,c:'#6E6E76',w:600}); });
+  o.yt.forEach(function(v){ g+=tx(L-6,Y(v)+3,fmt(v,dd(v)),{a:'end',s:9,c:'#6E6E76',w:600}); });
+  if(o.cx!=null) g+='<line x1="'+X(o.cx)+'" x2="'+X(o.cx)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="'+INK+'" stroke-opacity=".55" stroke-dasharray="5 3"/>';
+  if(o.cy!=null) g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(o.cy)+'" y2="'+Y(o.cy)+'" stroke="'+INK+'" stroke-opacity=".55" stroke-dasharray="5 3"/>';
+  if(o.quad){ g+=tx(L+6,T+11,o.quad[0],{a:'start',s:8.5,c:'#8A8A92',w:700})+tx(W-R-4,T+11,o.quad[1],{a:'end',s:8.5,c:'#8A8A92',w:700})+tx(L+6,H-B-6,o.quad[2],{a:'start',s:8.5,c:'#8A8A92',w:700})+tx(W-R-4,H-B-6,o.quad[3],{a:'end',s:8.5,c:'#8A8A92',w:700}); }
+  o.pts.forEach(function(p){ var x=X(p[1]),y=Y(p[2]),fin=x>W*.66;
+    g+='<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="'+(p[3]?RJ:GR2)+'" stroke="#fff" stroke-width="2"><title>'+esc(p[0])+' ('+p[1]+' ; '+p[2]+')</title></circle>'+tx(fin?x-10:x+10,y+3.5,esc(p[0]),{a:fin?'end':'start',s:10}); });
+  g+=tx((L+W-R)/2,H-6,o.xl,{s:10,c:'#4A4A52'})+'<text transform="translate(12 '+((T+H-B)/2)+') rotate(-90)" font-size="10" font-weight="700" fill="#4A4A52" text-anchor="middle">'+o.yl+'</text>';
+  return sv(H,g,o.t);
+}
+function chBox(o){
+  var W=320,H=134,L=14,R=14,cy=62,b=o.b,sc=o.sc,g='';
+  function X(v){ return L+(v-sc[0])/(sc[1]-sc[0])*(W-L-R); }
+  g+='<line x1="'+X(b.mn)+'" x2="'+X(b.mx)+'" y1="'+cy+'" y2="'+cy+'" stroke="'+GR2+'" stroke-width="2"/><line x1="'+X(b.mn)+'" x2="'+X(b.mn)+'" y1="'+(cy-7)+'" y2="'+(cy+7)+'" stroke="'+GR2+'" stroke-width="2"/><line x1="'+X(b.mx)+'" x2="'+X(b.mx)+'" y1="'+(cy-7)+'" y2="'+(cy+7)+'" stroke="'+GR2+'" stroke-width="2"/>';
+  g+='<rect x="'+X(b.q1)+'" y="'+(cy-14)+'" width="'+(X(b.q3)-X(b.q1))+'" height="28" rx="4" fill="'+RJ+'" fill-opacity=".22" stroke="'+RJ+'" stroke-width="2"/><line x1="'+X(b.me)+'" x2="'+X(b.me)+'" y1="'+(cy-14)+'" y2="'+(cy+14)+'" stroke="'+RJ+'" stroke-width="3"/>';
+  [[b.q1,'Q₁'],[b.me,'Me'],[b.q3,'Q₃']].forEach(function(p){ g+=tx(X(p[0]),cy-20,p[0],{s:10})+tx(X(p[0]),cy+31,p[1],{s:10,c:'#4A4A52',w:600}); });
+  o.fence.forEach(function(f,i){ g+='<line x1="'+X(f)+'" x2="'+X(f)+'" y1="'+(cy-34)+'" y2="'+(cy+34)+'" stroke="'+INK+'" stroke-dasharray="4 3"/>'+tx(X(f),cy-40,(i?'Límite sup. ':'Límite inf. ')+f,{s:9,a:i?'end':'start',w:600}); });
+  o.out.forEach(function(v){ g+='<circle cx="'+X(v)+'" cy="'+cy+'" r="5.5" fill="'+RJ+'" stroke="#fff" stroke-width="2"/>'+tx(X(v),cy-12,'atípico '+v,{s:9.5,c:RJ,a:'end'}); });
+  g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="108" y2="108" stroke="'+GR1+'" stroke-width="1.5"/>';
+  for(var v=0;v<=sc[1];v+=10) g+='<line x1="'+X(v)+'" x2="'+X(v)+'" y1="108" y2="112" stroke="'+GR1+'"/>'+tx(X(v),124,v,{s:9,c:'#6E6E76',w:600});
+  return sv(H,g,o.t);
+}
+function chDots(o){
+  var g='',per=15,i;
+  for(i=1;i<=o.n;i++){ var r=Math.floor((i-1)/per), c=(i-1)%per, x=20+c*19.3, y=30+r*30, on=i>=o.s&&(i-o.s)%o.k===0;
+    g+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+(on?RJ:'#EDEDF1')+'"><title>'+i+'</title></circle>'+tx(x,y+3.5,i,{s:8.5,c:on?'#fff':'#6E6E76',w:800}); }
+  return sv(92,g,o.t);
+}
+function chBullet(o){
+  var x0=14,x1=306,g='',col=o.col||(o.v>=o.norm?VD:RJ);
+  function X(v){ return x0+v/o.max*(x1-x0); }
+  g+='<rect x="'+x0+'" y="44" width="'+(x1-x0)+'" height="20" rx="10" fill="'+LN+'"/><rect x="'+x0+'" y="44" width="'+(X(o.v)-x0)+'" height="20" rx="10" fill="'+col+'"/>';
+  g+='<line x1="'+X(o.norm)+'" x2="'+X(o.norm)+'" y1="36" y2="72" stroke="'+INK+'" stroke-width="3"/>'+tx(X(o.norm),30,o.nl,{s:10.5});
+  g+=tx(X(o.v)-10,58.5,fmt(o.v,dd(o.v))+(o.u||''),{a:'end',s:11.5,c:'#fff',w:800});
+  g+=tx(x0,86,'0',{a:'start',s:9,c:'#6E6E76',w:600})+tx(x1,86,o.max+(o.u||''),{a:'end',s:9,c:'#6E6E76',w:600});
+  return sv(96,g,o.t);
+}
+var GRAF={bars:chBars,h:chH,donut:chDonut,stack:chStack,seg:chSeg,curve:chCurve,sc:chScatter,box:chBox,dots:chDots,bul:chBullet};
+function grafico(g){ return '<figure class="gr"><figcaption>'+esc(g.t)+'</figcaption>'+GRAF[g.g](g)+(g.cap?'<p class="cp">'+g.cap+'</p>':'')+'</figure>'; }
+
+/* gráfico y pregunta de cada fórmula, por título */
+var EXTRA={
+ 'Población, muestra, parámetro y estadístico':{ q:{p:'De 10 000 clientes (población) encuestas a 400. El promedio que calculas con esos 400 se llama…',o:['Parámetro μ','Estadístico x̄','Población N','Error estándar'],r:1,e:'Lo calculado en la muestra es un estadístico (x̄). El parámetro μ es el de toda la población y casi nunca se conoce.'} },
+ 'Tamaño de muestra para una proporción':{ gr:{g:'bars',t:'Muestra necesaria según el error (95 %, p = 0,5)',cats:['2 %','3 %','4 %','5 %','6 %','8 %','10 %'],v:[2401,1068,601,385,267,151,97],hi:[3],cap:'Mitad de error = cuatro veces la muestra.'},
+   q:{p:'Si bajas el error E de 5 % a 2,5 % (misma confianza), la muestra necesaria…',o:['se duplica','se cuadruplica','queda igual','se reduce a la mitad'],r:1,e:'E está al cuadrado en el denominador: la mitad de error exige 4 veces la muestra (385 pasa a unas 1 537).'} },
+ 'Corrección por población finita':{ gr:{g:'bars',t:'Muestra según el tamaño de la población (n₀ = 385)',cats:['500','1 000','2 000','5 000','10 000','∞'],v:[218,278,323,357,370,385],hi:[2],cap:'Cuanto más pequeña la población, más baja la muestra.'},
+   q:{p:'¿Cuándo conviene aplicar la corrección por población finita?',o:['Cuando N es desconocida','Cuando n₀ es una parte apreciable de N (más del 5 %)','Siempre, sin excepción','Solo con muestreo sistemático'],r:1,e:'Si n₀ es menos del 5 % de N, la corrección casi no cambia el resultado y se puede omitir.'} },
+ 'Tamaño de muestra para una media':{ gr:{g:'bars',t:'Muestra según la dispersión (E = 0,5; 95 %)',cats:['σ = 2','σ = 4','σ = 6','σ = 8'],v:[62,246,554,984],hi:[1],cap:'Más dispersión exige más encuestas.'},
+   q:{p:'Para calcular la muestra de una media, ¿qué dato extra necesitas frente a una proporción?',o:['La desviación estándar σ (de un piloto)','La mediana','La moda','El nivel de medición'],r:0,e:'La media depende de la dispersión σ, que se estima con una prueba piloto o un estudio previo.'} },
+ 'Margen de error':{ gr:{g:'bars',t:'Margen de error según las encuestas logradas (95 %)',cats:['100','200','400','800','1 600'],v:[9.8,6.9,4.9,3.5,2.5],u:' %',hi:[1],cap:'Para reducir el error a la mitad hay que cuadruplicar n.'},
+   q:{p:'Con n = 400 y 95 % de confianza (p = 0,5), el margen de error es aproximadamente…',o:['± 9,8 %','± 4,9 %','± 2,5 %','± 6,9 %'],r:1,e:'e = 1,96 × √(0,25 ÷ 400) = 1,96 × 0,025 = 0,049 → ± 4,9 %.'} },
+ 'Muestreo sistemático':{ gr:{g:'dots',t:'Selección sistemática: 1 de cada 5, con arranque en 3',n:30,k:5,s:3,cap:'Se eligen 3, 8, 13, 18, 23 y 28.'},
+   q:{p:'Con N = 1 000 y n = 250, ¿cuál es el intervalo k?',o:['k = 2','k = 4','k = 25','k = 250'],r:1,e:'k = N ÷ n = 1 000 ÷ 250 = 4: se toma 1 de cada 4.'} },
+ 'Muestreo estratificado proporcional':{ gr:{g:'bars',t:'Encuestas por estrato (n = 200)',cats:['Estrato A|5 000','Estrato B|3 000','Estrato C|2 000'],v:[100,60,40],cap:'Cada estrato recibe encuestas según su peso en la población.'},
+   q:{p:'Con n = 300, un estrato pesa 20 % de la población. ¿Cuántas encuestas le tocan?',o:['20','30','60','100'],r:2,e:'nₕ = n × Nₕ/N = 300 × 0,20 = 60.'} },
+ 'Afijación óptima (Neyman)':{ gr:{g:'bars',t:'Reparto de 200 encuestas por estrato',cats:['A','B','C'],series:[['Proporcional',[100,60,40]],['Neyman',[83,100,17]]],cap:'Neyman da más encuestas al estrato más disperso (B).'},
+   q:{p:'La afijación óptima de Neyman asigna más encuestas a los estratos…',o:['más pequeños','con menor dispersión','más grandes y más heterogéneos','que el investigador prefiera'],r:2,e:'Pesa el tamaño Nₕ y también la dispersión σₕ: donde hay más variación, cada encuesta aporta más.'} },
+ 'Niveles de medición':{ q:{p:'¿Qué medida es válida para una variable ordinal (bajo, medio, alto)?',o:['Media aritmética','Mediana','Desviación estándar','Coeficiente de variación'],r:1,e:'En ordinal hay orden pero no distancias iguales: se usan % acumulado, mediana y moda.'} },
+ 'Frecuencia relativa y acumulada':{ gr:{g:'bars',t:'Frecuencia de consumo (base 200)',cats:['Diario','Semanal','Quincenal','Mensual','Rara vez'],v:[10,38,27,18,7],u:' %',hi:[1],cap:'Las barras suman 100 %.'},
+   q:{p:'En una tabla, 76 de 200 eligen «semanal». ¿Cuál es el porcentaje?',o:['76 %','38 %','26,3 %','2,6 %'],r:1,e:'76 ÷ 200 = 0,38 = 38 %.'} },
+ 'Número de clases y amplitud (Sturges)':{ gr:{g:'bars',t:'Histograma: 9 clases de amplitud 5',cats:['10','15','20','25','30','35','40','45','50'],v:[4,12,25,38,46,35,22,12,6],vals:false,hi:[4],cap:'Se ve la forma: los datos se concentran en el centro.'},
+   q:{p:'Con n = 200, el número de clases por Sturges es cercano a…',o:['4','9','20','200'],r:1,e:'k = 1 + 3,322 × log₁₀(200) = 8,64 ≈ 9 clases.'} },
+ 'Media, mediana y moda':{ gr:{g:'bars',t:'Datos 4, 5, 5, 7, 9',cats:['4','5','6','7','8','9'],v:[1,2,0,1,0,1],hi:[1],vm:[[1,'Me = 5'],[2,'x̄ = 6']],cap:'La moda (5) es la barra más alta.'},
+   q:{p:'Datos: 4, 5, 5, 7, 9. ¿Cuál es la mediana?',o:['5','6','7','5,5'],r:0,e:'Ordenados, el valor del centro es 5. La media es 6 y la moda 5.'} },
+ 'Varianza y desviación estándar':{ gr:{g:'bars',t:'Cada dato frente a la media',cats:['x₁','x₂','x₃','x₄','x₅'],v:[4,6,8,10,12],hm:[[8,'x̄ = 8']],cap:'Las distancias a la línea son las desviaciones.'},
+   q:{p:'La varianza muestral se divide entre n − 1 porque…',o:['n − 1 es más fácil','la media ya se calculó con los mismos datos (se pierde un grado de libertad)','así siempre sale un entero','la muestra siempre repite un dato'],r:1,e:'Dividir entre n subestimaría la varianza de la población.'} },
+ 'Coeficiente de variación':{ gr:{g:'bars',t:'Coeficiente de variación por grupo',cats:['Grupo X','Grupo Y'],v:[10,40],u:' %',hi:[1],hm:[[15,'15 %'],[30,'30 %']],cap:'Bajo 15 % es homogéneo; sobre 30 %, heterogéneo.'},
+   q:{p:'Grupo X: media 50 y s = 5. Grupo Y: media 20 y s = 8. ¿Cuál es más heterogéneo?',o:['X (CV 10 %)','Y (CV 40 %)','Ambos igual','No se puede saber'],r:1,e:'CV = s ÷ x̄: X = 10 %, Y = 40 %. Y varía mucho más en términos relativos.'} },
+ 'Cuartiles, percentiles y valores atípicos':{ gr:{g:'box',t:'Diagrama de caja con límites de Tukey',sc:[-6,40],b:{mn:2,q1:5,me:8,q3:11,mx:14},fence:[-4,20],out:[35],cap:'Todo lo que cae fuera de los límites punteados es atípico.'},
+   q:{p:'Si Q₁ = 5 y Q₃ = 11, ¿cuál es el límite superior para valores atípicos?',o:['16','20','22','11'],r:1,e:'RIC = 6; límite superior = Q₃ + 1,5 × RIC = 11 + 9 = 20.'} },
+ 'Puntaje estándar (Z)':{ gr:{g:'curve',t:'z = 1,5 deja ≈ 93 % de los datos por debajo',left:1.5,stat:1.5,sl:'z = 1,5',al:'≈ 93 %'},
+   q:{p:'Una nota de 85, con media 70 y s = 10, tiene un puntaje z de…',o:['1,5','15','0,15','−1,5'],r:0,e:'z = (85 − 70) ÷ 10 = 1,5 desviaciones sobre la media.'} },
+ 'Tabla cruzada y porcentaje de columna':{ gr:{g:'stack',t:'% de columna: cada grupo suma 100 %',cols:['Grupo A','Grupo B'],series:[['Lo prefiere',[70,52]],['No lo prefiere',[30,48]]],cap:'Se compara en horizontal: 70 % frente a 52 %.'},
+   q:{p:'Para comparar grupos en una tabla cruzada, se usa el porcentaje…',o:['de fila','de columna (grupos en columnas)','del total general','acumulado'],r:1,e:'Cada grupo debe sumar 100 %: así se elimina el efecto del distinto tamaño de los grupos.'} },
+ 'Penetración de uso y base':{ gr:{g:'donut',t:'Penetración (base 200 encuestados)',d:[['Consumen',148],['No consumen',52]],big:'74 %',sub:'penetración'},
+   q:{p:'148 de 200 encuestados consumen el producto. ¿Penetración y base de las preguntas de hábitos?',o:['74 %; base 148 usuarios','74 %; base 200','26 %; base 148','148 %; base 200'],r:0,e:'Penetración = 148 ÷ 200 = 74 %. Las preguntas de hábitos se calculan solo sobre los 148 usuarios.'} },
+ 'Frecuencia y volumen de consumo':{ gr:{g:'bars',t:'Usuarios por frecuencia (base 148)',cats:['Diario|× 7','Semanal|× 1','Mensual|× 0,25'],v:[20,76,52],hi:[1],cap:'Media = (140 + 76 + 13) ÷ 148 = 1,55 veces por semana.'},
+   q:{p:'Para promediar categorías de frecuencia («diario», «semanal»…) primero hay que…',o:['sumar los códigos','convertir cada una a veces por periodo','usar solo la moda','ignorarlas'],r:1,e:'Cada categoría se reemplaza por su valor en el mismo periodo (por ejemplo, veces por semana) y luego se pondera.'} },
+ 'Respuesta múltiple: % de casos y % de respuestas':{ gr:{g:'h',t:'% de casos por motivo (suma 170 %)',d:[['Precio',60],['Sabor',45],['Salud',35],['Marca',20],['Otro',10]],u:' %',max:100,hi:[0],cap:'La suma pasa de 100 % porque cada persona marca varios.'},
+   q:{p:'En una pregunta de respuesta múltiple, ¿qué porcentaje puede sumar más de 100 %?',o:['% de respuestas','% de casos','% acumulado','% de columna'],r:1,e:'El % de casos se calcula sobre personas; una persona puede marcar varias opciones.'} },
+ 'Media de una escala Likert':{ gr:{g:'bars',t:'Respuestas en la escala 1 a 5 (n = 200)',cats:['1','2','3','4','5'],v:[20,30,50,62,38],hi:[3,4],vm:[[2.34,'Media 3,34']],cap:'En rojo, el T2B (4 y 5): 50 %.'},
+   q:{p:'Dos preguntas tienen media 3 en una escala Likert. ¿Por qué conviene ver también la desviación o el T2B?',o:['Porque la media siempre está mal','Porque distribuciones muy distintas pueden dar la misma media','Porque Likert no admite media','Por orden alfabético'],r:1,e:'Todos en 3 y mitad en 1 con mitad en 5 dan la misma media pero son actitudes muy diferentes.'} },
+ 'Top two boxes (T2B) y norma de acción':{ gr:{g:'bul',t:'T2B frente a la norma de acción',v:50,norm:60,max:100,u:' %',nl:'Norma 60 %',cap:'No alcanza la norma: el concepto vuelve a rediseño.'},
+   q:{p:'El T2B del concepto es 50 % y la norma de acción es 60 %. La decisión es…',o:['El concepto pasa','El concepto no alcanza la norma: se rediseña','Se repite la encuesta con menos gente','Se promedia con el NPS'],r:1,e:'La norma se fija antes de ver los datos; si el T2B no la alcanza, el concepto no avanza.'} },
+ 'Comparar dos productos o conceptos':{ gr:{g:'bars',t:'Puntaje medio (escala 1 a 7)',cats:['Producto A','Producto B'],v:[5.4,5.9],hi:[1],max:7,cap:'t = 2,61 > 1,96: la diferencia es significativa y gana B.'},
+   q:{p:'Los mismos 60 consumidores prueban el producto A y el B. ¿Qué prueba t corresponde?',o:['Pareada (tipo 1)','Dos medias independientes (tipo 3)','Ji-cuadrada','Z de proporción'],r:0,e:'Al ser las mismas personas, las diferencias se calculan persona por persona: prueba pareada.'} },
+ 'Preferencia y atributos a mejorar':{ gr:{g:'sc',t:'Importancia frente a evaluación',pts:[['Sabor',4.6,4.3],['Textura',4.4,3.2,1],['Envase',3.0,4.0],['Precio',2.5,2.8]],xr:[1,5],yr:[1,5],xt:[1,3,5],yt:[1,3,5],cx:3.5,cy:3.5,xl:'Importancia',yl:'Evaluación',quad:['No sobreinvertir','Mantener','Baja prioridad','Mejorar primero'],cap:'Textura: importa mucho y se evalúa poco → mejorar primero.'},
+   q:{p:'Un atributo de alta importancia y baja evaluación es…',o:['Mantener','Mejorar primero','No sobreinvertir','Eliminar de la encuesta'],r:1,e:'Es la zona donde el consumidor exige más y el producto rinde menos.'} },
+ 'Promedio por atributo y marca':{ gr:{g:'bars',t:'Promedio por atributo (escala 1 a 5)',cats:['Saludable','Precio|accesible','Sabor'],series:[['Mi marca',[4.3,4.1,3.9]],['Competidor',[3.8,3.4,4.2]]],max:5,cap:'Mi marca gana en precio y salud; pierde en sabor.'},
+   q:{p:'Mi marca tiene 4,1 en «precio accesible» y el competidor 3,4. La brecha es…',o:['−0,7','+0,7','7,5','1,2'],r:1,e:'Brecha = 4,1 − 3,4 = +0,7 a favor de mi marca.'} },
+ 'Mapa de posicionamiento y distancia entre marcas':{ gr:{g:'sc',t:'Mapa perceptual',pts:[['Mi marca',4.1,3.0,1],['Marca B',3.4,3.5],['Marca C',2.2,4.2]],xr:[1,5],yr:[1,5],xt:[1,3,5],yt:[1,3,5],cx:3.2,cy:3.6,xl:'Precio accesible',yl:'Saludable',cap:'Mi marca y B (d = 0,86) compiten de cerca; C está lejos.'},
+   q:{p:'En el mapa perceptual, dos marcas muy cercanas indican que…',o:['no compiten','compiten por el mismo espacio','tienen igual precio','tienen la misma muestra'],r:1,e:'La cercanía muestra que el consumidor las percibe parecidas, es decir, compiten.'} },
+ 'Tamaño e índice de un segmento':{ gr:{g:'h',t:'Índice de compra por app (total = 100)',d:[['Jóvenes',140],['Adultos',90],['Mayores',65]],max:160,ref:100,refl:'Total = 100',hi:[0],cap:'Jóvenes sobreindexan: compran por app 40 % más que el total.'},
+   q:{p:'Compran por app: 70 % en jóvenes y 50 % en el total. ¿Cuál es el índice?',o:['70','120','140','20'],r:2,e:'Índice = 70 ÷ 50 × 100 = 140.'} },
+ 'Satisfacción (CSAT)':{ gr:{g:'bul',t:'Satisfacción frente a la meta',v:75,norm:80,max:100,u:' %',nl:'Meta 80 %',cap:'Se queda 5 puntos bajo la meta.'},
+   q:{p:'120 de 160 clientes marcan 4 o 5. ¿Cuál es el CSAT?',o:['120 %','75 %','25 %','80 %'],r:1,e:'CSAT = 120 ÷ 160 × 100 = 75 %.'} },
+ 'Net Promoter Score (NPS)':{ gr:{g:'seg',t:'Clientes por tipo',head:'NPS = +15',d:[['Detractores 0–6',25,RJ],['Pasivos 7–8',35,GR1],['Promotores 9–10',40,VD]]},
+   q:{p:'80 promotores, 70 pasivos y 50 detractores (de 200). ¿Cuál es el NPS?',o:['15','40','−15','30'],r:0,e:'40 % promotores − 25 % detractores = 15. Los pasivos no suman ni restan.'} },
+ 'Hipótesis, α, p-valor y errores':{ gr:{g:'curve',t:'Zona de rechazo de H₀ (α = 5 %, dos colas)',crit:1.96,tails:2,tl:'2,5 %',cap:'Si el estadístico cae en las colas rojas, se rechaza H₀.'},
+   q:{p:'Con p = 0,03 y α = 0,05, la decisión es…',o:['Rechazar H₀','No rechazar H₀','Demostrar H₀','Subir α'],r:0,e:'p < α: el resultado sería muy raro si H₀ fuera cierta, por eso se rechaza.'} },
+ 'Valores críticos de Z, t y χ²':{ gr:{g:'curve',t:'Z crítico según la confianza (dos colas)',crits:[[1.645,'90 %'],[1.96,'95 %'],[2.576,'99 %']],cap:'Más confianza = valor crítico más lejos del centro.'},
+   q:{p:'Para 95 % de confianza y dos colas, el valor crítico de Z es…',o:['1,645','1,96','2,576','1,28'],r:1,e:'1,96 deja 2,5 % en cada cola.'} },
+ 'Frecuencia esperada':{ gr:{g:'bars',t:'Observada frente a esperada por celda',cats:['Hombres|opción 1','Hombres|opción 2','Mujeres|opción 1','Mujeres|opción 2'],series:[['Observada',[60,40,45,55]],['Esperada',[52.5,47.5,52.5,47.5]]],cap:'La ji-cuadrada mide cuánto se alejan las barras entre sí.'},
+   q:{p:'Fila con 100 casos, columna con 105 y total de 200. La frecuencia esperada es…',o:['52,5','105','0,525','21'],r:0,e:'E = 100 × 105 ÷ 200 = 52,5.'} },
+ 'Ji-cuadrada (χ²) de independencia':{ gr:{g:'bul',t:'χ² calculada frente al valor crítico (gl = 1)',v:4.51,norm:3.84,max:6,nl:'Crítico 3,84',col:RJ,cap:'Supera el crítico (p ≈ 0,034): hay relación entre las variables.'},
+   q:{p:'χ² = 4,51 y el valor crítico (gl = 1) es 3,84. La conclusión es…',o:['No hay relación','Hay relación entre las variables','Se acepta H₀','Faltan grados de libertad'],r:1,e:'χ² supera el crítico: se rechaza la independencia. Se habla de relación, no de causa.'} },
+ 'Prueba t para dos medias independientes':{ gr:{g:'curve',t:'t = 2,61 cae en la zona de rechazo',crit:1.96,tails:2,tl:'2,5 %',stat:2.61,sl:'t = 2,61',cap:'Supera 1,96: la diferencia entre medias es real.'},
+   q:{p:'t = 2,61 y el valor crítico es 1,96. La conclusión es…',o:['La diferencia puede ser casualidad','La diferencia entre medias es significativa','Las medias son iguales','H₀ queda demostrada'],r:1,e:'|t| supera 1,96: se rechaza H₀, es decir, la diferencia es real.'} }
+};
+F.forEach(function(f){ var x=EXTRA[f.t]; if(x){ f.gr=x.gr; f.q=x.q; } });
+var ANS={};
+function qzFb(q,a){ return '<div class="qx">'+(a===q.r?'<b>✔ ¡Correcto!</b> ':'<b>✖ Casi.</b> La respuesta es '+'ABCD'.charAt(q.r)+'. ')+q.e+'</div>'; }
+function qzHtml(f){
+  var fi=F.indexOf(f), q=f.q, a=ANS[fi], h='<div class="qz" data-f="'+fi+'"><h4>Practica · opción múltiple</h4><p class="qp">'+q.p+'</p>';
+  q.o.forEach(function(t,i){ var cl=''; if(a!=null){ if(i===q.r) cl=' ok'; else if(i===a) cl=' no'; } h+='<button type="button" class="qo'+cl+'" data-i="'+i+'"'+(a!=null?' disabled':'')+'><b>'+'ABCD'.charAt(i)+')</b> '+t+'</button>'; });
+  if(a!=null) h+=qzFb(q,a);
+  return h+'</div>';
+}
+function puntaje(){
+  var tot=0, resp=0, ok=0; F.forEach(function(f,i){ if(f.q){ tot++; if(ANS[i]!=null){ resp++; if(ANS[i]===f.q.r) ok++; } } });
+  $('punt').innerHTML='<b>Practica:</b> '+resp+' de '+tot+' respondidas · <b>'+ok+'</b> aciertos';
+}
+/* ajusta cada fórmula al ancho del celular */
+function ajusta(){
+  qq('.fx').forEach(function(b){
+    var i=b.firstChild; if(!i||!b.clientWidth) return;
+    i.style.zoom=''; i.style.whiteSpace='nowrap'; i.style.display='inline-block';
+    var av=b.clientWidth-22, w=i.scrollWidth;
+    if(w>av){ var z=av/w; if(z>=.68){ i.style.zoom=z; } else { i.style.whiteSpace='normal'; i.style.display='inline'; } }
+  });
+}
+window.addEventListener('resize',ajusta);
+
 var cat='Todo';
 function pintaChips(){
   $('chips').innerHTML=CAT.map(function(c){ return '<button type="button" class="'+(c===cat?'on':'')+'" data-c="'+c+'">'+c+'</button>'; }).join('');
@@ -663,7 +913,7 @@ function pintaChips(){
 function quitaTildes(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
 function tarjeta(f){
   var h='<details class="fc"><summary><span class="tg">'+esc(f.c)+'</span><span class="nm">'+esc(f.t)+'</span><span class="fl">&#9662;</span></summary><div class="cu">';
-  h+='<div class="fx">'+f.fx+'</div>';
+  h+='<div class="fx"><span class="fxi">'+f.fx+'</span></div>';
   if(f.v) h+='<ul class="dn">'+f.v.map(function(x){ return '<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'; }).join('')+'</ul>';
   if(f.te) h+='<div class="te">'+f.te+'</div>';
   if(f.dv) h+='<div class="dv"><h4>Desarrollo paso a paso</h4><ol>'+f.dv.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ol></div>';
@@ -671,7 +921,9 @@ function tarjeta(f){
     f.tb.map(function(r){ return '<tr>'+r.map(function(x,i){ return '<td'+(i>0&&/^[\d,\s%.]+$/.test(x)?' class="n"':'')+'>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table>';
   if(f.xl) h+='<div class="xl">'+esc(f.xl)+'</div>';
   if(f.ej) h+='<div class="ej">'+f.ej+'</div>';
+  if(f.gr) h+=grafico(f.gr);
   if(f.tip) h+='<p class="tip">'+f.tip+'</p>';
+  if(f.q) h+=qzHtml(f);
   return h+'</div></details>';
 }
 function pintaLista(){
@@ -683,9 +935,16 @@ function pintaLista(){
   });
   $('lista').innerHTML = l.length ? l.map(tarjeta).join('') : '<p class="vacio">No encontré esa fórmula. Prueba con otra palabra.</p>';
   if(q && l.length && l.length<=3) qq('#lista details').forEach(function(d){ d.open=true; });
+  ajusta();
 }
-$('chips').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; cat=b.dataset.c; pintaChips(); pintaLista(); });
+$('chips').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; cat=b.dataset.c; pintaChips(); pintaLista(); puntaje(); });
 $('buscar').addEventListener('input',pintaLista);
+$('lista').addEventListener('toggle',function(e){ if(e.target.open) ajusta(); },true);
+$('lista').addEventListener('click',function(e){
+  var b=e.target.closest('.qo'); if(!b||b.disabled) return;
+  var z=b.closest('.qz'), fi=+z.dataset.f; ANS[fi]=+b.dataset.i;
+  z.outerHTML=qzHtml(F[fi]); puntaje();
+});
 pintaChips(); pintaLista();
 
 /* ================= CALCULADORAS ================= */
