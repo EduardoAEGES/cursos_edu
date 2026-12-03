@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="version" content="1">
+<meta name="theme-color" content="#071767">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Formulario PL">
+<title>Formulario · Pensamiento Lógico</title>
+<link rel="icon" href="marca/certus-azul.png">
+<link rel="apple-touch-icon" href="marca/certus-azul.png">
+<style>
+  :root{
+    --rojo:#FC0045; --rojo-osc:#C6003A; --rosa:#FFE6EE; --az:#071767; --gris:#55607F; --tinta:#0B1B3F;
+    --humo:#F3F5FB; --linea:#E2E8F5; --papel:#fff; --verde:#1C6E4E; --verde-cl:#E2F3EA;
+    --ambar:#9A5B07; --ambar-cl:#FFF3DC; --sombra:0 2px 10px rgba(0,0,0,.07);
+    --nav:66px; --safe-b:env(safe-area-inset-bottom, 0px);
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; background:#E9EDF7; }
+  body{ font-family:'Nunito','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; color:var(--tinta); font-size:16px; line-height:1.45; }
+  [hidden]{ display:none !important; }
+  .app{ max-width:520px; margin:0 auto; min-height:100vh; background:var(--humo); position:relative; padding-bottom:calc(var(--nav) + var(--safe-b) + 18px); box-shadow:0 0 40px rgba(0,0,0,.08); }
+
+  /* ---------- cabecera ---------- */
+  .top{ position:sticky; top:0; z-index:20; background:var(--az); color:#fff; padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px; display:flex; align-items:center; gap:12px; box-shadow:0 3px 0 #FC0045, 0 6px 14px rgba(7,23,103,.35); }
+  .top .lg{ width:38px; height:38px; border-radius:10px; background:#fff; display:grid; place-items:center; flex:none; overflow:hidden; }
+  .top .lg img{ width:32px; height:auto; }
+  .top .tx{ flex:1; min-width:0; }
+  .top h1{ margin:0; font-size:17px; font-weight:800; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .top p{ margin:0; font-size:12px; opacity:.88; font-weight:600; }
+  .top .ib{ flex:none; width:38px; height:38px; border-radius:50%; border:0; background:rgba(255,255,255,.18); color:#fff; font-size:18px; cursor:pointer; }
+
+  /* ---------- vistas ---------- */
+  .vista{ padding:16px 14px 6px; animation:entra .22s ease; }
+  @keyframes entra{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+  h2.tv{ margin:4px 4px 12px; font-size:22px; font-weight:800; letter-spacing:-.3px; }
+  h2.tv small{ display:block; font-size:13px; font-weight:600; color:var(--gris); letter-spacing:0; }
+  .rot{ margin:18px 4px 8px; font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--rojo); }
+
+  /* ---------- héroe de inicio ---------- */
+  .hero{ background:linear-gradient(135deg,#E31E24 0%,#071767 100%); color:#fff; border-radius:20px; padding:18px; position:relative; overflow:hidden; box-shadow:0 8px 22px rgba(252,0,69,.28); }
+  .hero::after{ content:"χ²  T2B  NPS  n  t  e"; position:absolute; right:-10px; bottom:-14px; font-size:44px; font-weight:900; opacity:.09; white-space:nowrap; }
+  .hero .et{ display:inline-block; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; background:rgba(255,255,255,.2); padding:4px 9px; border-radius:99px; }
+  .hero h3{ margin:10px 0 4px; font-size:22px; line-height:1.2; font-weight:800; }
+  .hero p{ margin:0; font-size:14px; opacity:.93; }
+  .hero .pj{ position:absolute; right:6px; bottom:0; height:118px; opacity:.97; }
+  .hero .cnt{ max-width:68%; position:relative; z-index:1; }
+
+  .acc{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+  .acc button{ border:0; background:var(--papel); border-radius:16px; padding:14px 12px; text-align:left; box-shadow:var(--sombra); cursor:pointer; font:inherit; color:inherit; display:flex; flex-direction:column; gap:6px; min-height:96px; }
+  .acc button:active{ transform:scale(.98); }
+  .acc button:last-child:nth-child(odd){ grid-column:1 / -1; min-height:0; }
+  .acc .ic{ width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-size:19px; background:var(--rosa); }
+  .acc b{ font-size:15px; font-weight:800; }
+  .acc span.s{ font-size:12px; color:var(--gris); font-weight:600; }
+
+  .ruta{ background:var(--papel); border-radius:16px; padding:6px 0; box-shadow:var(--sombra); }
+  .ruta .pa{ display:flex; gap:12px; padding:10px 14px; align-items:flex-start; }
+  .ruta .pa + .pa{ border-top:1px solid var(--linea); }
+  .ruta .nu{ flex:none; width:28px; height:28px; border-radius:50%; background:var(--rojo); color:#fff; font-weight:800; font-size:13px; display:grid; place-items:center; }
+  .ruta b{ display:block; font-size:14px; }
+  .ruta span{ font-size:13px; color:var(--gris); }
+
+  /* ---------- buscador y filtros ---------- */
+  .busca{ position:sticky; top:62px; z-index:10; background:var(--humo); padding:2px 0 8px; }
+  .busca input{ width:100%; border:2px solid var(--linea); background:#fff; border-radius:14px; padding:12px 14px 12px 40px; font:inherit; font-size:16px; outline:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23505050' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:13px center; }
+  .busca input:focus{ border-color:var(--rojo); }
+  .chips{ display:flex; gap:7px; overflow-x:auto; padding:8px 0 2px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar{ display:none; }
+  .chips button{ flex:none; border:2px solid var(--linea); background:#fff; color:var(--gris); font:inherit; font-size:13px; font-weight:700; padding:7px 13px; border-radius:99px; cursor:pointer; }
+  .chips button.on{ background:var(--rojo); border-color:var(--rojo); color:#fff; }
+
+  /* ---------- tarjetas de fórmula ---------- */
+  .fc{ background:var(--papel); border-radius:16px; box-shadow:var(--sombra); margin-bottom:10px; overflow:hidden; border-left:5px solid var(--rojo); }
+  .fc > summary{ list-style:none; cursor:pointer; padding:13px 14px; display:flex; align-items:center; gap:10px; }
+  .fc > summary::-webkit-details-marker{ display:none; }
+  .fc .tg{ flex:none; font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--rojo); background:var(--rosa); padding:3px 7px; border-radius:6px; }
+  .fc .nm{ flex:1; font-weight:800; font-size:15px; line-height:1.25; }
+  .fc .fl{ flex:none; color:var(--gris); transition:transform .2s; font-size:14px; }
+  .fc[open] .fl{ transform:rotate(180deg); }
+  .fc .cu{ padding:0 14px 14px; }
+  .fx{ background:var(--tinta); color:#fff; border-radius:12px; padding:13px 12px; font-family:'Cambria Math','STIX Two Math','Times New Roman',serif; font-size:20px; text-align:center; letter-spacing:.2px; overflow-x:auto; white-space:nowrap; }
+  .fx sub, .fx sup{ font-size:.62em; }
+  .fx .fr{ display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 3px; }
+  .fx .fr > span:first-child{ border-bottom:1.5px solid #fff; padding:0 4px 2px; }
+  .fx .fr > span:last-child{ padding:2px 4px 0; }
+  .fx .rz{ border-top:1.5px solid #fff; padding:1px 3px 0; margin-left:1px; }
+  .dn{ margin:10px 0 0; padding:0; list-style:none; font-size:14px; }
+  .dn li{ padding:4px 0; display:flex; gap:8px; }
+  .dn li b{ flex:none; min-width:34px; color:var(--rojo); font-family:'Cambria Math','Times New Roman',serif; font-size:16px; }
+  .xl{ margin-top:10px; background:#EAF4EE; border:1px solid #CBE5D6; border-radius:10px; padding:9px 11px; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:13px; color:#155B3F; overflow-x:auto; white-space:nowrap; }
+  .xl::before{ content:"Excel  "; font-family:'Nunito',system-ui,sans-serif; font-weight:800; font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--verde); }
+  .ej{ margin-top:10px; background:var(--ambar-cl); border-radius:10px; padding:9px 11px; font-size:13.5px; color:#5E3A06; }
+  .ej::before{ content:"Ejemplo · "; font-weight:800; }
+  .tip{ margin-top:10px; font-size:13.5px; color:var(--gris); border-left:3px solid var(--linea); padding-left:10px; }
+  .tip b{ color:var(--tinta); }
+  .tb{ width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px; }
+  .tb th{ background:var(--humo); text-align:left; padding:7px 8px; font-size:12px; color:var(--gris); }
+  .tb td{ padding:7px 8px; border-top:1px solid var(--linea); }
+  .tb td.n{ text-align:right; font-weight:800; font-variant-numeric:tabular-nums; }
+  .vacio{ text-align:center; color:var(--gris); padding:30px 10px; font-weight:600; }
+
+  /* ---------- calculadoras ---------- */
+  .seg{ display:flex; background:#fff; border-radius:14px; padding:4px; box-shadow:var(--sombra); overflow-x:auto; gap:2px; scrollbar-width:none; }
+  .seg::-webkit-scrollbar{ display:none; }
+  .seg button{ flex:1 0 auto; border:0; background:none; font:inherit; font-size:13px; font-weight:800; color:var(--gris); padding:9px 12px; border-radius:10px; cursor:pointer; white-space:nowrap; }
+  .seg button.on{ background:var(--rojo); color:#fff; }
+  .calc{ background:var(--papel); border-radius:18px; box-shadow:var(--sombra); padding:16px; margin-top:12px; }
+  .calc h3{ margin:0 0 2px; font-size:18px; font-weight:800; }
+  .calc .sub{ margin:0 0 12px; font-size:13px; color:var(--gris); }
+  .campos{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .campo{ display:flex; flex-direction:column; gap:4px; }
+  .campo.ancho{ grid-column:1 / -1; }
+  .campo label{ font-size:12px; font-weight:800; color:var(--gris); text-transform:uppercase; letter-spacing:.04em; }
+  .campo input, .campo select{ width:100%; border:2px solid var(--linea); border-radius:12px; padding:11px 12px; font:inherit; font-size:17px; font-weight:700; color:var(--tinta); background:#FFFDF2; outline:none; -moz-appearance:textfield; }
+  .campo select{ background:#fff; }
+  .campo input:focus, .campo select:focus{ border-color:var(--rojo); }
+  .campo input::-webkit-outer-spin-button, .campo input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .res{ margin-top:14px; border-radius:14px; padding:14px; background:var(--tinta); color:#fff; }
+  .res .k{ font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; opacity:.75; }
+  .res .v{ font-size:34px; font-weight:900; line-height:1.1; margin:2px 0 4px; font-variant-numeric:tabular-nums; }
+  .res .d{ font-size:13.5px; opacity:.9; }
+  .res .pasos{ margin-top:8px; font-size:13px; font-family:ui-monospace,Menlo,Consolas,monospace; opacity:.85; white-space:pre-wrap; }
+  .veredicto{ margin-top:10px; border-radius:12px; padding:11px 12px; font-size:14px; font-weight:700; }
+  .veredicto.si{ background:var(--verde-cl); color:var(--verde); }
+  .veredicto.no{ background:var(--ambar-cl); color:var(--ambar); }
+  .grid-chi{ overflow-x:auto; margin-top:6px; }
+  .grid-chi table{ border-collapse:separate; border-spacing:5px; }
+  .grid-chi th{ font-size:11px; color:var(--gris); font-weight:800; }
+  .grid-chi input{ width:64px; border:2px solid var(--linea); border-radius:10px; padding:9px 6px; font:inherit; font-size:16px; font-weight:700; text-align:center; background:#FFFDF2; outline:none; }
+  .grid-chi input:focus{ border-color:var(--rojo); }
+  .btn{ border:0; font:inherit; font-weight:800; font-size:15px; border-radius:12px; padding:12px 16px; cursor:pointer; background:var(--rojo); color:#fff; }
+  .btn.sec{ background:#fff; color:var(--rojo); border:2px solid var(--rojo); }
+  .btn.mini{ font-size:13px; padding:8px 12px; }
+  .fila-b{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+
+  /* ---------- teoría y desarrollo ---------- */
+  .te, .dv{ margin-top:12px; font-size:14px; }
+  .te h4, .dv h4{ margin:0 0 4px; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--rojo); }
+  .te p{ margin:0 0 7px; }
+  .dv ol{ margin:0; padding-left:20px; }
+  .dv li{ padding:2px 0; }
+
+  /* ---------- QR ---------- */
+  .qrc{ background:var(--papel); border-radius:22px; box-shadow:var(--sombra); padding:22px 18px; text-align:center; }
+  .qrc .marco{ display:inline-block; padding:14px; border-radius:20px; background:#fff; border:3px solid var(--rojo); position:relative; }
+  .qrc #qr{ width:232px; height:232px; display:grid; place-items:center; }
+  .qrc #qr img, .qrc #qr canvas{ width:232px !important; height:232px !important; }
+  .qrc .lg{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:52px; height:52px; border-radius:12px; background:#fff; display:grid; place-items:center; box-shadow:0 0 0 4px #fff; }
+  .qrc .lg img{ width:44px; }
+  .qrc h3{ margin:14px 0 2px; font-size:19px; font-weight:800; }
+  .qrc .url{ font-size:12.5px; color:var(--gris); word-break:break-all; margin:4px 0 0; }
+  .pasos-i{ background:var(--papel); border-radius:16px; box-shadow:var(--sombra); padding:4px 14px; margin-top:12px; font-size:14px; }
+  .pasos-i div{ padding:10px 0; display:flex; gap:10px; }
+  .pasos-i div + div{ border-top:1px solid var(--linea); }
+  .pasos-i b.n{ flex:none; color:var(--rojo); }
+
+  /* ---------- barra inferior ---------- */
+  .nav{ position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:520px; z-index:30; background:rgba(255,255,255,.96); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid var(--linea); display:grid; grid-template-columns:repeat(4,1fr); padding:6px 4px calc(6px + var(--safe-b)); }
+  .nav button{ border:0; background:none; font:inherit; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11px; font-weight:800; color:#8A8A92; cursor:pointer; padding:4px 0; border-radius:12px; }
+  .nav button .i{ font-size:20px; line-height:1; width:46px; height:28px; display:grid; place-items:center; border-radius:99px; transition:background .15s; filter:grayscale(1); opacity:.75; }
+  .nav button.on{ color:var(--rojo); }
+  .nav button.on .i{ background:var(--rosa); filter:none; opacity:1; }
+
+  .toast{ position:fixed; left:50%; bottom:calc(var(--nav) + var(--safe-b) + 14px); transform:translate(-50%,20px); background:var(--tinta); color:#fff; padding:10px 16px; border-radius:99px; font-size:14px; font-weight:700; opacity:0; transition:.25s; z-index:40; pointer-events:none; white-space:nowrap; }
+  .toast.ver{ opacity:1; transform:translate(-50%,0); }
+  .pie{ text-align:center; font-size:12px; color:#9A9AA2; padding:18px 10px 4px; }
+
+
+  /* ---------- responsive: nada se desborda ---------- */
+  .fx{ white-space:normal; overflow-wrap:anywhere; font-size:clamp(14px,4.4vw,20px); line-height:1.7; padding:12px 10px; }
+  .xl{ white-space:pre-wrap; overflow-wrap:anywhere; }
+  .res .v{ overflow-wrap:anywhere; font-size:clamp(24px,8vw,34px); }
+  .tb{ table-layout:auto; } .tb th,.tb td{ overflow-wrap:anywhere; vertical-align:top; }
+  .dn li span, .te, .dv, .ej, .tip, .fc .nm{ overflow-wrap:anywhere; }
+  .fc .cu{ min-width:0; }
+
+  /* ---------- relieve de botón antiguo, sombra y punteado ---------- */
+  .fc{ border-left:0; border-radius:14px; box-shadow:0 4px 0 #071767, 0 7px 12px rgba(0,0,0,.18); outline:2px dotted var(--rojo); outline-offset:-6px; }
+  .fc[open]{ box-shadow:0 4px 0 #071767, 0 7px 12px rgba(0,0,0,.18), inset 0 0 0 100vmax rgba(252,0,69,.02); }
+  .fc > summary{ padding:16px 17px; }
+  .fc .cu{ padding:0 17px 17px; }
+  .fc .tg{ box-shadow:inset 0 1px 0 #fff, 0 2px 0 rgba(181,22,27,.45); }
+  .fx{ box-shadow:inset 0 3px 8px rgba(0,0,0,.55), 0 1px 0 #fff; outline:1px dotted rgba(255,255,255,.45); outline-offset:-5px; }
+  .xl, .ej{ border:0; outline:1.5px dotted currentColor; outline-offset:-4px; box-shadow:inset 0 2px 5px rgba(0,0,0,.08); }
+  .btn, .acc button, .chips button, .seg button, .nav button.on .i, .top .ib{
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.55), inset 0 -3px 0 rgba(0,0,0,.22), 0 3px 0 rgba(0,0,0,.30);
+  }
+  .chips button{ border:0; margin-bottom:3px; }
+  .chips button:not(.on){ background:linear-gradient(#fff,#ECECF0); }
+  .acc button{ border:0; background:linear-gradient(#fff,#F1F1F4); outline:2px dotted var(--rojo); outline-offset:-6px; }
+  .seg{ box-shadow:inset 0 2px 6px rgba(0,0,0,.15); padding:5px; }
+  .seg button{ margin:1px; } .seg button:not(.on){ background:linear-gradient(#fff,#EDEDF1); }
+  .btn:active, .acc button:active, .chips button:active, .seg button:active{ transform:translateY(2px); box-shadow:inset 0 2px 4px rgba(0,0,0,.3), 0 1px 0 rgba(0,0,0,.3); }
+  .calc{ box-shadow:0 4px 0 #071767, 0 7px 12px rgba(0,0,0,.18); outline:2px dotted var(--rojo); outline-offset:-6px; }
+  .campo input, .campo select, .grid-chi input, .busca input{ border:0; outline:1.5px dotted #9A9AA2; outline-offset:-4px; box-shadow:inset 0 2px 5px rgba(0,0,0,.14); }
+  .campo input:focus, .campo select:focus, .grid-chi input:focus, .busca input:focus{ outline:2px dotted var(--rojo); }
+  .ruta, .pasos-i, .qrc{ box-shadow:0 4px 0 #D0D0D6, 0 7px 12px rgba(0,0,0,.12); }
+
+  /* ---------- gráficos, práctica y ajuste a la pantalla ---------- */
+  html,body{ overflow-x:clip; } .app{ overflow-x:clip; }
+  .fx{ white-space:nowrap; overflow-x:auto; padding:12px 10px; }
+  .fxi{ display:inline-block; }
+  .gr{ margin:12px 0 0; padding:10px 6px 8px; background:#fff; border-radius:12px; outline:1.5px dotted #B8B8C0; outline-offset:-4px; box-shadow:inset 0 2px 5px rgba(0,0,0,.06); }
+  .gr figcaption{ font-size:12px; font-weight:800; color:var(--gris); padding:2px 8px 4px; }
+  .gr .svg{ width:100%; height:auto; display:block; }
+  .gr .cp{ margin:2px 8px 4px; font-size:12.5px; color:var(--gris); }
+  .punt{ margin:0 4px 10px; font-size:13px; color:var(--gris); }
+  .qz{ margin-top:14px; padding:14px; border-radius:14px; background:#FFF8F8; outline:2px dotted var(--rojo); outline-offset:-5px; }
+  .qz h4{ margin:0 0 4px; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--rojo); }
+  .qz .qp{ margin:4px 0 10px; font-weight:800; font-size:14.5px; }
+  .qo{ display:block; width:100%; text-align:left; border:0; margin:0 0 9px; padding:11px 12px; border-radius:12px; font:inherit; font-size:14.5px; font-weight:700; color:var(--tinta); background:linear-gradient(#fff,#ECECF0); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), inset 0 -3px 0 rgba(0,0,0,.12), 0 3px 0 rgba(0,0,0,.25); cursor:pointer; overflow-wrap:anywhere; }
+  .qo:active:not(:disabled){ transform:translateY(2px); box-shadow:inset 0 2px 4px rgba(0,0,0,.25), 0 1px 0 rgba(0,0,0,.25); }
+  .qo b{ color:var(--rojo); margin-right:4px; }
+  .qo:disabled{ cursor:default; }
+  .qo.ok{ background:linear-gradient(#3C9B73,#1C6E4E); color:#fff; } .qo.ok b{ color:#fff; }
+  .qo.no{ background:linear-gradient(#F0B355,#C77D12); color:#fff; } .qo.no b{ color:#fff; }
+  .qx{ margin-top:4px; font-size:13.5px; padding:10px 12px; border-radius:10px; background:#fff; outline:1.5px dotted #B8B8C0; outline-offset:-4px; }
+
+  @media print{
+    .nav,.top .ib,.busca,.seg,.toast{ display:none !important; }
+    .app{ box-shadow:none; padding:0; }
+    .fc{ break-inside:avoid; }
+  }
+
+  /* ---------- identidad Certus ---------- */
+  .top .logo{ height:26px; width:auto; flex:none; display:block; }
+  .top h1{ font-size:15px; }
+  .top .tx{ border-left:2px solid rgba(255,255,255,.28); padding-left:12px; }
+  .top .ib{ background:#FC0045; }
+  .hero{ background:linear-gradient(135deg,#071767 0%,#1B2FA8 100%); box-shadow:0 8px 22px rgba(7,23,103,.32); }
+  .hero::after{ content:"i · Vf · %  · P*  · m"; opacity:.12; }
+  .hero .et{ background:#FC0045; }
+  .acc button{ outline-color:#FC0045; }
+  .rot{ color:#FC0045; }
+  .chips button.on{ background:#071767; }
+  .seg button.on{ background:#071767; }
+  .fc{ box-shadow:0 4px 0 #071767, 0 7px 12px rgba(7,23,103,.18); outline-color:#FC0045; }
+  .fc .tg{ color:#071767; background:#E7EAFB; }
+  .nav button.on{ color:#071767; } .nav button.on .i{ background:#E7EAFB; }
+  .qrc .marco{ border-color:#071767; }
+  .qrc .lg{ width:86px; height:34px; border-radius:10px; } .qrc .lg img{ width:74px; }
+  /* ---------- contenido de los temas ---------- */
+  .te{ margin:2px 0 4px; font-size:14.5px; overflow-wrap:anywhere; }
+  .fxl{ margin:12px 2px 5px; font-size:12px; font-weight:800; color:#071767; overflow-wrap:anywhere; }
+  .fx{ margin-top:0; }
+  .tbw{ margin-top:12px; overflow-x:auto; }
+  .tbt{ margin:0 2px 4px; font-size:12px; font-weight:800; color:#FC0045; letter-spacing:.04em; text-transform:uppercase; }
+  .tb th{ background:#071767; color:#fff; padding:8px 8px; }
+  .tb td{ overflow-wrap:break-word; }
+  .tb td.n, .tb td.nw{ white-space:nowrap; }
+  .tb th{ overflow-wrap:normal; word-break:normal; }
+  .fxn{ margin:5px 4px 0; font-size:12.5px; color:var(--gris); overflow-wrap:anywhere; }
+  .tb.ce th, .tb.ce td{ text-align:center; padding:6px 3px; font-size:12px; }
+  .xl::before{ content:"Excel  "; }
+  .ej{ line-height:1.55; }
+  .ej b{ color:#071767; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <img class="logo" src="marca/certus-blanco.png" alt="CERTUS">
+    <div class="tx">
+      <h1>Pensamiento Lógico</h1>
+      <p>Formulario de bolsillo</p>
+    </div>
+    <button class="ib" id="btnCompartir" type="button" aria-label="Compartir">&#10150;</button>
+  </header>
+
+  <!-- ================= INICIO ================= -->
+  <section class="vista" id="v-inicio">
+    <div class="hero">
+      <div class="cnt">
+        <span class="et">Pensamiento Lógico para los Negocios</span>
+        <h3>27 temas con fórmulas, ejemplos y práctica</h3>
+        <p>De la lógica a la matemática financiera, siempre a la mano en tu celular.</p>
+      </div>
+      <img class="pj" src="personajes/profe-presenta.webp" alt="" onerror="this.remove()">
+    </div>
+
+    <div class="acc">
+      <button type="button" data-ir="formulas"><span class="ic">&#8721;</span><b>Fórmulas</b><span class="s">27 temas en 6 bloques</span></button>
+      <button type="button" data-ir="calcular"><span class="ic">&#129518;</span><b>Calculadoras</b><span class="s">Equilibrio, %, interés…</span></button>
+      <button type="button" data-ir="qr"><span class="ic">&#9638;</span><b>Código QR</b><span class="s">Compártelo con tu grupo</span></button>
+    </div>
+
+    <div class="rot">Los 6 bloques</div>
+    <div class="ruta">
+      <div class="pa"><span class="nu">1</span><div><b>Lógica y razonamiento</b><span>Proposiciones, inferencias y el método de Polya.</span></div></div>
+      <div class="pa"><span class="nu">2</span><div><b>Números y álgebra</b><span>Enteros, fracciones, ecuaciones 2×2, razones y proporciones.</span></div></div>
+      <div class="pa"><span class="nu">3</span><div><b>Costos, utilidad y mercado</b><span>Margen, punto de equilibrio, utilidad deseada, oferta y demanda.</span></div></div>
+      <div class="pa"><span class="nu">4</span><div><b>La línea recta</b><span>Pendiente, ecuación de la recta, paralelas y perpendiculares.</span></div></div>
+      <div class="pa"><span class="nu">5</span><div><b>Porcentajes y precios</b><span>Descuentos, aumentos, variación, fijación de precios e IGV.</span></div></div>
+      <div class="pa"><span class="nu">6</span><div><b>Matemática financiera</b><span>Interés compuesto, tasas equivalentes y ecuación de valor.</span></div></div>
+    </div>
+
+    <div class="rot">Las 3 reglas de oro</div>
+    <div class="ruta">
+      <div class="pa"><span class="nu">1</span><div><b>Comprender · Planificar · Ejecutar · Revisar</b><span>El método de Polya sirve para cualquier problema.</span></div></div>
+      <div class="pa"><span class="nu">%</span><div><b>El porcentaje se opera como decimal</b><span>18 % = 0.18. Aumentar 15 % es × 1.15; descontar 15 % es × 0.85.</span></div></div>
+      <div class="pa"><span class="nu">i</span><div><b>La tasa y el tiempo, en la misma unidad</b><span>Tasa mensual con meses, tasa anual con años; las tasas no se dividen, se convierten.</span></div></div>
+    </div>
+  </section>
+
+  <!-- ================= FÓRMULAS ================= -->
+  <section class="vista" id="v-formulas" hidden>
+    <h2 class="tv">Fórmulas<small>Toca un tema: fórmulas, ejemplo, gráfico y práctica</small></h2>
+    <div class="busca">
+      <input id="buscar" type="search" placeholder="Buscar: equilibrio, IGV, interés, recta…" autocomplete="off">
+      <div class="chips" id="chips"></div>
+    </div>
+    <p class="punt" id="punt"></p>
+    <div id="lista"></div>
+  </section>
+
+  <!-- ================= CALCULADORAS ================= -->
+  <section class="vista" id="v-calcular" hidden>
+    <h2 class="tv">Calculadoras<small>Escribe tus datos: el resultado sale al instante</small></h2>
+    <div class="seg" id="segCalc">
+      <button type="button" data-c="eq" class="on">Equilibrio</button>
+      <button type="button" data-c="ut">Utilidad</button>
+      <button type="button" data-c="su">% sucesivos</button>
+      <button type="button" data-c="va">Variación %</button>
+      <button type="button" data-c="ig">IGV</button>
+      <button type="button" data-c="ic">Interés</button>
+      <button type="button" data-c="ta">Tasas</button>
+      <button type="button" data-c="re">Recta</button>
+    </div>
+
+    <div class="calc" data-calc="eq">
+      <h3>Punto de equilibrio</h3>
+      <p class="sub">qₑ = CF ÷ (p − Cu). Con las ventas actuales, también el margen de seguridad.</p>
+      <div class="campos">
+        <div class="campo"><label>Costo fijo CF (S/)</label><input id="eq-cf" type="number" inputmode="decimal" value="3000"></div>
+        <div class="campo"><label>Precio p (S/)</label><input id="eq-p" type="number" inputmode="decimal" value="50"></div>
+        <div class="campo"><label>Costo variable Cu (S/)</label><input id="eq-cu" type="number" inputmode="decimal" value="30"></div>
+        <div class="campo"><label>Ventas q (opcional)</label><input id="eq-q" type="number" inputmode="numeric" value="200"></div>
+      </div>
+      <div class="res" id="eq-r"></div>
+      <p class="tip">Si sale con decimales, se <b>redondea hacia arriba</b>: no se venden fracciones.</p>
+    </div>
+
+    <div class="calc" data-calc="ut" hidden>
+      <h3>Costo, ingreso y utilidad</h3>
+      <p class="sub">U = (p − Cu) × q − CF. Y cuántas unidades vender para una utilidad deseada.</p>
+      <div class="campos">
+        <div class="campo"><label>Costo fijo CF (S/)</label><input id="ut-cf" type="number" inputmode="decimal" value="3000"></div>
+        <div class="campo"><label>Precio p (S/)</label><input id="ut-p" type="number" inputmode="decimal" value="50"></div>
+        <div class="campo"><label>Costo variable Cu (S/)</label><input id="ut-cu" type="number" inputmode="decimal" value="30"></div>
+        <div class="campo"><label>Cantidad q</label><input id="ut-q" type="number" inputmode="numeric" value="200"></div>
+        <div class="campo ancho"><label>Utilidad deseada (S/, opcional)</label><input id="ut-u" type="number" inputmode="decimal" value="2000"></div>
+      </div>
+      <div class="res" id="ut-r"></div>
+    </div>
+
+    <div class="calc" data-calc="su" hidden>
+      <h3>Descuentos o aumentos sucesivos</h3>
+      <p class="sub">PF = PI × (1 ∓ a₁/100) × (1 ∓ a₂/100) … y su porcentaje único equivalente.</p>
+      <div class="campos">
+        <div class="campo ancho"><label>Tipo</label><select id="su-t"><option value="d">Descuentos</option><option value="a">Aumentos</option></select></div>
+        <div class="campo ancho"><label>Precio inicial PI (S/)</label><input id="su-pi" type="number" inputmode="decimal" value="500"></div>
+        <div class="campo"><label>1.º (%)</label><input class="su" type="number" inputmode="decimal" value="20"></div>
+        <div class="campo"><label>2.º (%)</label><input class="su" type="number" inputmode="decimal" value="10"></div>
+        <div class="campo ancho"><label>3.º (%, opcional)</label><input class="su" type="number" inputmode="decimal" placeholder="vacío = no aplica"></div>
+      </div>
+      <div class="res" id="su-r"></div>
+    </div>
+
+    <div class="calc" data-calc="va" hidden>
+      <h3>Variación porcentual</h3>
+      <p class="sub">Var % = (valor final − valor inicial) ÷ valor inicial × 100.</p>
+      <div class="campos">
+        <div class="campo"><label>Valor inicial</label><input id="va-i" type="number" inputmode="decimal" value="42000"></div>
+        <div class="campo"><label>Valor final</label><input id="va-f" type="number" inputmode="decimal" value="50400"></div>
+      </div>
+      <div class="res" id="va-r"></div>
+    </div>
+
+    <div class="calc" data-calc="ig" hidden>
+      <h3>IGV: valor de venta y precio</h3>
+      <p class="sub">PV = VV × 1.18 · VV = PV ÷ 1.18 · IGV = 18 % del valor de venta.</p>
+      <div class="campos">
+        <div class="campo"><label>Tengo</label><select id="ig-t"><option value="pv">Precio con IGV (PV)</option><option value="vv">Valor de venta (VV)</option></select></div>
+        <div class="campo"><label>Monto (S/)</label><input id="ig-m" type="number" inputmode="decimal" value="236"></div>
+      </div>
+      <div class="res" id="ig-r"></div>
+    </div>
+
+    <div class="calc" data-calc="ic" hidden>
+      <h3>Interés compuesto</h3>
+      <p class="sub">Elige qué quieres hallar; se usan los otros tres datos. Tasa y tiempo en la misma unidad.</p>
+      <div class="campos">
+        <div class="campo ancho"><label>Hallar</label><select id="ic-h"><option value="vf">Valor futuro Vf</option><option value="va">Valor actual Va</option><option value="i">Tasa i</option><option value="n">Periodos n</option></select></div>
+        <div class="campo"><label>Va (S/)</label><input id="ic-va" type="number" inputmode="decimal" value="1000"></div>
+        <div class="campo"><label>Vf (S/)</label><input id="ic-vf" type="number" inputmode="decimal" value="1276.28"></div>
+        <div class="campo"><label>Tasa i (%)</label><input id="ic-i" type="number" inputmode="decimal" value="5"></div>
+        <div class="campo"><label>Periodos n</label><input id="ic-n" type="number" inputmode="decimal" value="5"></div>
+      </div>
+      <div class="res" id="ic-r"></div>
+    </div>
+
+    <div class="calc" data-calc="ta" hidden>
+      <h3>Tasas equivalentes</h3>
+      <p class="sub">TE₂ = (1 + TE₁)^(días₂ ÷ días₁) − 1. Año bancario de 360 días.</p>
+      <div class="campos">
+        <div class="campo ancho"><label>Tasa que conozco (%)</label><input id="ta-t" type="number" inputmode="decimal" value="12"></div>
+        <div class="campo"><label>Plazo de esa tasa (días)</label><input id="ta-d1" type="number" inputmode="numeric" value="360"></div>
+        <div class="campo"><label>Plazo que busco (días)</label><input id="ta-d2" type="number" inputmode="numeric" value="30"></div>
+      </div>
+      <div class="res" id="ta-r"></div>
+      <p class="tip">Días: mes 30 · bimestre 60 · trimestre 90 · semestre 180 · año 360.</p>
+    </div>
+
+    <div class="calc" data-calc="re" hidden>
+      <h3>Recta por dos puntos</h3>
+      <p class="sub">m = (y₂ − y₁) ÷ (x₂ − x₁) · y = mx + b.</p>
+      <div class="campos">
+        <div class="campo"><label>x₁</label><input id="re-x1" type="number" inputmode="decimal" value="200"></div>
+        <div class="campo"><label>y₁</label><input id="re-y1" type="number" inputmode="decimal" value="180"></div>
+        <div class="campo"><label>x₂</label><input id="re-x2" type="number" inputmode="decimal" value="500"></div>
+        <div class="campo"><label>y₂</label><input id="re-y2" type="number" inputmode="decimal" value="330"></div>
+      </div>
+      <div class="res" id="re-r"></div>
+    </div>
+  </section>
+
+  <!-- ================= QR ================= -->
+  <section class="vista" id="v-qr" hidden>
+    <h2 class="tv">Código QR<small>Escanéalo y tendrás el formulario en tu celular</small></h2>
+    <div class="qrc">
+      <div class="marco">
+        <div id="qr"><span style="color:#999;font-size:13px">Generando QR…</span></div>
+        <div class="lg"><img src="marca/certus-azul.png" alt=""></div>
+      </div>
+      <h3>Formulario · Pensamiento Lógico</h3>
+      <p class="url" id="qrUrl"></p>
+      <div class="fila-b" style="justify-content:center">
+        <button class="btn mini" id="btnDescargar" type="button">&#11015; Descargar QR</button>
+        <button class="btn sec mini" id="btnCopiar" type="button">Copiar enlace</button>
+      </div>
+    </div>
+    <div class="pasos-i">
+      <div><b class="n">1</b><span>Abre la <b>cámara</b> del celular y apunta al código.</span></div>
+      <div><b class="n">2</b><span>Toca el enlace que aparece.</span></div>
+      <div><b class="n">3</b><span>Instálalo como app: en Android, menú <b>⋮ › Agregar a la pantalla principal</b>; en iPhone, <b>Compartir › Agregar a inicio</b>.</span></div>
+    </div>
+  </section>
+
+  <p class="pie">Pensamiento Lógico · Elaborado por el equipo académico de CERTUS</p>
+</div>
+
+<nav class="nav" id="nav">
+  <button type="button" data-v="inicio" class="on"><span class="i">&#127968;</span>Inicio</button>
+  <button type="button" data-v="formulas"><span class="i">&#8721;</span>Fórmulas</button>
+  <button type="button" data-v="calcular"><span class="i">&#129518;</span>Calcular</button>
+  <button type="button" data-v="qr"><span class="i">&#9638;</span>QR</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){ return document.getElementById(id); };
+var qq=function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+var URL_APP='https://eduardoaeges.github.io/cursos_edu/pl-formulario-movil.html';
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function num(v){ v=String(v==null?'':v).replace(',','.').trim(); if(v==='') return NaN; return Number(v); }
+function fmt(x,d){ if(!isFinite(x)) return '—'; return x.toLocaleString('es-PE',{minimumFractionDigits:d||0, maximumFractionDigits:d==null?2:d}); }
+function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('ver'); clearTimeout(toast.t); toast.t=setTimeout(function(){ e.classList.remove('ver'); },1800); }
+function FR(a,b){ return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>'; }
+/* ================= GRÁFICOS Y PRÁCTICA ================= */
+var RJ='#FC0045', GR1='#C3C8E0', GR2='#071767', INK='#0B1B3F', LN='#E2E8F5', VD='#1C6E4E';
+function nice(m){ if(!(m>0)) return 1; var p=Math.pow(10,Math.floor(Math.log10(m))), f=m/p, s=[1,2,4,6,8,10]; for(var i=0;i<s.length;i++) if(f<=s[i]+1e-9) return s[i]*p; return 10*p; }
+function dd(v){ return v%1?1:0; }
+function sv(h,inner,lab){ return '<svg class="svg" viewBox="0 0 320 '+h+'" role="img" aria-label="'+esc(lab||'Gráfico')+'">'+inner+'</svg>'; }
+function tx(x,y,t,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'" font-size="'+(o.s||10)+'" fill="'+(o.c||INK)+'" text-anchor="'+(o.a||'middle')+'" font-weight="'+(o.w||700)+'">'+t+'</text>'; }
+function barP(x,y,w,h,fill,tt){ if(!(h>0)) return ''; var r=Math.min(3,w/2,h); return '<path d="M'+x+' '+(y+h)+'V'+(y+r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'H'+(x+w-r)+'Q'+(x+w)+' '+y+' '+(x+w)+' '+(y+r)+'V'+(y+h)+'Z" fill="'+fill+'"><title>'+esc(tt||'')+'</title></path>'; }
+
+function chBars(o){
+  var W=320,H=o.h||190,L=36,R=12,T=o.leg?34:20,B=36;
+  var S=o.series||[[o.t,o.v]], cats=o.cats, n=cats.length, ns=S.length, mx=0, i, j;
+  S.forEach(function(s){ s[1].forEach(function(v){ if(v>mx) mx=v; }); });
+  (o.hm||[]).forEach(function(h){ if(h[0]>mx) mx=h[0]; });
+  mx=nice(o.max?o.max:mx*1.12);
+  var pw=W-L-R, ph=H-T-B, cw=pw/n, cols=[GR2,RJ,GR1];
+  function Y(v){ return T+ph-v/mx*ph; }
+  var g='';
+  [0,.5,1].forEach(function(f){ var yy=Y(mx*f); g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="'+LN+'"'+(f?' stroke-dasharray="2 3"':'')+'/>'+tx(L-5,yy+3,fmt(mx*f,dd(mx*f))+(o.u||''),{a:'end',s:9,c:'#6E7691',w:600}); });
+  var gap=2, bw=Math.min(36,(cw*.72-gap*(ns-1))/ns);
+  for(i=0;i<n;i++){
+    var x0=L+i*cw+(cw-(bw*ns+gap*(ns-1)))/2;
+    for(j=0;j<ns;j++){
+      var v=S[j][1][i], x=x0+j*(bw+gap), fill=ns>1?cols[j]:((o.hi&&o.hi.indexOf(i)<0)?GR1:RJ);
+      g+=barP(x,Y(v),bw,ph*v/mx,fill,cats[i].replace('|',' ')+(ns>1?' · '+S[j][0]:'')+': '+fmt(v,dd(v))+(o.u||''));
+      if(o.vals!==false && v>0) g+=tx(x+bw/2,Y(v)-4,(o.p||'')+fmt(v,dd(v))+(o.u||''),{s:ns>1&&n>3?8.5:9.5});
+    }
+    cats[i].split('|').forEach(function(t,k){ g+=tx(L+i*cw+cw/2,H-B+14+k*11,t,{s:9.5,c:'#4B5578',w:600}); });
+  }
+  (o.hm||[]).forEach(function(h){ var yy=Y(h[0]); g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="'+INK+'" stroke-width="1.5" stroke-dasharray="5 3"/>'+tx(W-R,yy-4,h[1],{a:'end',s:9.5}); });
+  (o.vm||[]).forEach(function(v){ var xx=L+(v[0]+.5)*cw; g+='<line x1="'+xx+'" x2="'+xx+'" y1="'+(T-4)+'" y2="'+(T+ph)+'" stroke="'+INK+'" stroke-width="1.5" stroke-dasharray="5 3"/>'+tx(xx,T-8,v[1],{s:9.5}); });
+  if(ns>1) S.forEach(function(s,k){ var lx=L+k*118; g+='<rect x="'+lx+'" y="6" width="10" height="10" rx="2" fill="'+cols[k]+'"/>'+tx(lx+14,15,s[0],{a:'start',s:10}); });
+  return sv(H,g,o.t);
+}
+function chH(o){
+  var rows=o.d, W=320, L=92, R=50, rh=30, H=rows.length*rh+32, T=18, mx=0;
+  rows.forEach(function(r){ if(r[1]>mx) mx=r[1]; }); if(o.ref&&o.ref>mx) mx=o.ref;
+  mx=o.max||nice(mx*1.08);
+  var pw=W-L-R, g='';
+  function X(v){ return L+v/mx*pw; }
+  g+='<line x1="'+L+'" x2="'+L+'" y1="'+(T-4)+'" y2="'+(H-10)+'" stroke="'+LN+'" stroke-width="1.5"/>';
+  rows.forEach(function(r,i){ var y=T+i*rh, fill=(o.hi&&o.hi.indexOf(i)<0)?GR1:RJ;
+    g+=tx(L-8,y+16,r[0],{a:'end',s:10,c:'#4B5578',w:600});
+    g+='<rect x="'+L+'" y="'+(y+5)+'" width="'+Math.max(2,X(r[1])-L)+'" height="16" rx="3" fill="'+fill+'"><title>'+esc(r[0])+': '+r[1]+(o.u||'')+'</title></rect>';
+    g+=tx(X(r[1])+5,y+17,fmt(r[1],dd(r[1]))+(o.u||''),{a:'start',s:10}); });
+  if(o.ref){ g+='<line x1="'+X(o.ref)+'" x2="'+X(o.ref)+'" y1="'+(T-6)+'" y2="'+(H-10)+'" stroke="'+INK+'" stroke-width="1.5" stroke-dasharray="5 3"/>'+tx(X(o.ref),T-9,o.refl||'',{s:9.5}); }
+  return sv(H,g,o.t);
+}
+function chDonut(o){
+  var cx=88,cy=84,r=54,sw=24,C=2*Math.PI*r,tot=0,off=0,g='',cols=[RJ,GR1,GR2];
+  o.d.forEach(function(d){ tot+=d[1]; });
+  o.d.forEach(function(d,i){ var len=d[1]/tot*C; g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+cols[i]+'" stroke-width="'+sw+'" stroke-dasharray="'+Math.max(0,len-2)+' '+(C-len+2)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 '+cx+' '+cy+')"><title>'+esc(d[0])+': '+d[1]+'</title></circle>'; off+=len; });
+  g+=tx(cx,cy+6,o.big,{s:22,w:800})+tx(cx,cy+21,o.sub,{s:9.5,c:'#6E7691',w:600});
+  o.d.forEach(function(d,i){ var y=58+i*30; g+='<rect x="178" y="'+y+'" width="11" height="11" rx="2" fill="'+cols[i]+'"/>'+tx(194,y+9.5,esc(d[0]),{a:'start',s:11})+tx(194,y+22,fmt(d[1],0)+' ('+fmt(d[1]/tot*100,0)+' %)',{a:'start',s:10,c:'#6E7691',w:600}); });
+  return sv(168,g,o.t);
+}
+function chStack(o){
+  var W=320,H=224,L=40,T=36,B=34,n=o.cols.length,S=o.series,colr=[RJ,GR2,GR1],ph=H-T-B,cw=(W-L-14)/n,bw=Math.min(84,cw*.62),g='';
+  [0,50,100].forEach(function(p){ var y=T+ph-p/100*ph; g+='<line x1="'+L+'" x2="'+(W-14)+'" y1="'+y+'" y2="'+y+'" stroke="'+LN+'"'+(p?' stroke-dasharray="2 3"':'')+'/>'+tx(L-5,y+3,p+' %',{a:'end',s:9,c:'#6E7691',w:600}); });
+  o.cols.forEach(function(c,i){ var x=L+i*cw+(cw-bw)/2, acc=0;
+    S.forEach(function(s,k){ var v=s[1][i], h=v/100*ph, y=T+ph-acc-h; acc+=h;
+      g+='<rect x="'+x+'" y="'+(y+1)+'" width="'+bw+'" height="'+Math.max(0,h-2)+'" rx="3" fill="'+colr[k]+'"><title>'+esc(c+' · '+s[0])+': '+v+' %</title></rect>'+tx(x+bw/2,y+h/2+4,v+' %',{s:11,c:k===2?INK:'#fff',w:800}); });
+    g+=tx(x+bw/2,H-B+15,c,{s:10,c:'#4B5578',w:600}); });
+  S.forEach(function(s,k){ var lx=L+k*118; g+='<rect x="'+lx+'" y="8" width="10" height="10" rx="2" fill="'+colr[k]+'"/>'+tx(lx+14,17,s[0],{a:'start',s:10}); });
+  return sv(H,g,o.t);
+}
+function chSeg(o){
+  var g=tx(160,24,o.head,{s:17,w:800}), x=10, tot=0;
+  o.d.forEach(function(d){ tot+=d[1]; });
+  o.d.forEach(function(d){ var w=d[1]/tot*300; g+='<rect x="'+x+'" y="40" width="'+Math.max(0,w-2)+'" height="32" rx="4" fill="'+d[2]+'"><title>'+esc(d[0])+': '+d[1]+' %</title></rect>'+tx(x+w/2-1,61,d[1]+' %',{s:12,c:d[2]===GR1?INK:'#fff',w:800})+tx(x+w/2-1,90,d[0],{s:9.5,c:'#4B5578',w:600}); x+=w; });
+  return sv(104,g,o.t);
+}
+function chCurve(o){
+  var W=320,cr=o.crits||[],H=170+cr.length*11,L=12,R=12,T=28,B=34+cr.length*11,x;
+  function pdf(z){ return Math.exp(-z*z/2)/2.5066282746; }
+  function X(z){ return L+(z+3.6)/7.2*(W-L-R); }
+  function Y(p){ return T+(H-T-B)*(1-p/0.42); }
+  function area(a,b){ var d='M'+X(a)+' '+Y(0); for(var z=a;z<=b+1e-9;z+=.05) d+='L'+X(z)+' '+Y(pdf(z)); return d+'L'+X(b)+' '+Y(0)+'Z'; }
+  var g='', fl='<path fill="'+RJ+'" fill-opacity=".32" d="';
+  if(o.crit&&o.tails===2) g+=fl+area(-3.6,-o.crit)+'"/>'+fl+area(o.crit,3.6)+'"/>';
+  if(o.left!=null) g+=fl+area(-3.6,o.left)+'"/>';
+  var d=''; for(x=-3.6;x<=3.6001;x+=.05) d+=(d?'L':'M')+X(x)+' '+Y(pdf(x));
+  g+='<path d="'+d+'" fill="none" stroke="'+GR2+'" stroke-width="2"/><line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="'+GR1+'" stroke-width="1.5"/>';
+  for(x=-3;x<=3;x++) g+='<line x1="'+X(x)+'" x2="'+X(x)+'" y1="'+Y(0)+'" y2="'+(Y(0)+4)+'" stroke="'+GR1+'"/>'+tx(X(x),Y(0)+15,x,{s:9,c:'#6E7691',w:600});
+  var lab=function(c,t,row){ var yy=Y(0)+26+row*11; return '<line x1="'+X(c)+'" x2="'+X(c)+'" y1="'+Y(pdf(c))+'" y2="'+Y(0)+'" stroke="'+RJ+'" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="'+X(-c)+'" x2="'+X(-c)+'" y1="'+Y(pdf(c))+'" y2="'+Y(0)+'" stroke="'+RJ+'" stroke-width="1.5" stroke-dasharray="4 3"/>'+tx(X(c)-2,yy,t,{a:'end',s:9.5,c:RJ,w:800}); };
+  if(o.crit&&!cr.length) g+=lab(o.crit,'±'+fmt(o.crit,2),0);
+  cr.forEach(function(c,i){ g+=lab(c[0],'±'+fmt(c[0],c[0]===1.645?3:c[0]===2.576?3:2)+' ('+c[1]+')',i); });
+  if(o.tl&&o.crit) g+=tx(X(-o.crit-.8),Y(0)-16,o.tl,{s:9,c:RJ})+tx(X(o.crit+.8),Y(0)-16,o.tl,{s:9,c:RJ});
+  if(o.stat!=null){ var s=Math.max(-3.5,Math.min(3.5,o.stat)); g+='<line x1="'+X(s)+'" x2="'+X(s)+'" y1="'+(T-6)+'" y2="'+Y(0)+'" stroke="'+INK+'" stroke-width="2.5"/><circle cx="'+X(s)+'" cy="'+(T-6)+'" r="4" fill="'+INK+'"/>'+tx(X(s),T-14,o.sl||'',{s:11,w:800}); }
+  if(o.al) g+=tx(X(-.2),Y(.12),o.al,{s:12,w:800});
+  return sv(H,g,o.t);
+}
+function chScatter(o){
+  var W=320,H=o.h||236,L=44,R=18,T=14,B=42,xr=o.xr,yr=o.yr,g='';
+  function X(v){ return L+(v-xr[0])/(xr[1]-xr[0])*(W-L-R); }
+  function Y(v){ return T+(H-T-B)*(1-(v-yr[0])/(yr[1]-yr[0])); }
+  g+='<line x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(H-B)+'" stroke="'+GR1+'" stroke-width="1.5"/><line x1="'+L+'" x2="'+(W-R)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="'+GR1+'" stroke-width="1.5"/>';
+  o.xt.forEach(function(v){ g+=tx(X(v),H-B+14,fmt(v,dd(v)),{s:9,c:'#6E7691',w:600}); });
+  o.yt.forEach(function(v){ g+=tx(L-6,Y(v)+3,fmt(v,dd(v)),{a:'end',s:9,c:'#6E7691',w:600}); });
+  if(o.cx!=null) g+='<line x1="'+X(o.cx)+'" x2="'+X(o.cx)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="'+INK+'" stroke-opacity=".55" stroke-dasharray="5 3"/>';
+  if(o.cy!=null) g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(o.cy)+'" y2="'+Y(o.cy)+'" stroke="'+INK+'" stroke-opacity=".55" stroke-dasharray="5 3"/>';
+  if(o.quad){ g+=tx(L+6,T+11,o.quad[0],{a:'start',s:8.5,c:'#8A8A92',w:700})+tx(W-R-4,T+11,o.quad[1],{a:'end',s:8.5,c:'#8A8A92',w:700})+tx(L+6,H-B-6,o.quad[2],{a:'start',s:8.5,c:'#8A8A92',w:700})+tx(W-R-4,H-B-6,o.quad[3],{a:'end',s:8.5,c:'#8A8A92',w:700}); }
+  o.pts.forEach(function(p){ var x=X(p[1]),y=Y(p[2]),fin=x>W*.66;
+    g+='<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="'+(p[3]?RJ:GR2)+'" stroke="#fff" stroke-width="2"><title>'+esc(p[0])+' ('+p[1]+' ; '+p[2]+')</title></circle>'+tx(fin?x-10:x+10,y+3.5,esc(p[0]),{a:fin?'end':'start',s:10}); });
+  g+=tx((L+W-R)/2,H-6,o.xl,{s:10,c:'#4B5578'})+'<text transform="translate(12 '+((T+H-B)/2)+') rotate(-90)" font-size="10" font-weight="700" fill="#4A4A52" text-anchor="middle">'+o.yl+'</text>';
+  return sv(H,g,o.t);
+}
+function chBox(o){
+  var W=320,H=134,L=14,R=14,cy=62,b=o.b,sc=o.sc,g='';
+  function X(v){ return L+(v-sc[0])/(sc[1]-sc[0])*(W-L-R); }
+  g+='<line x1="'+X(b.mn)+'" x2="'+X(b.mx)+'" y1="'+cy+'" y2="'+cy+'" stroke="'+GR2+'" stroke-width="2"/><line x1="'+X(b.mn)+'" x2="'+X(b.mn)+'" y1="'+(cy-7)+'" y2="'+(cy+7)+'" stroke="'+GR2+'" stroke-width="2"/><line x1="'+X(b.mx)+'" x2="'+X(b.mx)+'" y1="'+(cy-7)+'" y2="'+(cy+7)+'" stroke="'+GR2+'" stroke-width="2"/>';
+  g+='<rect x="'+X(b.q1)+'" y="'+(cy-14)+'" width="'+(X(b.q3)-X(b.q1))+'" height="28" rx="4" fill="'+RJ+'" fill-opacity=".22" stroke="'+RJ+'" stroke-width="2"/><line x1="'+X(b.me)+'" x2="'+X(b.me)+'" y1="'+(cy-14)+'" y2="'+(cy+14)+'" stroke="'+RJ+'" stroke-width="3"/>';
+  [[b.q1,'Q₁'],[b.me,'Me'],[b.q3,'Q₃']].forEach(function(p){ g+=tx(X(p[0]),cy-20,p[0],{s:10})+tx(X(p[0]),cy+31,p[1],{s:10,c:'#4B5578',w:600}); });
+  o.fence.forEach(function(f,i){ g+='<line x1="'+X(f)+'" x2="'+X(f)+'" y1="'+(cy-34)+'" y2="'+(cy+34)+'" stroke="'+INK+'" stroke-dasharray="4 3"/>'+tx(X(f),cy-40,(i?'Límite sup. ':'Límite inf. ')+f,{s:9,a:i?'end':'start',w:600}); });
+  o.out.forEach(function(v){ g+='<circle cx="'+X(v)+'" cy="'+cy+'" r="5.5" fill="'+RJ+'" stroke="#fff" stroke-width="2"/>'+tx(X(v),cy-12,'atípico '+v,{s:9.5,c:RJ,a:'end'}); });
+  g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="108" y2="108" stroke="'+GR1+'" stroke-width="1.5"/>';
+  for(var v=0;v<=sc[1];v+=10) g+='<line x1="'+X(v)+'" x2="'+X(v)+'" y1="108" y2="112" stroke="'+GR1+'"/>'+tx(X(v),124,v,{s:9,c:'#6E7691',w:600});
+  return sv(H,g,o.t);
+}
+function chDots(o){
+  var g='',per=15,i;
+  for(i=1;i<=o.n;i++){ var r=Math.floor((i-1)/per), c=(i-1)%per, x=20+c*19.3, y=30+r*30, on=i>=o.s&&(i-o.s)%o.k===0;
+    g+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+(on?RJ:'#EDEDF1')+'"><title>'+i+'</title></circle>'+tx(x,y+3.5,i,{s:8.5,c:on?'#fff':'#6E7691',w:800}); }
+  return sv(92,g,o.t);
+}
+function chBullet(o){
+  var x0=14,x1=306,g='',col=o.col||(o.v>=o.norm?VD:RJ);
+  function X(v){ return x0+v/o.max*(x1-x0); }
+  g+='<rect x="'+x0+'" y="44" width="'+(x1-x0)+'" height="20" rx="10" fill="'+LN+'"/><rect x="'+x0+'" y="44" width="'+(X(o.v)-x0)+'" height="20" rx="10" fill="'+col+'"/>';
+  g+='<line x1="'+X(o.norm)+'" x2="'+X(o.norm)+'" y1="36" y2="72" stroke="'+INK+'" stroke-width="3"/>'+tx(X(o.norm),30,o.nl,{s:10.5});
+  g+=tx(X(o.v)-10,58.5,fmt(o.v,dd(o.v))+(o.u||''),{a:'end',s:11.5,c:'#fff',w:800});
+  g+=tx(x0,86,'0',{a:'start',s:9,c:'#6E7691',w:600})+tx(x1,86,o.max+(o.u||''),{a:'end',s:9,c:'#6E7691',w:600});
+  return sv(96,g,o.t);
+}
+var GRAF={bars:chBars,h:chH,donut:chDonut,stack:chStack,seg:chSeg,curve:chCurve,sc:chScatter,box:chBox,dots:chDots,bul:chBullet};
+function grafico(g){ return '<figure class="gr"><figcaption>'+esc(g.t)+'</figcaption>'+GRAF[g.g](g)+(g.cap?'<p class="cp">'+g.cap+'</p>':'')+'</figure>'; }
+
+
+function chLines(o){
+  var S=o.series, W=320, rows=Math.ceil(S.length/2), L=o.L||48, R=16, T=(S.length>1?20+rows*15:20), B=46, H=o.h||250, xr=o.xr, yr=o.yr, g='', i;
+  function X(v){ return L+(v-xr[0])/(xr[1]-xr[0])*(W-L-R); }
+  function Y(v){ return T+(H-T-B)*(1-(v-yr[0])/(yr[1]-yr[0])); }
+  o.yt.forEach(function(v){ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+LN+'"'+(v!==yr[0]?' stroke-dasharray="2 3"':'')+'/>'+tx(L-6,Y(v)+3,fmt(v,dd(v)),{a:'end',s:9,c:'#6E7691',w:600}); });
+  o.xt.forEach(function(v){ g+='<line x1="'+X(v)+'" x2="'+X(v)+'" y1="'+(H-B)+'" y2="'+(H-B+4)+'" stroke="'+GR1+'"/>'+tx(X(v),H-B+15,fmt(v,dd(v)),{s:9,c:'#6E7691',w:600}); });
+  g+='<line x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(H-B)+'" stroke="'+GR1+'" stroke-width="1.5"/><line x1="'+L+'" x2="'+(W-R)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="'+GR1+'" stroke-width="1.5"/>';
+  (o.hl||[]).forEach(function(h){ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(h[0])+'" y2="'+Y(h[0])+'" stroke="'+INK+'" stroke-opacity=".6" stroke-width="1.3" stroke-dasharray="5 3"/>'+tx(W-R-2,Y(h[0])-4,h[1],{a:'end',s:9.5,c:INK}); });
+  S.forEach(function(s){
+    var pts=s.pts, k;
+    if(!pts){ pts=[]; var n=s.mk?(xr[1]-xr[0]):60, st=(xr[1]-xr[0])/n; for(k=0;k<=n;k++){ var xv=xr[0]+k*st; pts.push([xv,s.f(xv)]); } }
+    var d=''; pts.forEach(function(p,j){ d+=(j?'L':'M')+X(p[0])+' '+Y(p[1]); });
+    g+='<path d="'+d+'" fill="none" stroke="'+s.c+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+    if(s.mk) pts.forEach(function(p){ g+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="3.3" fill="'+s.c+'" stroke="#fff" stroke-width="1.5"><title>'+esc(s.n)+' ('+fmt(p[0],dd(p[0]))+' ; '+fmt(p[1],dd(p[1]))+')</title></circle>'; });
+  });
+  (o.tx||[]).forEach(function(t){ g+=tx(X(t[0]),Y(t[1]),t[2],{s:10,c:t[3],w:800}); });
+  (o.pt||[]).forEach(function(p){
+    var x=X(p[0]), y=Y(p[1]), c=p[3]||'r', dx=0, dy=0, a='start';
+    if(c==='r'){ dx=10; dy=3.5; } else if(c==='l'){ dx=-10; dy=3.5; a='end'; } else if(c==='u'){ dy=-12; a='middle'; } else if(c==='d'){ dy=19; a='middle'; }
+    else if(c==='ur'){ dx=8; dy=-10; } else if(c==='ul'){ dx=-8; dy=-10; a='end'; } else if(c==='dr'){ dx=8; dy=19; } else if(c==='dl'){ dx=-8; dy=19; a='end'; }
+    g+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+RJ+'" stroke="#fff" stroke-width="2"/>'+tx(x+dx,y+dy,esc(p[2]),{a:a,s:9.5});
+  });
+  S.forEach(function(s,k){ var lx=L+(k%2)*134, ly=8+Math.floor(k/2)*15; if(S.length>1) g+='<rect x="'+lx+'" y="'+ly+'" width="10" height="10" rx="2" fill="'+s.c+'"/>'+tx(lx+14,ly+9,esc(s.n),{a:'start',s:9.5}); });
+  g+=tx((L+W-R)/2,H-6,o.xl,{s:10,c:'#4B5578'})+'<text transform="translate(11 '+((T+H-B)/2)+') rotate(-90)" font-size="10" font-weight="700" fill="#4B5578" text-anchor="middle">'+o.yl+'</text>';
+  return sv(H,g,o.t);
+}
+function chTime(o){
+  var W=320,H=156,x0=26,x1=296,y=78,g='',i;
+  function X(v){ return x0+v/o.max*(x1-x0); }
+  g+='<line x1="'+x0+'" x2="'+x1+'" y1="'+y+'" y2="'+y+'" stroke="'+INK+'" stroke-width="2"/>';
+  for(i=0;i<=o.max;i++) g+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="'+(y-4)+'" y2="'+(y+4)+'" stroke="'+INK+'" stroke-width="1.5"/>'+tx(X(i),y+15,i,{s:9,c:'#6E7691',w:600});
+  g+=tx(x1+2,y-8,o.u||'',{a:'end',s:9,c:'#6E7691',w:600});
+  o.ev.forEach(function(e){
+    var x=X(e[0]), up=e[2]==='u', c=e[3], a=up?y-5:y+44, b=up?y-36:y+22, ls=e[1].split('|');
+    g+='<line x1="'+x+'" x2="'+x+'" y1="'+a+'" y2="'+(b+4)+'" stroke="'+c+'" stroke-width="2.5"/><polygon points="'+x+','+(b-1)+' '+(x-5)+','+(b+8)+' '+(x+5)+','+(b+8)+'" fill="'+c+'"/>';
+    ls.forEach(function(t,k){ var ty=up?(y-44-(ls.length-1-k)*12):(y+58+k*12); g+=tx(x,ty,esc(t),{s:10,c:c,w:800}); });
+  });
+  return sv(H,g,o.t);
+}
+GRAF.lines=chLines; GRAF.time=chTime;
+
+var CAT=['Todo','Lógica','Álgebra','Costos y mercado','Línea recta','% y precios','Financiera'];
+function VF(rows){ return rows; }
+var F=[
+/* ---------------- BLOQUE 1 · LÓGICA Y RAZONAMIENTO ---------------- */
+ { n:1, c:'Lógica', t:'Proposiciones y conectivos lógicos', k:'proposicion conectivo negacion conjuncion disyuncion condicional bicondicional tabla verdad tautologia contradiccion contingencia',
+   te:'Una <b>proposición</b> es un enunciado que puede ser verdadero (V) o falso (F). «La empresa tiene RUC» es proposición; «¿Ya pagaste el IGV?» no lo es. Las proposiciones se unen con conectivos.',
+   fx:[['Número de filas de la tabla de verdad','Filas = 2<sup>n</sup>']],
+   tbs:[['Conectivos',['Símbolo','Nombre','Regla'],[['~p','Negación','Cambia el valor: V pasa a F'],['p ∧ q','Conjunción (p y q)','V solo si ambas son V'],['p ∨ q','Disyunción (p o q)','F solo si ambas son F'],['p → q','Condicional (si p, entonces q)','F solo en V → F'],['p ↔ q','Bicondicional (p si y solo si q)','V si tienen el mismo valor'],['p Δ q','Disyunción exclusiva (o p o q)','V si tienen distinto valor']]],
+        ['Tabla de verdad',['p','q','~p','p∧q','p∨q','p→q','p↔q','pΔq'],[['V','V','F','V','V','V','V','F'],['V','F','F','F','V','F','F','V'],['F','V','V','F','V','V','F','V'],['F','F','V','F','F','V','V','F']],'c'],
+        ['Tipo de resultado',['Resultado','Última columna','Ejemplo'],[['Tautología','todo V','p ∨ ~p'],['Contradicción','todo F','p ∧ ~p'],['Contingencia','V y F mezclados','p → q']]]],
+   ej:'p: «El cliente paga con tarjeta» (V); q: «Se emite factura» (V); r: «Se cobra comisión» (V). Evalúa (p ∧ q) → ~r.<br>p ∧ q = V; ~r = F; V → F = F. <b>La proposición es falsa.</b>',
+   tip:'Con 2 variables hay 4 filas; con 3 variables, 8; con 4, 16.',
+   q:{p:'Con 3 proposiciones simples, ¿cuántas filas tiene la tabla de verdad?',o:['6','8','9','3'],r:1,e:'Filas = 2ⁿ = 2³ = 8.'} },
+ { n:2, c:'Lógica', t:'Inferencias lógicas', k:'inferencia modus ponens tollens silogismo hipotetico disyuntivo premisa conclusion',
+   te:'Una <b>inferencia</b> parte de premisas y llega a una conclusión. Es válida cuando, si las premisas son verdaderas, la conclusión también lo es. Se escribe ∴ («por lo tanto»).',
+   fx:[['Modus ponens (se afirma el antecedente)','p → q ; p ∴ q'],['Modus tollens (se niega el consecuente)','p → q ; ~q ∴ ~p'],['Silogismo hipotético (cadena de condicionales)','p → q ; q → r ∴ p → r'],['Silogismo disyuntivo (se descarta una opción)','p ∨ q ; ~p ∴ q']],
+   ej:'<b>Modus ponens:</b> si la empresa vende a crédito, registra cuentas por cobrar. Vendió a crédito ∴ registra cuentas por cobrar.<br><b>Modus tollens:</b> si la factura es válida, tiene RUC. No tiene RUC ∴ la factura no es válida.<br><b>Hipotético:</b> si suben las ventas, sube el IGV por pagar; si sube el IGV, se necesita más caja ∴ si suben las ventas, se necesita más caja.<br><b>Disyuntivo:</b> se pagó en efectivo o por transferencia. No fue en efectivo ∴ fue por transferencia.',
+   tip:'<b>No son válidos:</b> p → q ; q ∴ p, ni p → q ; ~p ∴ ~q. «Si llueve, me mojo. Me mojé ∴ llovió» no es correcto: pudiste mojarte por otra razón.',
+   q:{p:'Si la factura es válida, tiene RUC. La factura no tiene RUC. ¿Qué se concluye?',o:['La factura es válida','La factura no es válida','No se puede concluir','La factura tiene IGV'],r:1,e:'Es modus tollens: se niega el consecuente (no tiene RUC), luego se niega el antecedente.'} },
+ { n:3, c:'Lógica', t:'Método de Polya', k:'polya comprender planificar ejecutar revisar problema resolucion',
+   te:'Cuatro pasos para resolver cualquier problema, desde una ecuación hasta una decisión de negocio.',
+   fx:[['Los cuatro pasos','Comprender → Planificar → Ejecutar → Revisar']],
+   tbs:[['Pasos',['Paso','¿Qué hago?','Preguntas guía'],[['1. Comprender','Identifico datos e incógnita.','¿Qué me piden? ¿Qué datos tengo?'],['2. Planificar','Elijo la estrategia o fórmula.','¿Uso una ecuación, una tabla o un gráfico?'],['3. Ejecutar','Aplico el plan paso a paso.','¿Cada cálculo está bien? ¿Respeté las unidades?'],['4. Revisar','Compruebo el resultado.','¿Tiene sentido? ¿Lo puedo verificar?']]]],
+   ej:'<b>La panadería de diciembre.</b> Panetón a S/ 25, costo variable S/ 15 por unidad y costo fijo S/ 4,000. ¿Cuántos debe vender para no perder?<br>Datos: p = 25, Cu = 15, CF = 4,000. Plan: punto de equilibrio.<br>q = 4,000 ÷ (25 − 15) = <b>400 panetones</b>.<br>Revisión: ingreso 25 × 400 = 10,000; costo 4,000 + 15 × 400 = 10,000; utilidad = 0.',
+   q:{p:'En el método de Polya, ¿qué se hace en el paso 4?',o:['Identificar datos e incógnita','Elegir la estrategia','Revisar: comprobar que el resultado tenga sentido','Ejecutar el plan'],r:2,e:'El paso 4 es Revisar: verificar el resultado y ver que sea razonable.'} },
+
+/* ---------------- BLOQUE 2 · NÚMEROS Y ÁLGEBRA ---------------- */
+ { n:4, c:'Álgebra', t:'Operaciones con números enteros', k:'enteros signos suma resta multiplicacion jerarquia operaciones potencias',
+   te:'Los enteros son …, −2, −1, 0, 1, 2, … En los negocios, <b>+</b> es ingreso o cobro y <b>−</b> es egreso o pago.',
+   fx:[['Suma con signos iguales','−12 + (−31) = −43 (se suman y se conserva el signo)'],['Suma con signos diferentes','34 + (−12) = 22 (se restan y va el signo del mayor)'],['Multiplicación y división','(+)(+) = +  ·  (−)(−) = +  ·  (+)(−) = −  ·  (−)(+) = −'],['Resta','a − b = a + (−b)'],['Jerarquía de operaciones','1.º ( ) [ ]  →  2.º potencias y raíces  →  3.º × ÷  →  4.º + −']],
+   ej:'−3 + 4 × (−2) − (−10)/5 = −3 − 8 + 2 = <b>−9</b><br>Caja chica: saldo S/ 1,200 − pago 1,500 + cobro 400 = <b>S/ 100</b>.<br>Potencias: (−3)² = 9, pero −3² = −9.',
+   tip:'En el mismo nivel de jerarquía, se opera de izquierda a derecha.',
+   q:{p:'¿Cuánto es −3²?',o:['9','−9','6','−6'],r:1,e:'Sin paréntesis, la potencia afecta solo al 3: 3² = 9 y luego se aplica el signo menos: −9. En cambio (−3)² = 9.'} },
+ { n:5, c:'Álgebra', t:'Operaciones con fracciones', k:'fraccion numerador denominador mcm suma multiplicacion division simplificar',
+   te:'En una fracción, el número de arriba es el <b>numerador</b> y el de abajo el <b>denominador</b> (nunca 0). Son homogéneas si tienen el mismo denominador.',
+   fx:[['Suma con el mismo denominador','{a|b} + {c|b} = {a + c|b}'],['Suma con distinto denominador','{1|4} + {1|6} = {3|12} + {2|12} = {5|12}¦(MCM = 12)'],['Multiplicación','{a|b} × {c|d} = {a × c|b × d}'],['División','{a|b} ÷ {c|d} = {a × d|b × c}'],['Fracción de una cantidad','{a|b} de N = {N × a|b}'],['Simplificar','{18|24} = {18 ÷ 6|24 ÷ 6} = {3|4}']],
+   ej:'<b>Cobranza de una tienda.</b> Vendió S/ 15,000: un tercio al contado, dos quintos al crédito y el resto por Yape. ¿Cuánto se cobró por Yape?<br>Contado y crédito: 1/3 + 2/5 = 5/15 + 6/15 = 11/15. Por Yape: 1 − 11/15 = 4/15.<br>Monto: 15,000 × 4 ÷ 15 = <b>S/ 4,000</b>.',
+   gr:{g:'donut',t:'Cobranza de S/ 15,000',d:[['Al crédito S/ 6,000',6000],['Al contado S/ 5,000',5000],['Por Yape S/ 4,000',4000]],big:'S/ 15,000',sub:'vendido'},
+   q:{p:'¿Cuánto es 3/4 de 800?',o:['200','400','600','1,066'],r:2,e:'(800 × 3) ÷ 4 = 600.'} },
+ { n:6, c:'Álgebra', t:'Términos semejantes', k:'terminos semejantes parte literal reduccion algebra coeficiente',
+   te:'Dos términos son <b>semejantes</b> si tienen la misma parte literal (mismas letras con los mismos exponentes). Solo ellos se pueden sumar o restar.',
+   fx:[['Reducción de términos semejantes','ax<sup>n</sup> + bx<sup>n</sup> = (a + b)x<sup>n</sup>']],
+   tbs:[['¿Son semejantes?',['Términos','¿Semejantes?','Motivo'],[['5x² y −3x²','Sí','Misma letra y mismo exponente'],['4ab y 7ba','Sí','El orden de las letras no importa'],['x² y x','No','Exponentes distintos'],['2xy y 2x','No','Distinta parte literal']]]],
+   ej:'3x² + 5x − 2x² + 7 = <b>x² + 5x + 7</b><br>8x − (2x − 3) = 8x − 2x + 3 = <b>6x + 3</b> (el signo menos cambia los signos del paréntesis).<br>Costos de dos locales: CT₁ = 1,200 + 15q y CT₂ = 300 + 5q. Costo total = <b>1,500 + 20q</b>.',
+   q:{p:'¿Cuáles son términos semejantes?',o:['x² y x','4ab y 7ba','2xy y 2x','3x y 3y'],r:1,e:'4ab y 7ba tienen las mismas letras con los mismos exponentes; el orden no importa.'} },
+ { n:7, c:'Álgebra', t:'Sistemas de ecuaciones lineales 2×2', k:'sistema ecuaciones reduccion sustitucion igualacion incognitas lineales',
+   te:'Son dos ecuaciones con dos incógnitas. Resolverlas es hallar los valores que cumplen ambas a la vez; gráficamente, el punto donde se cruzan dos rectas.',
+   tbs:[['Métodos',['Método','Idea','Conviene cuando…'],[['Reducción','Sumar o restar las ecuaciones para eliminar una incógnita.','una variable tiene coeficientes iguales u opuestos.'],['Sustitución','Despejar una incógnita y reemplazarla en la otra ecuación.','una variable tiene coeficiente 1.'],['Igualación','Despejar la misma incógnita en ambas e igualar.','las dos ya están despejadas.']]]],
+   ej:'<b>Polos y gorras.</b> Una tienda vendió 40 artículos entre polos (S/ 25) y gorras (S/ 15) y cobró S/ 860. ¿Cuántos de cada uno?<br>x = polos, y = gorras: x + y = 40 y 25x + 15y = 860.<br>Sustitución: y = 40 − x → 25x + 15(40 − x) = 860 → 10x = 260 → <b>x = 26 polos; y = 14 gorras</b>.<br>Comprobación: 25(26) + 15(14) = 650 + 210 = 860.',
+   gr:{g:'lines',t:'Las dos rectas se cruzan en (26 ; 14)',series:[{n:'x + y = 40',c:'#071767',f:function(x){return 40-x;}},{n:'25x + 15y = 860',c:'#FC0045',f:function(x){return (860-25*x)/15;}}],xr:[0,40],yr:[0,60],xt:[0,10,20,30,40],yt:[0,20,40,60],pt:[[26,14,'(26 ; 14)','r']],xl:'x (polos)',yl:'y (gorras)',cap:'La solución es el punto de cruce.'},
+   q:{p:'Si x + y = 40 y x = 26, ¿cuánto vale y?',o:['14','66','26','40'],r:0,e:'y = 40 − 26 = 14.'} },
+ { n:8, c:'Álgebra', t:'Razones y proporciones', k:'razon proporcion reparto proporcional directa inversa regla de tres geometrica aritmetica',
+   te:'Una <b>razón</b> compara dos cantidades: restando (aritmética) o dividiendo (geométrica). Una <b>proporción</b> es la igualdad de dos razones.',
+   fx:[['Razón aritmética','a − b = r'],['Razón geométrica','{a|b} = k'],['Proporción geométrica','{a|b} = {c|d}  ⇔  a × d = b × c'],['Reparto proporcional','k = {Total|suma de partes} ; Parte = k × su índice'],['Proporcionalidad directa (si una sube, la otra también)','{x₁|y₁} = {x₂|y₂}'],['Proporcionalidad inversa (si una sube, la otra baja)','x₁ × y₁ = x₂ × y₂']],
+   ej:'<b>Directa.</b> 5 operarios empacan 200 canastas. ¿Cuántas empacan 8? x = 200 × 8 ÷ 5 = <b>320</b>.<br><b>Inversa.</b> 6 trabajadores hacen el inventario en 10 días. ¿Cuántos días tardan 4? x = 6 × 10 ÷ 4 = <b>15 días</b>.<br><b>Reparto.</b> Aportes de S/ 20,000, 30,000 y 50,000; utilidad S/ 12,000. k = 12,000 ÷ 100,000 = 0.12 → <b>S/ 2,400, S/ 3,600 y S/ 6,000</b>.',
+   gr:{g:'bars',t:'Reparto de la utilidad de S/ 12,000',cats:['Aporte|S/ 20,000','Aporte|S/ 30,000','Aporte|S/ 50,000'],v:[2400,3600,6000],p:'S/ ',cap:'Cada socio recibe k = 0.12 de su aporte.'},
+   q:{p:'6 trabajadores hacen el inventario en 10 días. ¿Cuántos días tardan 4 trabajadores?',o:['15','6.7','12','24'],r:0,e:'Es inversa: 6 × 10 = 4 × x → x = 15 días.'} },
+
+/* ---------------- BLOQUE 3 · COSTOS, UTILIDAD Y MERCADO ---------------- */
+ { n:9, c:'Costos y mercado', t:'Costo, ingreso y utilidad', k:'costo fijo variable ingreso utilidad ganancia perdida ct',
+   te:'El <b>costo fijo (CF)</b> no cambia con la producción (alquiler, sueldos administrativos). El <b>costo variable</b> depende de cuánto se produce (insumos, empaques). La utilidad es lo que queda después de cubrir todos los costos.',
+   fx:[['Costo total','CT = Cu × q + CF¦(Cu: costo variable unitario; q: cantidad)'],['Ingreso','I = p × q¦(p: precio unitario)'],['Utilidad','U = I − CT¦(U positiva: ganancia; negativa: pérdida)'],['Utilidad (forma directa)','U = (p − Cu) × q − CF']],
+   tbs:[['CF = S/ 3,000; p = S/ 50; Cu = S/ 30',['q','Ingreso 50q','CT = 3,000 + 30q','Utilidad'],[['0','0','3,000','−3,000'],['50','2,500','4,500','−2,000'],['100','5,000','6,000','−1,000'],['150','7,500','7,500','0'],['200','10,000','9,000','1,000'],['250','12,500','10,500','2,000']]]],
+   ej:'q = 200 unidades: I = 50 × 200 = S/ 10,000; CT = 3,000 + 30 × 200 = S/ 9,000; <b>U = S/ 1,000</b>.<br>Forma directa: U = (50 − 30) × 200 − 3,000 = 4,000 − 3,000 = S/ 1,000.',
+   gr:{g:'lines',t:'Ingreso y costo total (CF = 3,000; p = 50; Cu = 30)',series:[{n:'Ingreso I = 50q',c:'#071767',pts:[[0,0],[50,2500],[100,5000],[150,7500],[200,10000],[250,12500]],mk:1},{n:'Costo CT = 3,000 + 30q',c:'#FC0045',pts:[[0,3000],[50,4500],[100,6000],[150,7500],[200,9000],[250,10500]],mk:1}],xr:[0,250],yr:[0,13000],xt:[0,50,100,150,200,250],yt:[0,4000,8000,12000],hl:[[3000,'CF = 3,000']],pt:[[150,7500,'Equilibrio (150 ; 7,500)','dr']],tx:[[28,1200,'PÉRDIDA','#FC0045'],[190,12400,'GANANCIA','#071767']],xl:'Cantidad q (unidades)',yl:'Soles (S/)'},
+   q:{p:'Con CF = 3,000, p = 50, Cu = 30 y q = 200, ¿cuál es la utilidad?',o:['S/ 1,000','S/ 4,000','S/ 9,000','S/ −1,000'],r:0,e:'U = (50 − 30) × 200 − 3,000 = 1,000.'} },
+ { n:10, c:'Costos y mercado', t:'Margen de contribución', k:'margen contribucion unitario total porcentual mc',
+   te:'Es lo que aporta cada unidad vendida para cubrir los costos fijos. Una vez cubiertos, todo el margen se vuelve utilidad.',
+   fx:[['Margen unitario','mc = p − Cu'],['Margen total','MC = mc × q'],['Margen porcentual','mc % = {mc|p} × 100'],['Relación para comprobar','MC = CF + U']],
+   ej:'Datos del tema 9, q = 200: mc = 50 − 30 = S/ 20 por unidad; mc % = 20/50 × 100 = <b>40 %</b>; MC = 20 × 200 = <b>S/ 4,000</b>.<br>Comprobación: 4,000 = 3,000 + 1,000. De cada S/ 50, S/ 30 cubren el costo variable y S/ 20 quedan para los fijos y la ganancia.',
+   gr:{g:'seg',t:'¿Adónde va cada S/ 50 de venta?',head:'Margen = S/ 20 (40 %)',d:[['Costo variable S/ 30',60,'#071767'],['Margen S/ 20',40,'#FC0045']]},
+   q:{p:'El precio es S/ 50 y el costo variable S/ 30. ¿Cuál es el margen porcentual?',o:['60 %','40 %','20 %','66.7 %'],r:1,e:'mc % = (50 − 30) ÷ 50 × 100 = 40 %.'} },
+ { n:11, c:'Costos y mercado', t:'Punto de equilibrio', k:'punto equilibrio qe margen seguridad ingreso igual costo',
+   te:'Es la cantidad con la que la empresa no gana ni pierde: el ingreso cubre exactamente los costos (U = 0). Por debajo hay pérdida y por encima, ganancia.',
+   fx:[['En unidades','qₑ = {CF|p − Cu}¦(costo fijo entre margen unitario)'],['En soles','Iₑ = qₑ × p = {CF|mc %}¦(mc % en decimal)'],['Margen de seguridad','MS % = {q − qₑ|q} × 100¦(cuánto pueden caer las ventas sin perder)'],['Condición','I = CT  →  p × q = Cu × q + CF  (luego se despeja q)']],
+   ej:'CF = 3,000; p = 50; Cu = 30. qₑ = 3,000 ÷ (50 − 30) = <b>150 unidades</b>; Iₑ = 150 × 50 = <b>S/ 7,500</b>.<br>Si se venden 200 unidades: MS = (200 − 150) ÷ 200 × 100 = <b>25 %</b>. Las ventas pueden caer 25 % sin entrar en pérdida.<br>Si sale con decimales (142.3 unidades), se redondea hacia arriba (143).',
+   gr:{g:'bul',t:'Ventas de 200 frente al equilibrio de 150',v:200,norm:150,max:250,nl:'Equilibrio 150',cap:'Margen de seguridad: 25 %.'},
+   q:{p:'Con CF = 3,000, p = 50 y Cu = 30, ¿cuál es el punto de equilibrio en unidades?',o:['60','150','100','200'],r:1,e:'qₑ = 3,000 ÷ (50 − 30) = 150.'} },
+ { n:12, c:'Costos y mercado', t:'Utilidad deseada', k:'utilidad deseada meta unidades vender',
+   te:'Cantidad que hay que vender para lograr una meta de utilidad. El margen debe cubrir los costos fijos y además la utilidad buscada.',
+   fx:[['Unidades a vender','q = {CF + U deseada|p − Cu}'],['Ventas en soles','Ventas = q × p']],
+   ej:'CF = 3,000, p = 50, Cu = 30 y se quiere ganar S/ 2,000. q = (3,000 + 2,000) ÷ 20 = <b>250 unidades</b>; ventas = 250 × 50 = <b>S/ 12,500</b>.<br>Comprobación: CT = 3,000 + 30(250) = 10,500; U = 12,500 − 10,500 = 2,000.',
+   q:{p:'CF = 3,000, margen unitario de S/ 20 y se quiere ganar S/ 2,000. ¿Cuántas unidades se venden?',o:['150','250','100','500'],r:1,e:'q = (3,000 + 2,000) ÷ 20 = 250.'} },
+ { n:13, c:'Costos y mercado', t:'Oferta y demanda', k:'oferta demanda equilibrio precio cantidad exceso',
+   te:'La <b>demanda</b> indica cuánto quieren comprar los consumidores a cada precio (si el precio sube, compran menos). La <b>oferta</b> indica cuánto quieren vender los productores (si el precio sube, ofrecen más).',
+   fx:[['Demanda (pendiente negativa)','Qd = a − bP'],['Oferta (pendiente positiva)','Qo = c + dP'],['Equilibrio','Qd = Qo  →  a − bP = c + dP'],['Precio y cantidad de equilibrio','P* = {a − c|b + d} ; Q* = a − b × P*']],
+   tbs:[['Qd = 120 − 3P ; Qo = 20 + 2P',['Precio (S/)','Qd','Qo','Situación'],[['10','90','40','Faltan 50'],['15','75','50','Faltan 25'],['20','60','60','Equilibrio'],['25','45','70','Sobran 25'],['30','30','80','Sobran 50']]]],
+   ej:'120 − 3P = 20 + 2P → 100 = 5P → <b>P* = 20</b>; Q* = 120 − 3(20) = <b>60 unidades</b>.<br>A S/ 30 se ofrecen 80 y se piden 30: sobra producto y el precio tiende a bajar.',
+   gr:{g:'lines',t:'Equilibrio: P* = 20 ; Q* = 60',series:[{n:'Demanda Qd = 120 − 3P',c:'#FC0045',pts:[[30,30],[45,25],[60,20],[75,15],[90,10]],mk:1},{n:'Oferta Qo = 20 + 2P',c:'#071767',pts:[[40,10],[50,15],[60,20],[70,25],[80,30]],mk:1}],xr:[0,100],yr:[0,35],xt:[0,20,40,60,80,100],yt:[0,10,20,30],pt:[[60,20,'Equilibrio (60 ; 20)','dr']],xl:'Cantidad (Q)',yl:'Precio (S/)'},
+   q:{p:'Con Qd = 120 − 3P y Qo = 20 + 2P, ¿cuál es el precio de equilibrio?',o:['S/ 20','S/ 15','S/ 25','S/ 60'],r:0,e:'120 − 3P = 20 + 2P → 100 = 5P → P = 20.'} },
+
+/* ---------------- BLOQUE 4 · LA LÍNEA RECTA ---------------- */
+ { n:14, c:'Línea recta', t:'Plano cartesiano y ecuación de la recta', k:'recta pendiente intercepto plano cartesiano ecuacion punto pendiente forma general',
+   te:'La <b>pendiente (m)</b> indica cuánto cambia y por cada unidad que aumenta x; el <b>intercepto (b)</b> es el valor de y cuando x = 0. En un negocio, m suele ser el costo por unidad adicional y b el costo fijo.',
+   fx:[['Pendiente (con dos puntos)','m = {y₂ − y₁|x₂ − x₁}'],['Punto-pendiente','y − y₁ = m(x − x₁)'],['Pendiente-ordenada','y = mx + b¦(b: corte con el eje y)'],['Forma general','Ax + By + C = 0 ; m = −{A|B}']],
+   tbs:[['Lectura de la pendiente',['Pendiente','La recta…','En un negocio'],[['m positiva','sube','Costo total: más unidades, más costo'],['m negativa','baja','Demanda: a mayor precio, menos ventas'],['m = 0','es horizontal','Alquiler fijo: no cambia con las ventas'],['no existe','es vertical (x = a)','Capacidad máxima de producción']]]],
+   ej:'<b>La imprenta.</b> Cobró S/ 180 por 200 volantes y S/ 330 por 500. Puntos (200 ; 180) y (500 ; 330).<br>Pendiente: m = (330 − 180) ÷ (500 − 200) = 150 ÷ 300 = <b>0.5</b>.<br>Ecuación: y − 180 = 0.5(x − 200) → <b>y = 0.5x + 80</b>. Cada volante cuesta S/ 0.50 y hay un cargo fijo de S/ 80.',
+   gr:{g:'lines',t:'y = 0.5x + 80',series:[{n:'y = 0.5x + 80',c:'#071767',pts:[[0,80],[600,380]]}],xr:[0,600],yr:[0,400],xt:[0,100,200,300,400,500,600],yt:[0,100,200,300,400],pt:[[0,80,'b = 80 (cargo fijo)','r'],[200,180,'(200 ; 180)','dr'],[500,330,'(500 ; 330)','dl']],xl:'Volantes (x)',yl:'Costo (S/)'},
+   q:{p:'Una recta pasa por (200 ; 180) y (500 ; 330). ¿Cuál es su pendiente?',o:['0.5','2','150','80'],r:0,e:'m = (330 − 180) ÷ (500 − 200) = 150 ÷ 300 = 0.5.'} },
+ { n:15, c:'Línea recta', t:'Rectas de oferta y demanda; paralelas y perpendiculares', k:'rectas oferta demanda paralelas perpendiculares pendiente precio cantidad',
+   te:'En economía se suele escribir el precio en función de la cantidad: P = mQ + b. La demanda tiene pendiente negativa y la oferta, positiva.',
+   fx:[['Pendiente con dos situaciones','m = {P₂ − P₁|Q₂ − Q₁}'],['Ecuación de oferta o demanda','P = mQ + b¦(demanda: m negativa; oferta: m positiva)'],['Rectas paralelas (nunca se cruzan)','m₁ = m₂'],['Rectas perpendiculares (forman 90°)','m₁ × m₂ = −1']],
+   ej:'<b>Demanda.</b> A S/ 10 se venden 500 y a S/ 15 se venden 400. m = (15 − 10) ÷ (400 − 500) = −0.05 → <b>P = −0.05Q + 35</b>.<br><b>Equilibrio.</b> Demanda P = 80 − 0.2Q y oferta P = 20 + 0.1Q: 80 − 0.2Q = 20 + 0.1Q → Q = 60 ÷ 0.3 = <b>200</b>; P = <b>S/ 40</b>.',
+   gr:{g:'lines',t:'Equilibrio: Q = 200 ; P = 40',series:[{n:'Demanda P = 80 − 0.2Q',c:'#FC0045',pts:[[0,80],[400,0]]},{n:'Oferta P = 20 + 0.1Q',c:'#071767',pts:[[0,20],[400,60]]}],xr:[0,400],yr:[0,80],xt:[0,100,200,300,400],yt:[0,20,40,60,80],pt:[[200,40,'(200 ; 40)','ur']],xl:'Cantidad (Q)',yl:'Precio (S/)'},
+   q:{p:'Dos rectas son perpendiculares si el producto de sus pendientes es…',o:['1','0','−1','2'],r:2,e:'m₁ × m₂ = −1: por ejemplo, 2 y −1/2.'} },
+
+/* ---------------- BLOQUE 5 · PORCENTAJES Y PRECIOS ---------------- */
+ { n:16, c:'% y precios', t:'Porcentajes', k:'porcentaje por ciento aumentar descontar decimal precio final',
+   te:'El porcentaje expresa una cantidad sobre 100: 18 % = 0.18. Para operar conviene pasarlo a decimal.',
+   fx:[['a % de N','{a|100} × N   →   {18|100} × 350 = 63'],['¿Qué porcentaje es A de B?','{A|B} × 100   →   {45|180} × 100 = 25 %'],['Aumentar a %','PF = PI × (1 + {a|100})¦(PF: precio final; PI: precio inicial)'],['Descontar d %','PF = PI × (1 − {d|100})']],
+   tbs:[['Con S/ 200',['Quiero…','Multiplico por','Con S/ 200'],[['Sacar el 15 %','0.15','S/ 30'],['Aumentar 15 %','1.15','S/ 230'],['Descontar 15 %','0.85','S/ 170'],['Agregar IGV (18 %)','1.18','S/ 236'],['Quitar IGV','÷ 1.18','S/ 169.49']]]],
+   ej:'Sueldo de S/ 2,400 con aumento de 5 %: 2,400 × 1.05 = <b>S/ 2,520</b>.<br>Casaca de S/ 260 con 30 % de descuento: 260 × 0.70 = <b>S/ 182</b>.<br>De 1,600 clientes, 1,240 pagaron a tiempo: 1,240 ÷ 1,600 × 100 = <b>77.5 %</b>.',
+   gr:{g:'bars',t:'Un precio de S/ 200 con ±15 %',cats:['Con −15 %','Original','Con +15 %'],v:[170,200,230],p:'S/ ',hi:[0,2]},
+   q:{p:'Un producto de S/ 200 sube 15 %. ¿Cuál es el precio final?',o:['S/ 215','S/ 230','S/ 170','S/ 300'],r:1,e:'PF = 200 × 1.15 = 230.'} },
+ { n:17, c:'% y precios', t:'Descuentos sucesivos', k:'descuentos sucesivos descuento unico equivalente',
+   te:'Son descuentos que se aplican uno tras otro: el segundo se calcula sobre el precio ya rebajado. Por eso no se suman: 20 % y 10 % no equivalen a 30 %, sino a 28 %.',
+   fx:[['Precio final con dos descuentos','PF = PI × (1 − {d₁|100}) × (1 − {d₂|100})'],['Descuento único equivalente','Du = d₁ + d₂ − {d₁ × d₂|100}¦(el que da el mismo precio final)']],
+   ej:'<b>Caso 1.</b> 20 % y luego 10 % sobre S/ 500. Du = 20 + 10 − (20 × 10)/100 = 30 − 2 = <b>28 %</b>. Precio final: 500 × (1 − 0.28) = <b>360</b>. Comprobación: 500 × 0.80 × 0.90 = 360.<br><b>Caso 2.</b> Tres descuentos (20 %, 10 % y 5 %): primero 20 % y 10 % dan 28 %; luego 28 % con 5 %: Du = 28 + 5 − (28 × 5)/100 = 33 − 1.4 = <b>31.6 %</b> (no 35 %).',
+   gr:{g:'bars',t:'Precio tras dos descuentos sucesivos',cats:['Precio|inicial','Tras|−20 %','Tras|−10 %'],v:[500,400,360],p:'S/ ',hi:[2],cap:'Equivale a un solo descuento de 28 %.'},
+   q:{p:'Descuentos sucesivos de 20 % y 10 % equivalen a un descuento único de…',o:['30 %','28 %','32 %','25 %'],r:1,e:'Du = 20 + 10 − (20 × 10)/100 = 28 %.'} },
+ { n:18, c:'% y precios', t:'Aumentos sucesivos', k:'aumentos sucesivos aumento unico equivalente compuesto',
+   te:'Son aumentos que se aplican uno tras otro: cada uno se calcula sobre el valor ya aumentado. Por eso el aumento total es mayor que la suma: 10 % y 20 % equivalen a 32 %.',
+   fx:[['Precio final con dos aumentos','PF = PI × (1 + {a₁|100}) × (1 + {a₂|100})'],['Aumento único equivalente','Au = a₁ + a₂ + {a₁ × a₂|100}'],['El mismo aumento n veces','PF = PI × (1 + {a|100})<sup>n</sup>']],
+   ej:'Un producto de S/ 200 sube 10 % y luego 20 %: Au = 10 + 20 + (10 × 20)/100 = <b>32 %</b>; PF = 200 × 1.32 = <b>S/ 264</b>.<br>Un alquiler de S/ 1,000 sube 10 % cada año durante 3 años: PF = 1,000 × 1.10³ = <b>S/ 1,331</b> (aumento total 33.1 %).',
+   gr:{g:'bars',t:'Alquiler con +10 % cada año',cats:['Hoy','Año 1','Año 2','Año 3'],v:[1000,1100,1210,1331],p:'S/ ',hi:[3],cap:'Aumento total de 33.1 %, no de 30 %.'},
+   q:{p:'Aumentos sucesivos de 10 % y 20 % equivalen a un aumento único de…',o:['30 %','32 %','22 %','31 %'],r:1,e:'Au = 10 + 20 + (10 × 20)/100 = 32 %.'} },
+ { n:19, c:'% y precios', t:'Aumento y descuento combinados', k:'aumento descuento combinados variacion equivalente sube baja remate',
+   te:'Cuando un precio primero sube y luego baja (o al revés), se usa una sola fórmula escribiendo cada variación con su signo: aumento (+) y descuento (−).',
+   fx:[['Variación equivalente (Ve positiva: subió; negativa: bajó)','Ve = x + y + {x × y|100}'],['Descuento para volver al precio inicial (después de subir a %)','d = {a|100 + a} × 100']],
+   tbs:[['Casos',['Caso','Cálculo','Resultado'],[['Sube 20 % y baja 20 %','20 − 20 + 20(−20)/100','−4 % (bajó)'],['Sube 25 % y baja 20 %','25 − 20 + 25(−20)/100','0 % (vuelve al inicio)'],['Sube 40 % y baja 10 %','40 − 10 + 40(−10)/100','+26 % (subió)']]]],
+   ej:'<b>El «remate» de Navidad.</b> Un televisor de S/ 2,000 sube 40 % y luego anuncian 10 % de descuento: Ve = <b>+26 %</b>, precio final = 2,000 × 1.26 = <b>S/ 2,520</b>.<br>Para volver a S/ 2,000 haría falta: d = 40 ÷ 140 × 100 = <b>28.57 %</b>.',
+   gr:{g:'bars',t:'El televisor: +40 % y luego −10 %',cats:['Inicial','Sube 40 %','Baja 10 %'],v:[2000,2800,2520],p:'S/ ',hi:[2]},
+   q:{p:'Un precio sube 25 % y luego baja 20 %. El precio final, respecto del inicial…',o:['sube 5 %','baja 5 %','queda igual','baja 4 %'],r:2,e:'Ve = 25 − 20 + (25 × −20)/100 = 0 %: vuelve al precio inicial.'} },
+ { n:20, c:'% y precios', t:'Variación porcentual', k:'variacion porcentual crecimiento aumento disminucion inicial final',
+   te:'Indica cuánto por ciento aumentó o disminuyó una cantidad respecto de su valor inicial. Siempre se divide entre el valor inicial.',
+   fx:[['Variación porcentual','Var % = {Valor final − Valor inicial|Valor inicial} × 100'],['Valor inicial conociendo la variación','Vi = {Vf|1 + Var %/100}']],
+   ej:'Facturó S/ 42,000 en 2025 y S/ 50,400 en 2026: Var % = (50,400 − 42,000) ÷ 42,000 × 100 = <b>+20 %</b>.<br>Ventas de S/ 80,000 a S/ 68,000: Var % = (68,000 − 80,000) ÷ 80,000 × 100 = <b>−15 %</b>.<br>Hoy cuesta S/ 46 después de subir 15 %: Vi = 46 ÷ 1.15 = <b>40</b>. Antes costaba S/ 40.',
+   gr:{g:'bars',t:'Facturación anual',cats:['2025','2026'],v:[42000,50400],p:'S/ ',hi:[1],cap:'Crecimiento de +20 %.'},
+   q:{p:'Las ventas bajan de S/ 80,000 a S/ 68,000. ¿Cuál es la variación porcentual?',o:['−12 %','−15 %','−17.6 %','+15 %'],r:1,e:'(68,000 − 80,000) ÷ 80,000 × 100 = −15 %.'} },
+ { n:21, c:'% y precios', t:'Fijación de precios', k:'fijacion precios valor venta costo ganancia margen sobre costo sobre venta',
+   te:'El valor de venta (VV) se forma con el costo (VC) más una ganancia (G). La ganancia se puede expresar sobre el costo o sobre la venta, y no es lo mismo.',
+   fx:[['Relación básica','VV = VC + G'],['Ganancia sobre el costo (g en decimal)','VV = VC × (1 + g)'],['Ganancia sobre la venta (g en decimal)','VV = {VC|1 − g}'],['Pasar de costo a venta','g venta = {g costo|1 + g costo}']],
+   ej:'<b>Canasta navideña con costo de S/ 80.</b><br>25 % sobre el costo: VV = 80 × 1.25 = <b>S/ 100</b>.<br>20 % sobre la venta: VV = 80 ÷ (1 − 0.20) = 80 ÷ 0.80 = <b>100</b>. Coinciden porque 0.25 ÷ 1.25 = 0.20.<br>Precio al público con IGV: 100 × 1.18 = <b>S/ 118</b>.',
+   gr:{g:'seg',t:'Valor de venta de S/ 100',head:'25 % sobre el costo = 20 % sobre la venta',d:[['Costo S/ 80',80,'#071767'],['Ganancia S/ 20',20,'#FC0045']]},
+   q:{p:'Un producto cuesta S/ 80 y se quiere ganar 25 % sobre el costo. ¿Cuál es el valor de venta?',o:['S/ 100','S/ 105','S/ 120','S/ 106.7'],r:0,e:'VV = 80 × 1.25 = 100.'} },
+ { n:22, c:'% y precios', t:'IGV: valor de venta, precio y crédito fiscal', k:'igv valor venta precio credito fiscal factura 18 impuesto',
+   te:'El IGV en el Perú es 18 % (16 % IGV + 2 % IPM). Se calcula sobre el valor (sin impuesto). El precio es lo que paga el cliente (con IGV). El IGV de las compras (crédito fiscal) se descuenta del IGV de las ventas.',
+   fx:[['IGV (VV: valor de venta, sin IGV)','IGV = VV × {18|100}'],['Precio de venta','PV = VV × 1.18'],['Valor de venta a partir del precio','VV = {PV|1.18}'],['IGV por pagar (si sale negativo, es saldo a favor)','IGV ventas − IGV compras']],
+   tbs:[['En la factura',['En la factura','Qué es'],[['Valor unitario','Precio de una unidad sin IGV'],['Op. gravada','Suma de los valores de venta'],['IGV','18 % de la operación gravada'],['Importe total','Op. gravada + IGV (lo que paga el cliente)']]]],
+   ej:'<b>Compro y vendo un terno.</b><br>Compra: pago S/ 236 con IGV. VC = 236 ÷ 1.18 = <b>200</b>; IGV compra = S/ 36.<br>Venta: valor S/ 300. IGV venta = 300 × 0.18 = <b>S/ 54</b>; PV = 300 × 1.18 = <b>S/ 354</b>.<br>IGV por pagar = 54 − 36 = <b>S/ 18</b>. Ganancia sin IGV = 300 − 200 = S/ 100.',
+   gr:{g:'bars',t:'De la venta al precio con IGV',cats:['Valor|de venta','IGV|18 %','Precio|al cliente'],v:[300,54,354],p:'S/ ',hi:[2]},
+   q:{p:'Pagas S/ 236 con IGV (18 %). ¿Cuál es el valor de venta sin IGV?',o:['S/ 200','S/ 218','S/ 193.5','S/ 236'],r:0,e:'VV = 236 ÷ 1.18 = 200.'} },
+
+/* ---------------- BLOQUE 6 · MATEMÁTICA FINANCIERA ---------------- */
+ { n:23, c:'Financiera', t:'Interés compuesto', k:'interes compuesto valor futuro valor actual tasa periodos vf va capitalizacion simple',
+   te:'El interés de cada periodo se suma al capital y en el periodo siguiente también gana interés. La <b>tasa y el tiempo deben estar en la misma unidad</b> (tasa mensual con meses, tasa anual con años).',
+   fx:[['Valor futuro','Vf = Va × (1 + i)<sup>n</sup>'],['Valor actual','Va = {Vf|(1 + i)<sup>n</sup>}'],['Tasa de interés','i = ({Vf|Va})<sup>1/n</sup> − 1'],['Número de periodos','n = {log(Vf/Va)|log(1 + i)}'],['Interés','I = Va × [(1 + i)<sup>n</sup> − 1]'],['Interés simple (para comparar)','Vf = Va × (1 + i × n)¦(el interés no se capitaliza)']],
+   tbs:[['Símbolos',['Símbolo','Elemento','Qué es'],[['Va','Valor actual o capital','Lo que se deposita o presta hoy'],['i','Tasa de interés','Por periodo, en decimal: 5 % = 0.05'],['n','Número de periodos','Tiempo en la unidad de la tasa'],['Vf','Valor futuro o monto','Lo que se tiene al final'],['I','Interés','I = Vf − Va']]]],
+   xl:'=VF(tasa;nper;;va)*-1   =VA(tasa;nper;;vf)*-1   =TASA(nper;;va;vf*-1)   =NPER(tasa;;va;vf*-1)',
+   ej:'S/ 1,000 al 5 % anual por 5 años: Vf = 1,000 × 1.05⁵ = <b>S/ 1,276.28</b>.<br>Para tener S/ 10,000 en 3 años al 6 % anual: Va = 10,000 ÷ 1.06³ = <b>S/ 8,396.19</b>.<br>S/ 2,000 llegaron a S/ 2,420 en 2 años: i = (2,420/2,000)<sup>1/2</sup> − 1 = 0.10 → <b>10 % anual</b>.<br>S/ 5,000 hasta S/ 8,000 al 8 % anual: n = log 1.6 ÷ log 1.08 = <b>6.11 años</b>.',
+   gr:{g:'lines',t:'S/ 1,000 al 5 %: compuesto frente a simple',series:[{n:'Compuesto 1,000(1.05)ⁿ',c:'#071767',f:function(x){return 1000*Math.pow(1.05,x);},mk:1,st:1},{n:'Simple 1,000 + 50n',c:'#FC0045',f:function(x){return 1000+50*x;},mk:1,st:1}],xr:[0,10],yr:[1000,1700],xt:[0,2,4,6,8,10],yt:[1000,1200,1400,1600],pt:[[10,1628.89,'S/ 1,628.89','ul'],[10,1500,'S/ 1,500','dl']],xl:'Años (n)',yl:'Monto (S/)',cap:'El interés compuesto crece más rápido que el simple.'},
+   q:{p:'S/ 1,000 al 5 % anual durante 5 años, con interés compuesto. El monto es aproximadamente…',o:['S/ 1,250','S/ 1,276','S/ 1,050','S/ 1,500'],r:1,e:'Vf = 1,000 × 1.05⁵ = 1,276.28.'} },
+ { n:24, c:'Financiera', t:'Tasas del sistema financiero y tasas equivalentes', k:'tasas tea tem trea tcea equivalentes pasiva activa efectiva conversion',
+   te:'Dos tasas son <b>equivalentes</b> si, con el mismo capital y el mismo tiempo, dan el mismo monto. Una TEA de 12 % no es 1 % mensual: la tasa efectiva no se divide entre 12, se convierte con potencias.',
+   fx:[['Fórmula general de tasas equivalentes (días₁: plazo de la tasa que conozco; días₂: plazo de la que busco; año de 360 días)','TE₂ = (1 + TE₁)<sup>días₂/días₁</sup> − 1'],['De TEA a TEM','TEM = (1 + TEA)<sup>1/12</sup> − 1'],['De TEM a TEA','TEA = (1 + TEM)<sup>12</sup> − 1'],['De TEA a trimestral','TET = (1 + TEA)<sup>90/360</sup> − 1'],['De TEA a diaria','TED = (1 + TEA)<sup>1/360</sup> − 1']],
+   tbs:[['Tipos de tasa',['Tasa','Qué es'],[['Pasiva','La que el banco te paga por tus ahorros'],['Activa','La que el banco te cobra por un préstamo'],['TEA','Tasa efectiva anual'],['TREA','Rendimiento efectivo anual de un depósito, luego de comisiones'],['TCEA','Costo efectivo anual de un crédito: interés + comisiones + seguros']]]],
+   ej:'TEA 12 %: TEM = 1.12<sup>1/12</sup> − 1 = <b>0.9489 %</b> mensual (no 1 %).<br>TEM 2 %: TEA = 1.02¹² − 1 = <b>26.82 %</b> anual (no 24 %).',
+   gr:{g:'bars',t:'Una TEM de 2 %, ¿cuánto es al año?',cats:['Suma|(2 % × 12)','TEA real|1.02¹² − 1'],v:[24,26.82],u:' %',hi:[1],cap:'Las tasas se convierten con potencias, no se multiplican.'},
+   q:{p:'Una TEA de 12 % equivale a una TEM de…',o:['1 %','0.9489 %','1.12 %','0.5 %'],r:1,e:'TEM = 1.12^(1/12) − 1 = 0.9489 %.'} },
+ { n:25, c:'Financiera', t:'Cálculo del tiempo y conversión de periodos', k:'tiempo dias fechas conversion periodos bancario 360 meses quincenas',
+   te:'Se cuentan los días exactos entre dos fechas y luego se expresan en la unidad de la tasa. En el año bancario se usan 360 días y meses de 30 días.',
+   fx:[['Días entre dos fechas','Días = acumulado de la fecha final − acumulado de la fecha inicial'],['Valor futuro con días','Vf = Va × (1 + TEA)<sup>días/360</sup>']],
+   tbs:[['Días acumulados al final de cada mes',['Mes','Acum.','Mes','Acum.'],[['Enero','31','Julio','212'],['Febrero','59','Agosto','243'],['Marzo','90','Septiembre','273'],['Abril','120','Octubre','304'],['Mayo','151','Noviembre','334'],['Junio','181','Diciembre','365']]],
+        ['Conversión de periodos bancarios',['Convertir','Operación','Ejemplo'],[['Días a meses','÷ 30','90 días = 3 meses'],['Meses a días','× 30','2 meses = 60 días'],['Meses a años','÷ 12','18 meses = 1.5 años'],['Años a meses','× 12','2 años = 24 meses'],['Trimestres a meses','× 3','2 trimestres = 6 meses'],['Semestres a meses','× 6','3 semestres = 18 meses'],['Años a días','× 360','1 año = 360 días']]]],
+   ej:'<b>Días del 17/05 al 26/11.</b> 26/11 → acumulado de octubre + 26 = 304 + 26 = 330. 17/05 → acumulado de abril + 17 = 120 + 17 = 137. Días = 330 − 137 = <b>193</b>. En Excel: fecha final − fecha inicial, en formato Número.<br>S/ 5,000 a TEA 10 % durante esos 193 días: Vf = 5,000 × 1.10<sup>193/360</sup> = <b>S/ 5,262.12</b>.',
+   q:{p:'¿Cuántos meses son 2 trimestres?',o:['3','6','12','2'],r:1,e:'Cada trimestre tiene 3 meses: 2 × 3 = 6.'} },
+ { n:26, c:'Financiera', t:'Diagrama de tiempo y saldo por tramos', k:'diagrama tiempo saldo tramos capitalizar actualizar retiro deposito',
+   te:'El <b>diagrama de tiempo</b> es una línea donde 0 es hoy y cada marca es un periodo. Entre un movimiento y otro, el saldo crece con interés compuesto. Luego se suma el depósito o se resta el retiro y se sigue con el siguiente tramo.',
+   fx:[['Llevar al futuro (capitalizar)','Vf = Va × (1 + i)<sup>n</sup>'],['Traer al presente (actualizar)','Va = {Vf|(1 + i)<sup>n</sup>}'],['Saldo al final de un tramo','Saldo final = Saldo inicial × (1 + i)<sup>periodos del tramo</sup>']],
+   ej:'<b>S/ 3,000 al 1 % mensual; en el mes 4 se retiran S/ 800. ¿Saldo en el mes 10?</b><br>Tramo 1 (meses 0 a 4): 3,000 × 1.01⁴ = 3,121.81; después del retiro: 3,121.81 − 800 = 2,321.81.<br>Tramo 2 (meses 4 a 10): 2,321.81 × 1.01⁶ = 2,464.65. <b>Saldo final: S/ 2,464.65</b>.',
+   gr:{g:'time',t:'Diagrama de tiempo (meses)',max:10,ev:[[0,'Depósito|S/ 3,000','d','#071767'],[4,'Retiro|S/ 800','d','#FC0045'],[10,'Saldo|S/ 2,464.65','u','#1C6E4E']],u:'meses'},
+   q:{p:'En un diagrama de tiempo con un retiro en el mes 4, ¿qué se hace al llegar a ese punto?',o:['Se ignora el retiro','Se resta el retiro del saldo y se continúa con el saldo restante','Se duplica el saldo','Se cambia la tasa'],r:1,e:'Se capitaliza hasta el mes 4, se resta el retiro y el saldo restante sigue creciendo en el siguiente tramo.'} },
+ { n:27, c:'Financiera', t:'Ecuación de valor', k:'ecuacion valor fecha focal deudas pagos reemplazo',
+   te:'Iguala un conjunto de deudas con los pagos que las reemplazan, todos llevados a una misma fecha (<b>fecha focal</b>). No se pueden sumar soles de fechas distintas.',
+   fx:[['Ecuación de valor (lo que está antes de la fecha focal se capitaliza; lo que está después se actualiza)','Suma de deudas en la fecha focal = Suma de pagos en la fecha focal']],
+   tbs:[['Pasos',['Paso','Qué hago'],[['1','Anoto deudas, pagos, fechas y la tasa.'],['2','Dibujo la línea de tiempo: deudas arriba, pagos abajo.'],['3','Elijo la fecha focal (conviene la del pago desconocido).'],['4','Llevo todo a la fecha focal.'],['5','Igualo deudas y pagos, despejo x y compruebo.']]]],
+   ej:'Deudas de S/ 2,000 (mes 2) y S/ 3,000 (mes 4) se reemplazan con un solo pago en el mes 3, al 4 % mensual. Fecha focal: mes 3.<br>x = 2,000 × 1.04 + 3,000 ÷ 1.04 = 2,080 + 2,884.62 = <b>S/ 4,964.62</b>. El pago único es S/ 4,964.62.',
+   gr:{g:'time',t:'Deudas y pago único (fecha focal = mes 3)',max:4,ev:[[2,'Deuda|S/ 2,000','u','#FC0045'],[4,'Deuda|S/ 3,000','u','#FC0045'],[3,'Pago x|(FF = 3)','d','#1C6E4E']],u:'mes'},
+   q:{p:'En una ecuación de valor, una deuda que vence DESPUÉS de la fecha focal se…',o:['capitaliza','actualiza (se trae al presente)','ignora','suma sin cambiar'],r:1,e:'Lo que está antes de la fecha focal se capitaliza; lo que está después se actualiza dividiendo entre (1 + i)ⁿ.'} }
+];
+
+F.forEach(function(f,i){ f.i=i; });
+var ANS={};
+function qzFb(q,a){ return '<div class="qx">'+(a===q.r?'<b>✔ ¡Correcto!</b> ':'<b>✖ Casi.</b> La respuesta es '+'ABCD'.charAt(q.r)+'. ')+q.e+'</div>'; }
+function qzHtml(f){
+  var fi=F.indexOf(f), q=f.q, a=ANS[fi], h='<div class="qz" data-f="'+fi+'"><h4>Practica · opción múltiple</h4><p class="qp">'+q.p+'</p>';
+  q.o.forEach(function(t,i){ var cl=''; if(a!=null){ if(i===q.r) cl=' ok'; else if(i===a) cl=' no'; } h+='<button type="button" class="qo'+cl+'" data-i="'+i+'"'+(a!=null?' disabled':'')+'><b>'+'ABCD'.charAt(i)+')</b> '+t+'</button>'; });
+  if(a!=null) h+=qzFb(q,a);
+  return h+'</div>';
+}
+function puntaje(){
+  var tot=0, resp=0, ok=0; F.forEach(function(f,i){ if(f.q){ tot++; if(ANS[i]!=null){ resp++; if(ANS[i]===f.q.r) ok++; } } });
+  $('punt').innerHTML='<b>Practica:</b> '+resp+' de '+tot+' respondidas · <b>'+ok+'</b> aciertos';
+}
+/* ajusta cada fórmula al ancho del celular */
+function ajusta(){
+  qq('.fx').forEach(function(b){
+    var i=b.firstChild; if(!i||!b.clientWidth) return;
+    i.style.zoom=''; i.style.whiteSpace='nowrap'; i.style.display='inline-block';
+    var av=b.clientWidth-22, w=i.scrollWidth;
+    if(w>av){ var z=av/w; if(z>=.68){ i.style.zoom=z; } else { i.style.whiteSpace='normal'; i.style.display='inline'; } }
+  });
+}
+window.addEventListener('resize',ajusta);
+/* ===== tarjetas ===== */
+function frac(h){ return String(h).replace(/\{([^{}|]*)\|([^{}]*)\}/g,function(m,a,b){ return FR(a,b); }); }
+function tabla(t){
+  var ce=t[3]==='c';
+  return '<div class="tbw"><p class="tbt">'+esc(t[0])+'</p><table class="tb'+(ce?' ce':'')+'"><thead><tr>'+t[1].map(function(x){ return '<th>'+esc(x)+'</th>'; }).join('')+'</tr></thead><tbody>'+
+    t[2].map(function(r){ return '<tr>'+r.map(function(x,i){ return '<td'+(!ce&&/^[−\-+]?[\d.,%]+$/.test(x)?(i>0?' class="n"':' class="nw"'):'')+'>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div>';
+}
+function tarjeta(f){
+  var h='<details class="fc"><summary><span class="tg">Tema '+f.n+'</span><span class="nm">'+esc(f.t)+'</span><span class="fl">&#9662;</span></summary><div class="cu">';
+  if(f.te) h+='<p class="te">'+f.te+'</p>';
+  if(f.fx) f.fx.forEach(function(x){ var p=String(x[1]).split('¦'); h+='<div class="fxl">'+esc(x[0])+'</div><div class="fx"><span class="fxi">'+frac(p[0])+'</span></div>'+(p[1]?'<p class="fxn">'+p[1]+'</p>':''); });
+  if(f.tbs) f.tbs.forEach(function(t){ h+=tabla(t); });
+  if(f.xl) h+='<div class="xl">'+esc(f.xl)+'</div>';
+  if(f.ej) h+='<div class="ej">'+f.ej+'</div>';
+  if(f.gr) h+=grafico(f.gr);
+  if(f.tip) h+='<p class="tip">'+f.tip+'</p>';
+  if(f.q) h+=qzHtml(f);
+  return h+'</div></details>';
+}
+var cat='Todo';
+function pintaChips(){ $('chips').innerHTML=CAT.map(function(c){ return '<button type="button" class="'+(c===cat?'on':'')+'" data-c="'+c+'">'+c+'</button>'; }).join(''); }
+function quitaTildes(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+function pintaLista(){
+  var q=quitaTildes($('buscar').value.trim());
+  var l=F.filter(function(f){
+    if(cat!=='Todo' && f.c!==cat) return false;
+    if(!q) return true;
+    return quitaTildes(f.t+' '+f.k+' '+f.c+' tema '+f.n).indexOf(q)>=0;
+  });
+  $('lista').innerHTML = l.length ? l.map(tarjeta).join('') : '<p class="vacio">No encontré ese tema. Prueba con otra palabra.</p>';
+  if(q && l.length && l.length<=3) qq('#lista details').forEach(function(d){ d.open=true; });
+  ajusta();
+}
+$('chips').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; cat=b.dataset.c; pintaChips(); pintaLista(); });
+$('buscar').addEventListener('input',pintaLista);
+$('lista').addEventListener('toggle',function(e){ if(e.target.open) ajusta(); },true);
+$('lista').addEventListener('click',function(e){
+  var b=e.target.closest('.qo'); if(!b||b.disabled) return;
+  var z=b.closest('.qz'), fi=+z.dataset.f; ANS[fi]=+b.dataset.i;
+  z.outerHTML=qzHtml(F[fi]); puntaje();
+});
+pintaChips(); pintaLista(); puntaje();
+
+/* ===== calculadoras ===== */
+function res(id,k,v,d,pasos,ver){
+  var h='<div class="k">'+k+'</div><div class="v">'+v+'</div>'+(d?'<div class="d">'+d+'</div>':'')+(pasos?'<div class="pasos">'+esc(pasos)+'</div>':'');
+  $(id).innerHTML=h;
+  var old=$(id).nextElementSibling;
+  if(old && old.classList.contains('veredicto')) old.remove();
+  if(ver){ var dv=document.createElement('div'); dv.className='veredicto '+(ver[0]?'si':'no'); dv.innerHTML=ver[1]; $(id).after(dv); }
+}
+function sinDatos(id,m){ res(id,'Resultado','—',m||'Completa los datos para calcular.'); }
+function g(id){ return num($(id).value); }
+function S(x,d){ return 'S/ '+fmt(x,d==null?2:d); }
+
+function calcEq(){
+  var CF=g('eq-cf'), p=g('eq-p'), cu=g('eq-cu'), q=g('eq-q');
+  if(!(CF>=0) || !(p>cu) || !isFinite(cu)) return sinDatos('eq-r','Completa los datos: el precio debe ser mayor que el costo variable.');
+  var mc=p-cu, qe=CF/mc, qr=Math.ceil(qe-1e-9), ie=qe*p, ver=null;
+  if(q>0){ var ms=(q-qe)/q*100; ver= q>=qe ? [true,'&#10004; Con '+fmt(q,0)+' unidades hay ganancia. Margen de seguridad: '+fmt(ms,1)+' %.'] : [false,'&#9888; Con '+fmt(q,0)+' unidades hay pérdida: faltan '+fmt(qr-q,0)+' unidades para el equilibrio.']; }
+  res('eq-r','Punto de equilibrio',fmt(qr,0)+' unidades','Margen unitario '+S(mc)+' ('+fmt(mc/p*100,1)+' %) · Ingreso de equilibrio '+S(ie)+'.','qₑ = '+fmt(CF,0)+' ÷ ('+fmt(p,2)+' − '+fmt(cu,2)+') = '+fmt(qe,2),ver);
+}
+function calcUt(){
+  var CF=g('ut-cf'), p=g('ut-p'), cu=g('ut-cu'), q=g('ut-q'), ud=g('ut-u');
+  if(!(CF>=0)||!isFinite(p)||!isFinite(cu)||!(q>=0)) return sinDatos('ut-r');
+  var I=p*q, CT=cu*q+CF, U=I-CT, pasos='I = '+fmt(p,2)+' × '+fmt(q,0)+' = '+fmt(I,2)+'\nCT = '+fmt(cu,2)+' × '+fmt(q,0)+' + '+fmt(CF,0)+' = '+fmt(CT,2)+'\nU = '+fmt(I,2)+' − '+fmt(CT,2)+' = '+fmt(U,2), ver=null;
+  if(isFinite(ud) && p>cu){ var qn=(CF+ud)/(p-cu); ver=[true,'Para ganar '+S(ud)+' hay que vender <b>'+fmt(Math.ceil(qn-1e-9),0)+' unidades</b> (ventas de '+S(Math.ceil(qn-1e-9)*p)+').']; }
+  res('ut-r',U>=0?'Utilidad':'Pérdida',S(U),'Ingreso '+S(I)+' · Costo total '+S(CT),pasos,ver);
+}
+function calcSu(){
+  var pi=g('su-pi'), t=$('su-t').value, v=qq('.su').map(function(i){ return num(i.value); }).filter(function(x){ return isFinite(x); });
+  if(!(pi>0) || !v.length) return sinDatos('su-r');
+  var f=1, pasos=[];
+  v.forEach(function(a,i){ var k=t==='d'?1-a/100:1+a/100; f*=k; pasos.push((i+1)+'.º: × '+fmt(k,4)); });
+  var un=Math.abs(f-1)*100, pf=pi*f;
+  res('su-r',t==='d'?'Precio final con descuentos':'Precio final con aumentos',S(pf),(t==='d'?'Descuento':'Aumento')+' único equivalente: <b>'+fmt(un,2)+' %</b> (no '+fmt(v.reduce(function(a,b){ return a+b; },0),2)+' %).',pasos.join('\n')+'\nFactor total = '+fmt(f,4)+'  →  PF = '+fmt(pi,2)+' × '+fmt(f,4));
+}
+function calcVa(){
+  var i=g('va-i'), f=g('va-f');
+  if(!(i>0) || !isFinite(f)) return sinDatos('va-r','El valor inicial debe ser mayor que cero.');
+  var v=(f-i)/i*100;
+  res('va-r','Variación porcentual',(v>0?'+':'')+fmt(v,2)+' %',v>0?'Aumentó '+fmt(f-i,2)+' respecto del valor inicial.':v<0?'Disminuyó '+fmt(i-f,2)+' respecto del valor inicial.':'No hubo cambio.','Var % = ('+fmt(f,2)+' − '+fmt(i,2)+') ÷ '+fmt(i,2)+' × 100 = '+fmt(v,4));
+}
+function calcIg(){
+  var m=g('ig-m'), t=$('ig-t').value;
+  if(!(m>=0)) return sinDatos('ig-r');
+  var vv=t==='pv'?m/1.18:m, pv=vv*1.18, igv=vv*0.18;
+  res('ig-r',t==='pv'?'Valor de venta (sin IGV)':'Precio con IGV',S(t==='pv'?vv:pv),'Valor de venta '+S(vv)+' · IGV (18 %) '+S(igv)+' · Precio '+S(pv),t==='pv'?'VV = '+fmt(m,2)+' ÷ 1.18 = '+fmt(vv,4):'PV = '+fmt(m,2)+' × 1.18 = '+fmt(pv,4));
+}
+function calcIc(){
+  var h=$('ic-h').value, va=g('ic-va'), vf=g('ic-vf'), i=g('ic-i')/100, n=g('ic-n'), r, lbl, pasos, d='';
+  qq('#ic-va,#ic-vf,#ic-i,#ic-n').forEach(function(x){ x.closest('.campo').style.opacity=(x.id==='ic-'+h)?'.45':'1'; });
+  if(h==='vf'){ if(!(va>0)||!isFinite(i)||!(n>=0)) return sinDatos('ic-r'); r=va*Math.pow(1+i,n); lbl='Valor futuro'; pasos='Vf = '+fmt(va,2)+' × (1 + '+fmt(i,4)+')^'+fmt(n,2)+' = '+fmt(r,2); d='Interés ganado: '+S(r-va)+' · Con interés simple serían '+S(va*(1+i*n))+'.'; res('ic-r',lbl,S(r),d,pasos); }
+  else if(h==='va'){ if(!(vf>0)||!isFinite(i)||!(n>=0)) return sinDatos('ic-r'); r=vf/Math.pow(1+i,n); res('ic-r','Valor actual',S(r),'Interés total: '+S(vf-r),'Va = '+fmt(vf,2)+' ÷ (1 + '+fmt(i,4)+')^'+fmt(n,2)+' = '+fmt(r,2)); }
+  else if(h==='i'){ if(!(va>0)||!(vf>0)||!(n>0)) return sinDatos('ic-r'); r=Math.pow(vf/va,1/n)-1; res('ic-r','Tasa por periodo',fmt(r*100,4)+' %','Es la tasa de cada periodo, en la misma unidad que n.','i = ('+fmt(vf,2)+' ÷ '+fmt(va,2)+')^(1/'+fmt(n,2)+') − 1 = '+fmt(r,6)); }
+  else { if(!(va>0)||!(vf>0)||!(i>0)) return sinDatos('ic-r'); r=Math.log(vf/va)/Math.log(1+i); res('ic-r','Número de periodos',fmt(r,2),'En la misma unidad que la tasa.','n = log('+fmt(vf/va,4)+') ÷ log('+fmt(1+i,4)+') = '+fmt(r,4)); }
+}
+function calcTa(){
+  var t=g('ta-t')/100, d1=g('ta-d1'), d2=g('ta-d2');
+  if(!isFinite(t)||!(d1>0)||!(d2>0)||t<=-1) return sinDatos('ta-r');
+  var r=Math.pow(1+t,d2/d1)-1;
+  res('ta-r','Tasa equivalente a '+fmt(d2,0)+' días',fmt(r*100,4)+' %','La tasa efectiva no se divide: se convierte con potencias. Dividir daría '+fmt(t*100*d2/d1,4)+' %.','TE₂ = (1 + '+fmt(t,4)+')^('+fmt(d2,0)+'/'+fmt(d1,0)+') − 1 = '+fmt(r,6));
+}
+function calcRe(){
+  var x1=g('re-x1'), y1=g('re-y1'), x2=g('re-x2'), y2=g('re-y2');
+  if([x1,y1,x2,y2].some(function(x){ return !isFinite(x); })) return sinDatos('re-r');
+  if(x1===x2) return res('re-r','Recta vertical','x = '+fmt(x1,2),'La pendiente no existe (x₂ − x₁ = 0).');
+  var m=(y2-y1)/(x2-x1), b=y1-m*x1;
+  res('re-r','Ecuación de la recta','y = '+fmt(m,4)+'x '+(b<0?'− ':'+ ')+fmt(Math.abs(b),4),'Pendiente '+fmt(m,4)+' ('+(m>0?'sube':m<0?'baja':'horizontal')+') · Intercepto b = '+fmt(b,4),'m = ('+fmt(y2,2)+' − '+fmt(y1,2)+') ÷ ('+fmt(x2,2)+' − '+fmt(x1,2)+') = '+fmt(m,4)+'\nb = '+fmt(y1,2)+' − '+fmt(m,4)+' × '+fmt(x1,2)+' = '+fmt(b,4));
+}
+var CALC={eq:calcEq, ut:calcUt, su:calcSu, va:calcVa, ig:calcIg, ic:calcIc, ta:calcTa, re:calcRe};
+qq('.calc').forEach(function(c){ var f=function(){ var fn=CALC[c.dataset.calc]; if(fn) fn(); }; c.addEventListener('input',f); c.addEventListener('change',f); });
+$('segCalc').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  qq('#segCalc button').forEach(function(x){ x.classList.toggle('on',x===b); });
+  qq('.calc').forEach(function(c){ c.hidden=c.dataset.calc!==b.dataset.c; });
+  b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+});
+Object.keys(CALC).forEach(function(k){ CALC[k](); });
+
+/* ===== QR ===== */
+var qrHecho=false;
+function urlApp(){ return /^https?:/.test(location.protocol) && location.hostname && location.hostname!=='localhost' ? location.href.split('#')[0].split('?')[0] : URL_APP; }
+function cargaQR(){
+  if(window.QRCode) return Promise.resolve();
+  return new Promise(function(ok,no){ var s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
+}
+function hazQR(){
+  if(qrHecho) return;
+  var u=urlApp(); $('qrUrl').textContent=u;
+  cargaQR().then(function(){
+    $('qr').innerHTML='';
+    new window.QRCode($('qr'),{ text:u, width:464, height:464, colorDark:'#071767', colorLight:'#ffffff', correctLevel:window.QRCode.CorrectLevel.H });
+    qrHecho=true;
+  }).catch(function(){
+    $('qr').innerHTML='<img alt="Código QR" src="https://api.qrserver.com/v1/create-qr-code/?size=464x464&ecc=H&data='+encodeURIComponent(u)+'">';
+    qrHecho=true;
+  });
+}
+$('btnDescargar').addEventListener('click',function(){
+  var cv=$('qr').querySelector('canvas'), im=$('qr').querySelector('img');
+  if(!cv && !im) return toast('El QR aún se está generando');
+  var W=560, c=document.createElement('canvas'); c.width=W; c.height=W+90; var x=c.getContext('2d');
+  x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height);
+  x.fillStyle='#071767'; x.fillRect(0,0,W,10); x.fillStyle='#FC0045'; x.fillRect(0,10,W,4);
+  function fin(){
+    try{ x.drawImage(cv||im,48,40,464,464); }catch(e){}
+    var lg=new Image(); lg.onload=function(){ var w=104,h=w*lg.height/lg.width; x.fillStyle='#fff'; x.fillRect(W/2-w/2-8,40+232-h/2-8,w+16,h+16); x.drawImage(lg,W/2-w/2,40+232-h/2,w,h); sale(); }; lg.onerror=sale; lg.src='marca/certus-azul.png';
+  }
+  function sale(){
+    x.fillStyle='#071767'; x.font='800 24px Nunito, system-ui, sans-serif'; x.textAlign='center';
+    x.fillText('Formulario · Pensamiento Lógico',W/2,548);
+    x.fillStyle='#55607F'; x.font='600 16px Nunito, system-ui, sans-serif'; x.fillText('Escanea con la cámara del celular',W/2,578);
+    try{ var a=document.createElement('a'); a.download='qr-formulario-pensamiento-logico.png'; a.href=c.toDataURL('image/png'); a.click(); }
+    catch(e){ toast('Mantén presionado el QR para guardarlo'); }
+  }
+  fin();
+});
+function copiar(){
+  var u=urlApp();
+  if(navigator.clipboard) navigator.clipboard.writeText(u).then(function(){ toast('Enlace copiado'); },function(){ prompt('Copia el enlace:',u); });
+  else prompt('Copia el enlace:',u);
+}
+$('btnCopiar').addEventListener('click',copiar);
+$('btnCompartir').addEventListener('click',function(){
+  var u=urlApp();
+  if(navigator.share) navigator.share({ title:'Formulario · Pensamiento Lógico', text:'Fórmulas, ejemplos y calculadoras de Pensamiento Lógico', url:u }).catch(function(){});
+  else { ir('qr'); }
+});
+
+/* ===== navegación ===== */
+var VISTAS=['inicio','formulas','calcular','qr'];
+function ir(v,sinHash){
+  if(VISTAS.indexOf(v)<0) v='inicio';
+  VISTAS.forEach(function(x){ $('v-'+x).hidden = x!==v; });
+  qq('#nav button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===v); });
+  if(v==='qr') hazQR();
+  window.scrollTo(0,0);
+  if(v==='formulas') ajusta();
+  if(!sinHash) history.replaceState(null,'','#'+v);
+}
+$('nav').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) ir(b.dataset.v); });
+qq('[data-ir]').forEach(function(b){ b.addEventListener('click',function(){ ir(b.dataset.ir); }); });
+ir((location.hash||'#inicio').slice(1),true);
+
+})();
+</script>
+</body>
+</html>
