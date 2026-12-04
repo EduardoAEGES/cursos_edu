@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="1">
+<meta name="version" content="2">
 <meta name="theme-color" content="#071767">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -160,7 +160,7 @@
   .pasos-i b.n{ flex:none; color:var(--rojo); }
 
   /* ---------- barra inferior ---------- */
-  .nav{ position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:520px; z-index:30; background:rgba(255,255,255,.96); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid var(--linea); display:grid; grid-template-columns:repeat(4,1fr); padding:6px 4px calc(6px + var(--safe-b)); }
+  .nav{ position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:520px; z-index:30; background:rgba(255,255,255,.96); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid var(--linea); display:grid; grid-template-columns:repeat(5,1fr); padding:6px 2px calc(6px + var(--safe-b)); }
   .nav button{ border:0; background:none; font:inherit; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11px; font-weight:800; color:#8A8A92; cursor:pointer; padding:4px 0; border-radius:12px; }
   .nav button .i{ font-size:20px; line-height:1; width:46px; height:28px; display:grid; place-items:center; border-radius:99px; transition:background .15s; filter:grayscale(1); opacity:.75; }
   .nav button.on{ color:var(--rojo); }
@@ -259,6 +259,91 @@
   .xl::before{ content:"Excel  "; }
   .ej{ line-height:1.55; }
   .ej b{ color:#071767; }
+
+  /* ---------- tributos: comprobantes y regímenes ---------- */
+  .tr-hero{ border-radius:20px; padding:18px; color:#fff; position:relative; overflow:hidden; background:linear-gradient(135deg,#071767 0%,#1B2FA8 100%); box-shadow:0 8px 22px rgba(7,23,103,.32); }
+  .tr-hero::after{ content:"S/  18 %  F001  B001  RUC"; position:absolute; right:-8px; bottom:-12px; font-size:40px; font-weight:900; opacity:.1; white-space:nowrap; }
+  .tr-hero .et{ display:inline-block; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; background:#FC0045; padding:4px 9px; border-radius:99px; }
+  .tr-hero h3{ margin:10px 0 4px; font-size:20px; line-height:1.2; font-weight:800; }
+  .tr-hero p{ margin:0; font-size:13.5px; opacity:.93; position:relative; z-index:1; }
+  .tr-sec{ margin:20px 4px 8px; font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:#FC0045; }
+  .tr-card{ background:var(--papel); border-radius:16px; padding:14px; margin-bottom:10px; box-shadow:0 4px 0 #D0D0D6, 0 7px 12px rgba(0,0,0,.12); overflow-wrap:anywhere; }
+  .tr-card h4{ margin:0 0 6px; font-size:15px; font-weight:800; color:#071767; }
+  .tr-card p{ margin:0 0 6px; font-size:14px; }
+  .tr-card p:last-child{ margin-bottom:0; }
+  .tr-tipos{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .tr-tp{ background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 4px 0 #071767, 0 7px 12px rgba(7,23,103,.16); display:flex; flex-direction:column; }
+  .tr-tp .cb{ background:var(--c,#071767); color:#fff; padding:9px 11px; display:flex; align-items:center; gap:8px; }
+  .tr-tp .cb .em{ font-size:20px; line-height:1; }
+  .tr-tp .cb b{ font-size:14px; line-height:1.15; }
+  .tr-tp .cb small{ display:block; font-size:11px; font-weight:700; opacity:.9; }
+  .tr-tp .cu2{ padding:9px 11px 11px; font-size:12.5px; color:var(--gris); flex:1; }
+  .tr-tp .cu2 b{ color:var(--tinta); }
+  .tr-tp.ancho{ grid-column:1 / -1; }
+  .tr-cuando{ background:#fff; border-radius:16px; box-shadow:0 4px 0 #D0D0D6, 0 7px 12px rgba(0,0,0,.12); padding:4px 14px; }
+  .tr-cuando .fi{ display:flex; gap:10px; align-items:flex-start; padding:10px 0; font-size:14px; }
+  .tr-cuando .fi + .fi{ border-top:1px solid var(--linea); }
+  .tr-cuando .si{ flex:none; min-width:44%; font-weight:800; color:var(--tinta); }
+  .tr-cuando .ar{ flex:none; color:#FC0045; font-weight:900; }
+  .tr-cuando .en{ flex:1; font-weight:800; color:#071767; }
+  .tr-cuando .en small{ display:block; font-weight:600; color:var(--gris); font-size:12px; }
+  .tr-chk{ list-style:none; margin:0; padding:0; font-size:14px; }
+  .tr-chk li{ padding:5px 0 5px 28px; position:relative; }
+  .tr-chk li::before{ content:"✔"; position:absolute; left:0; top:4px; width:20px; height:20px; border-radius:50%; background:var(--verde-cl); color:var(--verde); font-size:12px; font-weight:900; display:grid; place-items:center; }
+  .tr-alertas{ display:grid; gap:9px; }
+  .tr-al{ display:flex; gap:11px; align-items:center; background:var(--ambar-cl); border-radius:14px; padding:11px 13px; }
+  .tr-al .nb{ flex:none; min-width:62px; text-align:center; font-size:15px; font-weight:900; color:#fff; background:var(--ambar); border-radius:10px; padding:7px 6px; line-height:1.1; }
+  .tr-al .nb small{ display:block; font-size:10px; font-weight:800; opacity:.9; }
+  .tr-al span{ font-size:13.5px; color:#5E3A06; }
+  .tr-al span b{ color:#3F2704; }
+  .tr-al.az{ background:#E7EAFB; } .tr-al.az .nb{ background:#071767; } .tr-al.az span{ color:#0B1B3F; } .tr-al.az span b{ color:#071767; }
+  .tr-al.rs{ background:var(--rosa); } .tr-al.rs .nb{ background:#FC0045; } .tr-al.rs span{ color:#5A0A22; } .tr-al.rs span b{ color:#8A0028; }
+  /* regímenes */
+  .tr-esc{ background:#fff; border-radius:16px; box-shadow:0 4px 0 #D0D0D6, 0 7px 12px rgba(0,0,0,.12); padding:14px 12px 12px; }
+  .tr-esc .pl{ display:flex; align-items:flex-end; gap:8px; height:150px; }
+  .tr-esc .pl > div{ flex:1; border-radius:10px 10px 0 0; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:7px; text-align:center; box-shadow:inset 0 3px 0 rgba(255,255,255,.35); }
+  .tr-esc .pl b{ font-size:14px; font-weight:900; } .tr-esc .pl small{ font-size:10.5px; font-weight:800; line-height:1.15; padding:0 2px; opacity:.95; }
+  .tr-esc .eje{ display:flex; gap:8px; margin-top:6px; }
+  .tr-esc .eje span{ flex:1; text-align:center; font-size:11px; font-weight:800; color:var(--gris); line-height:1.2; }
+  .tr-esc .pie2{ margin:8px 2px 0; font-size:12.5px; color:var(--gris); }
+  .tr-rg{ background:#fff; border-radius:18px; overflow:hidden; margin-bottom:12px; box-shadow:0 4px 0 var(--c), 0 7px 12px rgba(0,0,0,.16); }
+  .tr-rh{ background:var(--c); color:#fff; padding:12px 14px; display:flex; align-items:center; gap:12px; }
+  .tr-rh .sg{ flex:none; min-width:58px; text-align:center; background:rgba(255,255,255,.2); border-radius:10px; padding:8px 6px; font-size:16px; font-weight:900; letter-spacing:.02em; }
+  .tr-rh b{ display:block; font-size:16px; line-height:1.2; } .tr-rh small{ font-size:12px; font-weight:700; opacity:.92; }
+  .tr-kv{ padding:4px 14px 8px; }
+  .tr-kv .r{ display:flex; gap:10px; padding:9px 0; font-size:13.5px; }
+  .tr-kv .r + .r{ border-top:1px dashed var(--linea); }
+  .tr-kv .r > span{ flex:none; width:33%; font-size:11.5px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--gris); padding-top:2px; }
+  .tr-kv .r > b{ flex:1; font-weight:700; color:var(--tinta); overflow-wrap:anywhere; }
+  .tr-kv .r > b i{ display:block; font-style:normal; font-weight:600; font-size:12.5px; color:var(--gris); }
+  .tr-kv .si{ color:var(--verde); } .tr-kv .nop{ color:#B3123A; }
+  .tr-tag{ display:inline-block; font-size:11px; font-weight:800; padding:2px 8px; border-radius:99px; background:var(--c); color:#fff; margin:0 4px 3px 0; }
+  .tr-comp{ width:100%; border-collapse:collapse; font-size:12.5px; min-width:440px; }
+  .tr-comp th{ background:#071767; color:#fff; padding:8px 7px; font-size:12px; text-align:center; }
+  .tr-comp th:first-child{ text-align:left; border-radius:10px 0 0 0; } .tr-comp th:last-child{ border-radius:0 10px 0 0; }
+  .tr-comp td{ padding:8px 7px; border-top:1px solid var(--linea); text-align:center; vertical-align:middle; }
+  .tr-comp td:first-child{ text-align:left; font-weight:800; color:#071767; background:#F7F8FD; }
+  .tr-comp .y{ color:var(--verde); font-weight:900; } .tr-comp .n{ color:#B3123A; font-weight:900; }
+  .tr-tw{ overflow-x:auto; border-radius:14px; background:#fff; box-shadow:0 4px 0 #D0D0D6, 0 7px 12px rgba(0,0,0,.12); }
+  .tr-cmp{ width:100%; border-collapse:collapse; font-size:13px; }
+  .tr-cmp th{ background:#071767; color:#fff; padding:9px 8px; font-size:12px; }
+  .tr-cmp td{ padding:9px 8px; border-top:1px solid var(--linea); vertical-align:top; overflow-wrap:anywhere; }
+  .tr-cmp td:first-child{ font-weight:800; color:#071767; width:30%; }
+  .tr-cmp td.c1{ color:#B3123A; font-weight:800; text-align:center; } .tr-cmp td.c2{ color:var(--verde); font-weight:800; text-align:center; }
+  /* selector */
+  .tr-sel .campo{ margin-bottom:10px; }
+  .tr-r{ margin-top:6px; border-radius:16px; overflow:hidden; background:var(--c,#071767); color:#fff; box-shadow:0 4px 0 rgba(0,0,0,.25), 0 7px 12px rgba(0,0,0,.18); }
+  .tr-r .t{ padding:14px 14px 10px; }
+  .tr-r .k{ font-size:12px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; opacity:.8; }
+  .tr-r .v{ font-size:26px; font-weight:900; line-height:1.15; margin:2px 0 4px; }
+  .tr-r .d{ font-size:13.5px; opacity:.95; }
+  .tr-r .l{ background:rgba(255,255,255,.14); padding:10px 14px 12px; font-size:13.5px; }
+  .tr-r .l div{ padding:2px 0; }
+  .tr-r .l b{ font-weight:800; }
+  .tr-al .nb{ color:#fff !important; }
+  .tr-cuando .si{ flex:1; min-width:0; } .tr-cuando .en{ flex:none; max-width:40%; text-align:right; }
+  #segTr button{ flex:1 1 0; padding:9px 4px; font-size:12px; }
+  .tr-fuente{ margin:14px 4px 0; font-size:12px; color:var(--gris); text-align:center; }
 </style>
 </head>
 <body>
@@ -287,6 +372,7 @@
     <div class="acc">
       <button type="button" data-ir="formulas"><span class="ic">&#8721;</span><b>Fórmulas</b><span class="s">27 temas en 6 bloques</span></button>
       <button type="button" data-ir="calcular"><span class="ic">&#129518;</span><b>Calculadoras</b><span class="s">Equilibrio, %, interés…</span></button>
+      <button type="button" data-ir="tributos"><span class="ic">&#129534;</span><b>Tributos</b><span class="s">Comprobantes y regímenes</span></button>
       <button type="button" data-ir="qr"><span class="ic">&#9638;</span><b>Código QR</b><span class="s">Compártelo con tu grupo</span></button>
     </div>
 
@@ -430,6 +516,183 @@
     </div>
   </section>
 
+  <!-- ================= TRIBUTOS ================= -->
+  <section class="vista" id="v-tributos" hidden>
+    <h2 class="tv">Tributos<small>Comprobantes de pago y regímenes tributarios, en resumen</small></h2>
+    <div class="seg" id="segTr">
+      <button type="button" data-t="comp" class="on">&#129534; Comprobantes</button>
+      <button type="button" data-t="reg">&#127970; Regímenes</button>
+      <button type="button" data-t="cual">&#129517; ¿Cuál soy?</button>
+    </div>
+
+    <!-- ---- comprobantes ---- -->
+    <div id="tr-comp">
+      <div class="tr-hero" style="margin-top:14px">
+        <span class="et">Reglamento de Comprobantes de Pago</span>
+        <h3>Qué comprobante emitir, cuándo y a quién</h3>
+        <p>Res. de Superintendencia N.º 007-99/SUNAT. Todo lo que vendes o prestas debe quedar sustentado con un comprobante.</p>
+      </div>
+
+      <div class="tr-sec">Los comprobantes de pago</div>
+      <div class="tr-tipos">
+        <div class="tr-tp" style="--c:#071767"><div class="cb"><span class="em">&#129534;</span><div><b>Factura</b><small>Serie F001-…</small></div></div><div class="cu2">Para clientes <b>con RUC</b>. Sustenta <b>costo, gasto y crédito fiscal</b>.</div></div>
+        <div class="tr-tp" style="--c:#FC0045"><div class="cb"><span class="em">&#128717;</span><div><b>Boleta de venta</b><small>Serie B001-…</small></div></div><div class="cu2">Para el <b>consumidor final</b>. No da derecho a crédito fiscal.</div></div>
+        <div class="tr-tp" style="--c:#1C6E4E"><div class="cb"><span class="em">&#127915;</span><div><b>Ticket o cinta</b><small>Máquina registradora</small></div></div><div class="cu2">Reemplaza a la boleta en ventas al menudeo. No sirve para crédito fiscal.</div></div>
+        <div class="tr-tp" style="--c:#9A5B07"><div class="cb"><span class="em">&#129489;&#8205;&#128188;</span><div><b>Recibo por honorarios</b><small>Independientes</small></div></div><div class="cu2">Lo emite quien presta <b>servicios por cuenta propia</b> (4.ª categoría).</div></div>
+        <div class="tr-tp ancho" style="--c:#55607F"><div class="cb"><span class="em">&#128221;</span><div><b>Liquidación de compra</b><small>La emite el comprador</small></div></div><div class="cu2">Cuando le compras a alguien <b>sin RUC</b> que no puede darte comprobante (por ejemplo, un agricultor). Así sustentas tu compra.</div></div>
+      </div>
+
+      <div class="tr-sec">Documentos que complementan</div>
+      <div class="tr-card">
+        <p><b style="color:#B3123A">Nota de crédito ( − )</b> corrige hacia abajo: devoluciones, descuentos posteriores o anulación de la operación.</p>
+        <p><b style="color:#1C6E4E">Nota de débito ( + )</b> corrige hacia arriba: intereses por mora, penalidades o gastos adicionales.</p>
+        <p><b style="color:#071767">Guía de remisión ( &#128666; )</b> sustenta el <b>traslado de mercadería</b>. No es comprobante de pago: no cobra, solo acompaña.</p>
+      </div>
+
+      <div class="tr-sec">Si pasa esto… emites esto</div>
+      <div class="tr-cuando">
+        <div class="fi"><span class="si">Tu cliente tiene RUC y pide sustento</span><span class="ar">&#10140;</span><span class="en">Factura</span></div>
+        <div class="fi"><span class="si">Vendes a una persona final</span><span class="ar">&#10140;</span><span class="en">Boleta de venta</span></div>
+        <div class="fi"><span class="si">El cliente devuelve o pide rebaja</span><span class="ar">&#10140;</span><span class="en">Nota de crédito</span></div>
+        <div class="fi"><span class="si">Cobras un cargo extra (mora)</span><span class="ar">&#10140;</span><span class="en">Nota de débito</span></div>
+        <div class="fi"><span class="si">Trasladas mercadería</span><span class="ar">&#10140;</span><span class="en">Guía de remisión</span></div>
+        <div class="fi"><span class="si">Compras a quien no tiene RUC</span><span class="ar">&#10140;</span><span class="en">Liquidación de compra</span></div>
+        <div class="fi"><span class="si">Prestas un servicio como independiente</span><span class="ar">&#10140;</span><span class="en">Recibo por honorarios</span></div>
+      </div>
+
+      <div class="tr-sec">Factura frente a boleta</div>
+      <div class="tr-tw"><table class="tr-cmp">
+        <thead><tr><th style="text-align:left">&nbsp;</th><th>Factura</th><th>Boleta</th></tr></thead>
+        <tbody>
+          <tr><td>¿A quién?</td><td>Empresa o persona con RUC</td><td>Consumidor final</td></tr>
+          <tr><td>Crédito fiscal</td><td class="c2">Sí</td><td class="c1">No</td></tr>
+          <tr><td>Sustenta costo o gasto</td><td class="c2">Sí</td><td class="c1">No</td></tr>
+          <tr><td>IGV</td><td>Se muestra aparte</td><td>Va incluido en el precio</td></tr>
+          <tr><td>Datos del cliente</td><td>RUC y razón social</td><td>DNI si supera S/ 700</td></tr>
+          <tr><td>¿La emite el NRUS?</td><td class="c1">No</td><td class="c2">Sí</td></tr>
+        </tbody></table></div>
+
+      <div class="tr-sec">Datos que no pueden faltar en una factura</div>
+      <div class="tr-card"><ul class="tr-chk">
+        <li><b>RUC y razón social</b> de quien vende, y del comprador</li>
+        <li><b>Serie y número</b> correlativo (F001-00000125)</li>
+        <li><b>Fecha de emisión</b></li>
+        <li><b>Descripción</b>, cantidad y valor unitario de lo vendido</li>
+        <li><b>Valor de venta</b> (sin IGV), <b>IGV 18 %</b> e <b>importe total</b></li>
+      </ul></div>
+
+      <div class="tr-sec">Reglas que debes recordar</div>
+      <div class="tr-alertas">
+        <div class="tr-al az"><span class="nb">18 %<small>IGV</small></span><span>Es el IGV en el Perú: <b>VV × 1.18 = precio con IGV</b>. Ejemplo: 500 + 90 de IGV = <b>S/ 590</b>.</span></div>
+        <div class="tr-al"><span class="nb">S/ 700<small>BOLETA</small></span><span>En una boleta que <b>supera S/ 700</b> se consigna el <b>DNI</b> del comprador.</span></div>
+        <div class="tr-al"><span class="nb">S/ 2,000<small>US$ 500</small></span><span><b>Bancarización:</b> desde ese monto, el pago debe hacerse por un medio bancario; si no, <b>no sustenta gasto ni crédito fiscal</b>.</span></div>
+        <div class="tr-al rs"><span class="nb">&#9888;<small>SANCIÓN</small></span><span><b>No emitir el comprobante</b> es una infracción: multa y <b>cierre temporal del local</b> (art. 174 del Código Tributario).</span></div>
+      </div>
+      <p class="tr-fuente">Resumen de apoyo. Los montos y plazos se revisan en sunat.gob.pe.</p>
+    </div>
+
+    <!-- ---- regímenes ---- -->
+    <div id="tr-reg" hidden>
+      <div class="tr-hero" style="margin-top:14px">
+        <span class="et">Regímenes tributarios</span>
+        <h3>Cuatro caminos para pagar tus impuestos</h3>
+        <p>Cuanto más crece el negocio, más completo es el régimen: del cuota fija del NRUS a la contabilidad completa del General.</p>
+      </div>
+
+      <div class="tr-sec">La escalera de topes</div>
+      <div class="tr-esc">
+        <div class="pl">
+          <div style="background:#1C6E4E;height:30%"><b>NRUS</b><small>S/ 96 mil</small></div>
+          <div style="background:#9A5B07;height:52%"><b>RER</b><small>S/ 525 mil</small></div>
+          <div style="background:#071767;height:78%"><b>RMT</b><small>1,700 UIT</small></div>
+          <div style="background:#FC0045;height:100%"><b>RG</b><small>Sin tope</small></div>
+        </div>
+        <div class="eje"><span>Cuota fija</span><span>1.5 % mensual</span><span>10 % y 29.5 %</span><span>29.5 %</span></div>
+        <p class="pie2">Tope de <b>ingresos anuales</b>. Si lo superas, pasas al siguiente escalón.</p>
+      </div>
+
+      <div class="tr-sec">Cada régimen, en una tarjeta</div>
+
+      <div class="tr-rg" style="--c:#1C6E4E">
+        <div class="tr-rh"><span class="sg">NRUS</span><div><b>Nuevo Régimen Único Simplificado</b><small>El más sencillo: una cuota fija y listo</small></div></div>
+        <div class="tr-kv">
+          <div class="r"><span>Quién</span><b>Solo personas naturales con negocio pequeño</b></div>
+          <div class="r"><span>Tope</span><b>S/ 96,000 al año<i>Ventas y compras de hasta S/ 8,000 al mes</i></b></div>
+          <div class="r"><span>Cuota</span><b>Fija al mes<i><span class="tr-tag" style="--c:#1C6E4E">Cat. 1: S/ 20 (hasta S/ 5,000)</span><span class="tr-tag" style="--c:#1C6E4E">Cat. 2: S/ 50 (hasta S/ 8,000)</span></i></b></div>
+          <div class="r"><span>Libros</span><b class="si">Ninguno</b></div>
+          <div class="r"><span>Comprobantes</span><b>Solo <b>boleta</b> de venta y ticket<i class="nop">No emite factura ni da crédito fiscal</i></b></div>
+        </div>
+      </div>
+
+      <div class="tr-rg" style="--c:#9A5B07">
+        <div class="tr-rh"><span class="sg">RER</span><div><b>Régimen Especial de Renta</b><small>Un solo pago del 1.5 % y sin declaración anual</small></div></div>
+        <div class="tr-kv">
+          <div class="r"><span>Quién</span><b>Personas naturales y empresas</b></div>
+          <div class="r"><span>Tope</span><b>S/ 525,000 al año<i>En ingresos netos o en compras</i></b></div>
+          <div class="r"><span>Renta</span><b>1.5 % de los ingresos netos del mes<i>Es un pago definitivo: no hay declaración anual</i></b></div>
+          <div class="r"><span>IGV</span><b>18 % mensual</b></div>
+          <div class="r"><span>Libros</span><b>Registro de compras y de ventas</b></div>
+          <div class="r"><span>Comprobantes</span><b class="si">Factura, boleta y demás</b></div>
+          <div class="r"><span>Ojo</span><b class="nop">Algunas actividades no pueden estar aquí: construcción, transporte de carga, espectáculos…</b></div>
+        </div>
+      </div>
+
+      <div class="tr-rg" style="--c:#071767">
+        <div class="tr-rh"><span class="sg">RMT</span><div><b>Régimen MYPE Tributario</b><small>Para la micro y pequeña empresa que crece</small></div></div>
+        <div class="tr-kv">
+          <div class="r"><span>Quién</span><b>Personas naturales y empresas</b></div>
+          <div class="r"><span>Tope</span><b>1,700 UIT al año<i>Los ingresos netos del ejercicio</i></b></div>
+          <div class="r"><span>Pago a cuenta</span><b>Hasta 300 UIT: 1 %<i>De 300 a 1,700 UIT: el mayor entre el coeficiente o 1.5 %</i></b></div>
+          <div class="r"><span>Renta anual</span><b><span class="tr-tag" style="--c:#071767">10 % hasta 15 UIT de utilidad</span><span class="tr-tag" style="--c:#FC0045">29.5 % el exceso</span></b></div>
+          <div class="r"><span>IGV</span><b>18 % mensual</b></div>
+          <div class="r"><span>Libros</span><b>Según tus ingresos: registros simplificados al inicio y más completos al crecer</b></div>
+          <div class="r"><span>Comprobantes</span><b class="si">Factura, boleta y demás</b></div>
+        </div>
+      </div>
+
+      <div class="tr-rg" style="--c:#FC0045">
+        <div class="tr-rh"><span class="sg">RG</span><div><b>Régimen General</b><small>Sin tope: para las empresas grandes</small></div></div>
+        <div class="tr-kv">
+          <div class="r"><span>Quién</span><b>Cualquier persona natural o empresa</b></div>
+          <div class="r"><span>Tope</span><b class="si">No tiene</b></div>
+          <div class="r"><span>Pago a cuenta</span><b>El mayor entre el coeficiente o 1.5 % de los ingresos del mes</b></div>
+          <div class="r"><span>Renta anual</span><b>29.5 % de la utilidad<i>Se declara cada año</i></b></div>
+          <div class="r"><span>IGV</span><b>18 % mensual</b></div>
+          <div class="r"><span>Libros</span><b>Contabilidad completa</b></div>
+          <div class="r"><span>Comprobantes</span><b class="si">Todos</b></div>
+        </div>
+      </div>
+
+      <div class="tr-sec">Frente a frente</div>
+      <div class="tr-tw"><table class="tr-cmp" style="min-width:470px">
+        <thead><tr><th style="text-align:left">&nbsp;</th><th>NRUS</th><th>RER</th><th>RMT</th><th>RG</th></tr></thead>
+        <tbody>
+          <tr><td>Tope anual</td><td>S/ 96,000</td><td>S/ 525,000</td><td>1,700 UIT</td><td>Ninguno</td></tr>
+          <tr><td>Impuesto a la renta</td><td>Cuota S/ 20 o S/ 50</td><td>1.5 % mensual</td><td>1 % o 1.5 % + 10 % / 29.5 %</td><td>29.5 %</td></tr>
+          <tr><td>Factura</td><td class="c1">No</td><td class="c2">Sí</td><td class="c2">Sí</td><td class="c2">Sí</td></tr>
+          <tr><td>Libros</td><td>Ninguno</td><td>2 registros</td><td>Según ingresos</td><td>Completos</td></tr>
+          <tr><td>Declaración anual</td><td class="c1">No</td><td class="c1">No</td><td class="c2">Sí</td><td class="c2">Sí</td></tr>
+        </tbody></table></div>
+      <p class="tr-fuente">Basado en las cartillas de la SUNAT. Los topes en UIT y las cuotas se revisan cada año en sunat.gob.pe.</p>
+    </div>
+
+    <!-- ---- selector ---- -->
+    <div id="tr-cual" hidden>
+      <div class="calc tr-sel" style="margin-top:14px">
+        <h3>¿Qué régimen me toca?</h3>
+        <p class="sub">Escribe tus datos y te sugiero un régimen, con el pago mensual aproximado.</p>
+        <div class="campos">
+          <div class="campo ancho"><label>Ingresos del año (S/)</label><input id="tr-ing" type="number" inputmode="decimal" value="180000"></div>
+          <div class="campo"><label>UIT del año (S/)</label><input id="tr-uit" type="number" inputmode="decimal" value="5500"></div>
+          <div class="campo"><label>Eres…</label><select id="tr-per"><option value="n">Persona natural</option><option value="j">Empresa</option></select></div>
+          <div class="campo ancho"><label>¿Tus clientes te piden factura?</label><select id="tr-fac"><option value="si">Sí, algunos o todos</option><option value="no">No, solo boleta</option></select></div>
+        </div>
+        <div class="res" id="tr-out" style="padding:0;background:none"></div>
+        <p class="tip">Es una guía para practicar. La decisión final depende de tu actividad y se confirma en <b>sunat.gob.pe</b>.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= QR ================= -->
   <section class="vista" id="v-qr" hidden>
     <h2 class="tv">Código QR<small>Escanéalo y tendrás el formulario en tu celular</small></h2>
@@ -459,6 +722,7 @@
   <button type="button" data-v="inicio" class="on"><span class="i">&#127968;</span>Inicio</button>
   <button type="button" data-v="formulas"><span class="i">&#8721;</span>Fórmulas</button>
   <button type="button" data-v="calcular"><span class="i">&#129518;</span>Calcular</button>
+  <button type="button" data-v="tributos"><span class="i">&#129534;</span>Tributos</button>
   <button type="button" data-v="qr"><span class="i">&#9638;</span>QR</button>
 </nav>
 <div class="toast" id="toast"></div>
@@ -1036,8 +1300,26 @@ $('btnCompartir').addEventListener('click',function(){
   else { ir('qr'); }
 });
 
+/* ===== tributos ===== */
+qq('#segTr button').forEach(function(b){ b.addEventListener('click',function(){
+  qq('#segTr button').forEach(function(x){ x.classList.toggle('on',x===b); });
+  ['comp','reg','cual'].forEach(function(t){ $('tr-'+t).hidden = t!==b.dataset.t; });
+  if(b.dataset.t==='cual') calcTr();
+}); });
+function calcTr(){
+  var ing=g('tr-ing'), uit=g('tr-uit'), nat=$('tr-per').value==='n', fac=$('tr-fac').value==='si', o=$('tr-out');
+  if(!(ing>=0)||!(uit>0)){ o.innerHTML='<div class="tr-r"><div class="t"><div class="k">Resultado</div><div class="v">—</div><div class="d">Completa los datos para calcular.</div></div></div>'; return; }
+  var tope=1700*uit, m=ing/12, c, rg, why, tasa, pago, ex='', sg;
+  if(ing>tope){ c='#FC0045'; sg='Régimen General'; why='Superas los 1,700 UIT ('+S(tope,0)+'): ya no cabes en el RMT.'; pago='Pago a cuenta: el mayor entre el coeficiente o 1.5 % → desde '+S(m*0.015)+' al mes'; ex='Renta anual: 29.5 % de la utilidad. Contabilidad completa.'; }
+  else if(ing<=96000 && nat && !fac){ c='#1C6E4E'; sg='NRUS'; var cu=m<=5000?20:50; why='Cabes en el tope de S/ 96,000, eres persona natural y solo necesitas boletas.'; pago='Cuota fija: '+S(cu,0)+' al mes (categoría '+(cu===20?1:2)+')'; ex='Sin libros ni declaración anual. Si un cliente te pide factura, tendrás que cambiarte de régimen.'; }
+  else if(ing<=525000){ c='#9A5B07'; sg='RER o RMT'; why='Estás dentro de los S/ 525,000: puedes elegir entre dos regímenes.'; pago='RER: 1.5 % → '+S(m*0.015)+' al mes, sin declaración anual'; ex='RMT: '+(ing<=300*uit?'1 %':'1 % o 1.5 %')+' a cuenta y 10 % de renta anual hasta 15 UIT de utilidad. Conviene si tu margen es bajo; el RER cobra 1.5 % aunque ganes poco.'; }
+  else { c='#071767'; sg='RMT'; why='Superas los S/ 525,000 del RER y estás bajo los 1,700 UIT.'; tasa=ing<=300*uit?0.01:0.015; pago='Pago a cuenta: '+(ing<=300*uit?'1 %':'el mayor entre el coeficiente o 1.5 %')+' → desde '+S(m*tasa)+' al mes'; ex='Renta anual: 10 % hasta 15 UIT de utilidad y 29.5 % el exceso. Emite factura y boleta.'; }
+  o.innerHTML='<div class="tr-r" style="--c:'+c+'"><div class="t"><div class="k">Te conviene</div><div class="v">'+sg+'</div><div class="d">'+why+'</div></div><div class="l"><div><b>Ventas promedio:</b> '+S(m)+' al mes</div><div><b>'+pago.split(':')[0]+':</b>'+pago.slice(pago.indexOf(':')+1)+'</div><div>'+ex+'</div></div></div>';
+}
+['tr-ing','tr-uit','tr-per','tr-fac'].forEach(function(id){ $(id).addEventListener('input',calcTr); $(id).addEventListener('change',calcTr); });
+
 /* ===== navegación ===== */
-var VISTAS=['inicio','formulas','calcular','qr'];
+var VISTAS=['inicio','formulas','calcular','tributos','qr'];
 function ir(v,sinHash){
   if(VISTAS.indexOf(v)<0) v='inicio';
   VISTAS.forEach(function(x){ $('v-'+x).hidden = x!==v; });
