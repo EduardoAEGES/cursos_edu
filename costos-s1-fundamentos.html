@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="version" content="2026-12-18-z">
+<meta name="version" content="2026-12-19-a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -1700,7 +1700,7 @@ var D=[
     ag('1','Costo vs gasto','Teoría breve y reto')+
     ag('2','Elementos del costo','MPD, MOD y CIF con dos prácticas cortas')+
     ag('3','Caso en Excel','Paso 1: cuadro de costos y gastos. Paso 2: fórmulas y valor de venta')+
-    ag('4','La AA1','Qué se entrega y cómo se evalúa')+
+    ag('4','La AA1','Cómo se evalúa, con su rúbrica')+
     ag('5','Evaluación final','8 preguntas individuales e indicaciones de la próxima semana')+
     '</div>' },
 
@@ -1777,22 +1777,8 @@ var D=[
     '<div class="clave">Haz una copia del Excel y trabaja en tu copia: en el <b>Paso 1</b> armas el cuadro de costos y gastos y en el <b>Paso 2</b> calculas el valor de venta.</div>' },
 
 { et:"La AA1", t:"La AA1: tu primera evidencia", pdf:'',
-  h:'<div class="logrob"><b>Indicación:</b> Informe grupal del caso <b>Costo de Producción</b>: qué se entrega, cómo se evalúa y qué practicaste hoy.</div>'+
+  h:'<div class="logrob"><b>Indicación:</b> Informe grupal del caso <b>Costo de Producción</b>: cómo se evalúa y cuál es su rúbrica.</div>'+
     gm(P.idea,'Ahora sí','Recién ahora explicamos la AA1, porque ya practicaste buena parte del trabajo.') },
-
-{ et:"Entregas", t:"Qué se entrega en la AA1", claves:["a1"], lado:1,
-  pdf:'<div class="resuelto"><h5>Claves de la entrega</h5><ul class="pasos"><li>Grupos de <b>4</b> integrantes.</li><li>Video de mínimo <b>25 minutos</b>.</li><li>Definiciones <b>de un libro de costos</b>.</li><li>Sube todo <b>un solo integrante</b> por grupo, al Campus Digital.</li></ul></div>',
-  h:'<div class="ents">'+
-    ent('Informe en Word',['Carátula con % de participación','Índice, resolución, análisis, conclusiones y recomendaciones','Arial 12, interlineado 1, máximo 5 caras','Archivo: Grupo + número (ej. Grupo5)'])+
-    ent('Excel',['Carátula con % de participación','Cuadro de costos y gastos','Fórmulas y Estado de Resultados'])+
-    ent('Video',['Mínimo 25 minutos','Exponen los conceptos tomados de un libro de costos','No es lectura ni de internet ni de IA'])+
-    ent('PPT o Canva',['La presentación en la que se basa la exposición'])+'</div>'+
-    '<div class="clave">Un solo integrante por grupo sube todo al <b>Campus Digital</b>, en la fecha establecida.</div>' },
-
-{ et:"Lo practicado", t:"Lo practicado hoy ya es parte del trabajo", pdf:'',
-  h:'<p class="sub" style="margin:0 0 6px">Hojas del <b>Excel del grupo</b>:</p>'+
-    '<div class="hojas"><div><b>Carátula</b><span>con % de participación</span></div><div class="hoy"><b>Costos–Gastos</b><span>Paso 1 de hoy</span></div><div class="hoy"><b>Fórmulas</b><span>Paso 2 de hoy</span></div><div><b>Estado de Resultados</b><span>próximas semanas</span></div></div>'+
-    '<div class="tabenv"><table class="t chica"><thead><tr><th>Pregunta del caso</th><th>Dónde</th></tr></thead><tbody><tr><td>1. ¿Cuál es el problema?</td><td>Caso</td></tr><tr><td>2. Diferencias entre costos y gastos</td><td>Hoy</td></tr><tr><td>3. Clasificación de costos, con cita del autor</td><td>Libro de costos</td></tr><tr><td>4. Definiciones (costo primo, conversión…)</td><td>Libro de costos</td></tr><tr><td>5. Cálculos, cuadros y Estado de Resultados</td><td>Hoy y semanas siguientes</td></tr><tr><td>6–8. Personal técnico, costos reales y conclusión</td><td>Al final del trabajo</td></tr></tbody></table></div>' },
 
 { et:"Rúbrica", t:"Rúbrica de la AA1: 5 criterios × 4 puntos", pdf:'',
   h:'<div class="tabenv"><table class="t chica"><thead><tr><th>Criterio</th><th>Qué se observa</th></tr></thead><tbody>'+
@@ -1827,7 +1813,7 @@ var D=[
 /* ================= estado ================= */
 var LS='cyp_s1_fund_v1';
 /* en el mismo orden en que aparecen las diapositivas */
-var CLAVES=['q1','el','r1','r2','p0','p1','p2','mg','a1','ev','ev2','ev3'];
+var CLAVES=['q1','el','r1','r2','p0','p1','p2','mg','ev','ev2','ev3'];
 function vacio(){ var g={ visto:{}, mal:{}, hoja:{} };
                   CLAVES.forEach(function(k){ g[k]={}; }); return g; }
 var G=vacio();
