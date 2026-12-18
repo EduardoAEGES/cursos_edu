@@ -46,7 +46,17 @@ var COSTOS_S3=[
   ['r','Si baja el precio, <b>el margen baja y el punto de equilibrio sube</b>.'],
   ['r','Costo: interviene en lo que vendo. Gasto operativo: <b>sostiene la operación</b>.']
 ];
+var COSTOS_S1=[
+  ['r','<b>Costo</b>: recurso consumido al producir. <b>Gasto</b>: recurso consumido al administrar, vender o financiar.'],
+  ['r','<b>MPD</b> y <b>MOD</b> son costos directos; el <b>CIF</b> reúne los indirectos: MPI + MOI + OCIF.'],
+  ['r','<b>Costo primo</b> = MPD + MOD. <b>Costo de conversión</b> = MOD + CIF.'],
+  ['r','<b>Costo de fabricación</b> = MPD + MOD + CIF. Los gastos no forman parte de él.'],
+  ['r','Cada importe del cuadro va en <b>una sola columna</b> de clasificación.'],
+  ['r','Verifica siempre: costo de fabricación + gastos = <b>total de los rubros del caso</b>.'],
+  ['r','Las definiciones del informe salen de <b>un libro de costos</b>, no de internet ni de IA.']
+];
 var R={
+  'costos-s1-fundamentos': COSTOS_S1,
   'costos-s3-punto-equilibrio': COSTOS_S3,
   'sesion-2-pensamiento-logico': LOGICA,
   'pl-semana-2-reforzamiento': LOGICA,
@@ -188,7 +198,7 @@ function rellena(){
     }
 
     /* 2. espacio libre al final de la lámina */
-    if(lam.scrollHeight<=lam.clientHeight+2){
+    if(!window.CERTUS_SIN_RELLENO_FINAL && lam.scrollHeight<=lam.clientHeight+2){
       var ult=null, hijos=lam.children;
       for(var j=hijos.length-1;j>=0;j--){ if(!hijos[j].classList.contains('relleno')){ ult=hijos[j]; break; } }
       if(ult){
