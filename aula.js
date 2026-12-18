@@ -223,7 +223,9 @@ function pintaControles(){
         '<label class="aula-campo" id="aulaCnom"'+(conFicha()?' hidden':'')+'>'+
           (conFicha()?'Apellidos y nombres':((simple()&&!nombreObligado())?'Tu nombre (opcional)':'Tu nombre'))+
           '<input id="aulaNombre" type="text" maxlength="60" placeholder="'+
-          (conFicha()?'Apellidos y nombres':'Nombre y apellido')+'" autocomplete="off"></label>'+
+          (conFicha()?'Apellidos y nombres':(conLista()?'Escribe y elige tu nombre de la lista':'Nombre y apellido'))+'" autocomplete="off"'+
+          (conLista()?' list="aulaAlLista"':'')+'></label>'+
+        (conLista() ? '<datalist id="aulaAlLista">'+cfg.alumnos.map(function(n){ return '<option value="'+esc(n)+'">'; }).join('')+'</datalist>' : '')+
         '<label class="aula-campo" id="aulaCsala"'+((simple() && !pin())?' hidden':'')+'>'+
           (pin()?'Código de la sesión':'Código de sala')+
           (pin() ? '<input id="aulaSala" type="text" inputmode="numeric" maxlength="4" '+
@@ -422,6 +424,16 @@ function sigueAlumno(s){
       n0=leeLocal('anonimo') || ('Participante '+(100+Math.floor(Math.random()*900)));
       guardaLocal('anonimo', n0);
     }
+    if(conLista()){
+      var enLista=buscaAlumno(n0);
+      if(!enLista){
+        $('aulaCnom').classList.add('falta'); $('aulaNombre').focus();
+        estado('malo', n0.length<2 ? 'Escribe tu nombre y elígelo de la lista para entrar'
+                                   : 'Ese nombre no está en la lista: elígelo de las sugerencias o avisa a tu docente');
+        return;
+      }
+      n0=enLista; $('aulaNombre').value=n0;
+    }
     $('aulaCnom').classList.toggle('falta', n0.length<2);
     if(n0.length<2){ $('aulaNombre').focus(); estado('malo','Escribe tu nombre para entrar'); return; }
     adentro(n0, s, ''); return;
@@ -617,7 +629,17 @@ function falla(e){
 /* simple: sin código de sala (se usa el de la clase) y el nombre es opcional */
 function simple(){ return !!(cfg && cfg.simple); }
 /* nombre: true — en el modo simple el nombre deja de ser opcional */
-function nombreObligado(){ return !!(cfg && cfg.nombre); }
+function nombreObligado(){ return !!(cfg && (cfg.nombre || conLista())); }
+/* alumnos:['APELLIDOS, NOMBRES',...] — el nombre se elige de una lista que se autocompleta y debe estar en ella,
+   así la participación siempre se guarda con el mismo nombre */
+function conLista(){ return !!(cfg && cfg.alumnos && cfg.alumnos.length); }
+function normNombre(s){ return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
+function buscaAlumno(txt){
+  var k=normNombre(txt); if(k.length<3) return '';
+  var l=cfg.alumnos, i;
+  for(i=0;i<l.length;i++) if(normNombre(l[i])===k) return l[i];
+  return '';
+}
 function conFicha(){ return !!(cfg && cfg.ficha && cfg.ficha.clave); }
 function claveFicha(){ return String(cfg.ficha.clave); }
 function dniBueno(v){ return /^[0-9]{8}$/.test(String(v||'').trim()); }
