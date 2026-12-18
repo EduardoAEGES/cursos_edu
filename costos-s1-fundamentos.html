@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="version" content="2026-12-18-i">
+<meta name="version" content="2026-12-18-j">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -1464,16 +1464,6 @@ e0:{"tipo":"opi","titulo":"Preséntate en tu equipo",
    "com":["Genial: serás un apoyo para tu equipo.","Con eso alcanza; hoy practicamos paso a paso.","No hay problema: trabajas en equipo y con guía."]}
  ]},
 
-n0:{"tipo":"quiz","titulo":"Revisa las reglas de la unidad",
- "lista":[
-  {"q":"¿Cuál es la nota mínima aprobatoria de la unidad?","ops":["11","13","15"],"ok":1,
-   "pq":"La nota mínima es 13, en escala vigesimal."},
-  {"q":"¿Cuál es el máximo de inasistencias permitido?","ops":["10 %","30 %","50 %"],"ok":1,
-   "pq":"La asistencia es obligatoria: máximo 30 % de inasistencias."},
-  {"q":"¿Qué evidencia pesa más en la calificación final?","ops":["E1 (15 %)","E3 (30 %)","E4 (35 %)"],"ok":2,
-   "pq":"E4 pesa 0.35, la mayor de las cuatro."}
- ]},
-
 q1:{"tipo":"quiz","titulo":"Costo o gasto: ¿dónde se consume?",
  "lista":[
   {"q":"La tela y los hilos de una fábrica de polos son…","ops":["Costo","Gasto"],"ok":0,
@@ -1653,8 +1643,7 @@ var D=[
     '<div class="props"><div><b class="cp">AA1</b> Costos y gastos según el tipo de empresa</div><div><b class="cp">AA2</b> Elementos del costo de existencias y suministros</div><div><b class="cp">AA3</b> Sistemas de costeo</div><div><b class="cp">AA4</b> Libro diario y auxiliares con el PCGE</div></div>'+
     '<div class="clave">Metodología: <b>estudio de casos</b>. El detalle de la AA1 se explica al final de la sesión.</div>' },
 
-{ et:"Calificación", t:"Cómo se califica la unidad", claves:["n0"], lado:1,
-  pdf:'<div class="resuelto"><h5>Reglas de la unidad</h5><ul class="pasos"><li>Nota mínima: <b>13</b> (escala vigesimal).</li><li>Asistencia obligatoria: máximo <b>30 %</b> de inasistencias.</li><li>Evidencia con mayor peso: <b>E4 (35 %)</b>.</li></ul></div>',
+{ et:"Calificación", t:"Cómo se califica la unidad", pdf:'',
   h:'<div class="bars">'+barra('E1 Informe caso 1',15,'15 %')+barra('E2 Video e informe caso 2',20,'20 %')+barra('E3 Exposición caso 3',30,'30 %')+barra('E4 Exposición y libros caso 4',35,'35 %')+'</div>'+
     '<div class="props"><div><b class="cp">Nota mínima</b> 13 (escala vigesimal)</div><div><b class="cp">Asistencia</b> obligatoria; máximo 30 % de inasistencias</div><div><b class="cp">E4</b> PF4 × 0.70 + Participación × 0.30</div></div>'+
     '<div class="form" style="font-size:clamp(18px,2.2vw,23px)">Calificación final = E1×0.15 + E2×0.20 + E3×0.30 + E4×0.35</div>' },
@@ -1766,7 +1755,7 @@ var D=[
 /* ================= estado ================= */
 var LS='cyp_s1_fund_v1';
 /* en el mismo orden en que aparecen las diapositivas */
-var CLAVES=['e0','n0','q1','r1','el','p0','p1','p2','s1','f1','s2','a1','ev','ev2','ev3'];
+var CLAVES=['e0','q1','r1','el','p0','p1','p2','s1','f1','s2','a1','ev','ev2','ev3'];
 function vacio(){ var g={ visto:{}, mal:{}, hoja:{} };
                   CLAVES.forEach(function(k){ g[k]={}; }); return g; }
 var G=vacio();
