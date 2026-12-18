@@ -26,7 +26,7 @@ var COMUN=[
   ['tip','Usa la <b>calculadora flotante</b> para revisar tus cuentas antes de responder.'],
   ['tip','Lee el enunciado <b>dos veces</b> y subraya los datos antes de calcular.'],
   ['tip','Si te equivocas, revisa el paso a paso: <b>el error también enseña</b>.'],
-  ['tip','Explicarle a tu compañero es la mejor forma de aprender: <b>trabaja en equipo</b>.']
+  ['tip','Explicarle a tu compañero es la mejor forma de aprender: <b>comparte lo que entiendes</b>.']
 ];
 var LOGICA=[
   ['r','<b>p → q</b> solo es falso cuando <b>p es V y q es F</b>. En los demás casos es verdadero.'],
