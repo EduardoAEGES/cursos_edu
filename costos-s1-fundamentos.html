@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="version" content="2026-12-18-j">
+<meta name="version" content="2026-12-18-k">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -1456,14 +1456,6 @@ var SIG=['MPD','MOD','CIF','GA','GV','G. financiero'];
 var RUB=['MPD','MOD','MPI','MOI','OCIF','GA','GV','G. financiero'];
 var ACT={
 
-e0:{"tipo":"opi","titulo":"Preséntate en tu equipo",
- "lista":[
-  {"q":"Para ti, ¿cuál es la diferencia entre costo y gasto?","ops":["El costo se consume al producir; el gasto, al apoyar la operación","Son lo mismo","Todavía no lo sé"],
-   "com":["Esa idea es justo la que trabajamos hoy.","Hoy vemos que no: cambia el lugar donde se consume el recurso.","Perfecto: hoy lo aclaramos con casos."]},
-  {"q":"¿Cómo te sientes con Excel?","ops":["Lo uso bien","Lo básico","Casi no lo uso"],
-   "com":["Genial: serás un apoyo para tu equipo.","Con eso alcanza; hoy practicamos paso a paso.","No hay problema: trabajas en equipo y con guía."]}
- ]},
-
 q1:{"tipo":"quiz","titulo":"Costo o gasto: ¿dónde se consume?",
  "lista":[
   {"q":"La tela y los hilos de una fábrica de polos son…","ops":["Costo","Gasto"],"ok":0,
@@ -1621,7 +1613,7 @@ var D=[
 
 { et:"Agenda", t:"Agenda de hoy", pdf:'',
   h:'<div class="agg">'+
-    ag('1','Equipos y sílabo','Nos organizamos y conocemos cómo se evalúa la unidad')+
+    ag('1','Sílabo','Conocemos la unidad y cómo se evalúa')+
     ag('2','Costo vs gasto','Teoría breve y reto en equipos')+
     ag('3','Elementos del costo','MPD, MOD y CIF con dos prácticas cortas')+
     ag('4','Caso en Excel','Paso 1: cuadro de costos y gastos. Paso 2: fórmulas y valor de venta')+
@@ -1632,11 +1624,6 @@ var D=[
 { et:"Logro", t:"Logro de la sesión", pdf:'',
   h:'<div class="logrob">Al finalizar la sesión, el estudiante <b>reconoce los aspectos básicos de la contabilidad de costos</b> y los diferentes tipos de costos, a través del análisis de casos.</div>'+
     '<div class="tres"><div><b>1</b><span>Clasificas costos y gastos</span></div><div><b>2</b><span>Identificas MPD, MOD y CIF</span></div><div><b>3</b><span>Calculas costo primo, de conversión y de fabricación</span></div></div>' },
-
-{ et:"Equipos", t:"Equipos de 4, delegado y roles", claves:["e0"], lado:1,
-  pdf:'<div class="resuelto"><h5>Para conversar en equipo</h5><ul class="pasos"><li>Tu nombre completo.</li><li>Tu expectativa de la unidad.</li><li>Para ti, ¿cuál es la diferencia entre costo y gasto?</li></ul></div>',
-  h:'<div class="roles">'+rol('Coordinador','Dirige al equipo y habla con el docente')+rol('Relator','Presenta lo trabajado en plenaria')+rol('Secretario de Excel','Registra el cuadro de costos y gastos')+rol('Control de tiempo','Cuida que se cumplan los minutos de cada práctica')+'</div>'+
-    '<div class="clave"><b>Delegado de aula:</b> lo elige la clase por votación y es el enlace con el docente. Preséntate en tu equipo: tu nombre, tu expectativa y qué diferencia hay entre costo y gasto.</div>' },
 
 { et:"La unidad", t:"La unidad didáctica en una mirada", pdf:'',
   h:'<div class="datos"><div><b>64 h</b><span>de la unidad</span></div><div><b>3</b><span>créditos</span></div><div><b>4</b><span>actividades de aprendizaje</span></div></div>'+
@@ -1755,7 +1742,7 @@ var D=[
 /* ================= estado ================= */
 var LS='cyp_s1_fund_v1';
 /* en el mismo orden en que aparecen las diapositivas */
-var CLAVES=['e0','q1','r1','el','p0','p1','p2','s1','f1','s2','a1','ev','ev2','ev3'];
+var CLAVES=['q1','r1','el','p0','p1','p2','s1','f1','s2','a1','ev','ev2','ev3'];
 function vacio(){ var g={ visto:{}, mal:{}, hoja:{} };
                   CLAVES.forEach(function(k){ g[k]={}; }); return g; }
 var G=vacio();
