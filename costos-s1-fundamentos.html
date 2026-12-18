@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="version" content="2026-12-19-d">
+<meta name="version" content="2026-12-19-f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -1587,6 +1587,27 @@ mg:{"tipo":"cal","titulo":"Práctica de márgenes (S/)",
   {"q":"Utilidad en soles con el margen sobre la venta","f":"Valor de venta − costo","d":"1,000.00 − 800.00","e":200,"tol":0.01,"u":"soles","pq":"S/ 200.00 de utilidad."}
  ]},
 
+ee1:{"tipo":"cal","titulo":"Ejercicios cortos: las utilidades (S/)",
+ "intro":"Una tienda vende S/ 50,000.00 con costo de ventas de S/ 30,000.00, gastos administrativos de S/ 5,000.00 y gastos de ventas de S/ 3,000.00. Escribe solo el número, con 2 decimales.",
+ "lista":[
+  {"q":"Utilidad bruta","f":"Ventas − costo de ventas","d":"50,000.00 − 30,000.00","e":20000,"tol":0.01,"u":"soles","pq":"S/ 20,000.00."},
+  {"q":"Utilidad operativa","f":"Utilidad bruta − GA − GV","d":"20,000.00 − 5,000.00 − 3,000.00","e":12000,"tol":0.01,"u":"soles","pq":"S/ 12,000.00."},
+  {"q":"Utilidad antes de impuesto, si tuvo gastos financieros de S/ 2,000.00","f":"Utilidad operativa − gastos financieros","d":"12,000.00 − 2,000.00","e":10000,"tol":0.01,"u":"soles","pq":"S/ 10,000.00."}
+ ]},
+
+ee2:{"tipo":"cal","titulo":"Ejercicios cortos: rentabilidad (%)",
+ "intro":"Con ventas de S/ 50,000.00, utilidad bruta de S/ 20,000.00 y utilidad neta de S/ 6,000.00. Escribe el porcentaje con 2 decimales.",
+ "lista":[
+  {"q":"Rentabilidad bruta","f":"Utilidad bruta ÷ ventas × 100","d":"20,000.00 ÷ 50,000.00 × 100","e":40,"tol":0.01,"u":"%","pq":"40.00 %."},
+  {"q":"Rentabilidad neta","f":"Utilidad neta ÷ ventas × 100","d":"6,000.00 ÷ 50,000.00 × 100","e":12,"tol":0.01,"u":"%","pq":"12.00 %. Por cada S/ 100.00 vendidos quedan S/ 12.00 netos."}
+ ]},
+
+ee3:{"tipo":"cal","titulo":"Ejercicios cortos: impuesto MYPE (S/)",
+ "intro":"UIT de S/ 5,500.00: 15 UIT son S/ 82,500.00. Escribe solo el número, con 2 decimales.",
+ "lista":[
+  {"q":"Impuesto si la utilidad antes de impuesto es S/ 60,000.00","f":"Hasta 15 UIT paga 10 %","d":"60,000.00 × 10 %","e":6000,"tol":0.01,"u":"soles","pq":"S/ 6,000.00, porque no pasa de S/ 82,500.00."},
+  {"q":"Impuesto si la utilidad antes de impuesto es S/ 100,000.00","f":"82,500.00 × 10 % + exceso × 29.5 %","d":"8,250.00 + (100,000.00 − 82,500.00) × 29.5 %","e":13412.5,"tol":0.01,"u":"soles","pq":"8,250.00 + 5,162.50 = S/ 13,412.50."}
+ ]},
 er:{"tipo":"cal","titulo":"Estado de Resultados de Comercial Horizonte SAC (S/)",
  "intro":"Escribe solo el número, con punto decimal y 2 decimales.",
  "lista":[
@@ -1814,17 +1835,30 @@ var D=[
     gCascada([['Ventas',100000,'t'],['Costo ventas',60000,'n'],['Utilidad bruta',40000,'t'],['Gastos',16000,'n'],['Utilidad operativa',24000,'t'],['Otros netos',-1000,'n'],['Antes impuesto',23000,'t'],['Impuesto',2300,'n'],['Utilidad neta',20700,'t']].map(function(q){ return q[1]<0 ? [q[0],-q[1],'n'] : q; }),100000)+
     '<div class="clave"><b>Cuatro utilidades:</b> bruta = ventas − costo de ventas; operativa = bruta − gastos administrativos − gastos de ventas; antes de impuesto = operativa ± partidas financieras y otras; neta = antes de impuesto − impuesto a la renta.</div>' },
 
+{ et:"Ejercicios cortos", t:"Ejercicios cortos: las utilidades", claves:["ee1"], lado:1, pdf:'',
+  h:'<p class="sub" style="margin:0 0 6px">Practica los pasos del Estado de Resultados.</p>'+
+    '<div class="fms">'+fm('Utilidad bruta','Ventas − costo de ventas','Primer escalón')+fm('Utilidad operativa','Bruta − GA − GV','Segundo escalón')+fm('Antes de impuesto','Operativa ± financieros y otros','Tercer escalón')+'</div>' },
+
 { et:"Estado de Resultados", t:"Análisis vertical y rentabilidad", pdf:'<div class="resuelto"><h5>Rentabilidad</h5><div class="tabenv"><table class="t chica"><tbody><tr><td>Bruta</td><td>Utilidad bruta ÷ ventas × 100</td></tr><tr><td>Operativa</td><td>Utilidad operativa ÷ ventas × 100</td></tr><tr><td>Neta</td><td>Utilidad neta ÷ ventas × 100</td></tr></tbody></table></div></div>',
   h:'<p class="sub" style="margin:0 0 6px"><b>Análisis vertical:</b> cada partida se divide entre las ventas, que valen el 100 %. Así se ve cuánto de cada S/ 100.00 vendidos queda como utilidad.</p>'+
     '<div class="fms">'+fm('Rentabilidad bruta','Utilidad bruta ÷ ventas × 100','Cuánto deja la venta después del costo')+fm('Rentabilidad operativa','Utilidad operativa ÷ ventas × 100','Después de los gastos de administración y ventas')+fm('Rentabilidad neta','Utilidad neta ÷ ventas × 100','Lo que finalmente queda para la empresa')+'</div>'+
     gTit('Ejemplo con ventas de S/ 100,000.00')+gBarras([['Ventas',[[100,GA,'100.00 %']],'S/ 100,000.00'],['Rentab. bruta',[[40,GB,'40.00 %']],'S/ 40,000.00'],['Rentab. operativa',[[24,GB,'24.00 %']],'S/ 24,000.00'],['Rentab. neta',[[20.7,GC,'20.70 %']],'S/ 20,700.00']],100)+
     '<div class="clave"><b>Comenta así:</b> «Por cada S/ 100.00 vendidos, la empresa gana S/ 20.70 netos; lo que más pesa en el resultado es el costo de ventas.»</div>' },
 
+{ et:"Ejercicios cortos", t:"Ejercicios cortos: rentabilidad", claves:["ee2"], lado:1, pdf:'',
+  h:'<p class="sub" style="margin:0 0 6px">Cada utilidad se divide entre las ventas y se multiplica por 100.</p>'+
+    '<div class="fms">'+fm('Rentabilidad','Utilidad ÷ ventas × 100','Se expresa en porcentaje, con 2 decimales')+'</div>'+
+    '<div class="clave">Ejemplo: utilidad de S/ 10,000.00 sobre ventas de S/ 80,000.00 = 12.50 %.</div>' },
+
 { et:"Estado de Resultados", t:"Impuesto a la renta: régimen MYPE tributario", pdf:'<div class="resuelto"><h5>Impuesto MYPE tributario</h5><ol class="pasos"><li>Hasta 15 UIT (S/ 82,500.00): <b>10 %</b></li><li>Sobre el exceso: <b>29.5 %</b></li></ol></div>',
   h:'<p class="sub" style="margin:0 0 6px">El impuesto se calcula sobre la <b>utilidad antes de impuesto</b>, en dos tramos. UIT: S/ 5,500.00, por lo que 15 UIT son S/ 82,500.00.</p>'+
     '<div class="fms">'+fm('Hasta 15 UIT','10 % de la utilidad','Primeros S/ 82,500.00')+fm('Más de 15 UIT','29.5 % del exceso','Lo que pasa de S/ 82,500.00')+'</div>'+
     gTit('Ejemplo: utilidad antes de impuesto de S/ 120,000.00')+gBarras([['Impuesto',[[82500,GA,'10 %: 8,250.00'],[37500,GB,'29.5 %: 11,062.50']],'S/ 19,312.50']],150000)+
     '<div class="clave"><b>Cálculo:</b> 82,500.00 × 10 % = 8,250.00 y (120,000.00 − 82,500.00) × 29.5 % = 11,062.50. Impuesto total: S/ 19,312.50.</div>' },
+
+{ et:"Ejercicios cortos", t:"Ejercicios cortos: impuesto MYPE", claves:["ee3"], lado:1, pdf:'',
+  h:'<p class="sub" style="margin:0 0 6px">Primero mira si la utilidad pasa de 15 UIT (S/ 82,500.00).</p>'+
+    '<div class="fms">'+fm('No pasa de 15 UIT','Utilidad × 10 %','Un solo tramo')+fm('Sí pasa de 15 UIT','82,500.00 × 10 % + exceso × 29.5 %','Dos tramos')+'</div>' },
 
 { et:"Caso 2", t:"Caso 2: Estado de Resultados de Comercial Horizonte SAC", pdf:'',
   h:'<p class="sub" style="margin:0 0 8px">Comercial Horizonte SAC vende útiles de oficina. Elabora su <b>Estado de Resultados</b> en Excel, calcula el análisis vertical e indica la rentabilidad bruta, operativa y neta.</p>'+
@@ -1833,7 +1867,7 @@ var D=[
     '<tr><td>Costo de ventas</td><td class="num">510,000.00</td><td>Gastos financieros</td><td class="num">12,000.00</td></tr>'+
     '<tr><td>Gastos administrativos</td><td class="num">95,000.00</td><td>Otros ingresos</td><td class="num">6,000.00</td></tr>'+
     '<tr><td>Gastos de ventas</td><td class="num">70,000.00</td><td>Otros egresos</td><td class="num">3,000.00</td></tr></tbody></table></div>'+
-    '<div class="xlb"><a class="o-btn o-btn-primary" href="https://docs.google.com/spreadsheets/d/14o2VUAbwblnODbwj0LXTaBpkm4Y3qp3wHm7qyASThjU/edit?usp=sharing" target="_blank" rel="noopener">&#128196; Abrir el Excel del caso</a>'+
+    '<div class="xlb"><a class="o-btn o-btn-primary" href="https://docs.google.com/spreadsheets/d/1HYqlEb304PkqrWpkNHRMkFjghI45cOzENKP9OfOtrKo/edit?usp=sharing" target="_blank" rel="noopener">&#128196; Abrir el Excel del caso</a>'+
     '<a class="o-btn o-btn-secondary" href="costos-s1-estado-resultados.xlsx" download>&#11015; Descargar el Excel</a></div>'+
     '<div class="clave">Usa fórmulas, escribe los importes con punto decimal y 2 decimales, y comenta tus resultados. UIT: S/ 5,500.00.</div>' },
 
@@ -1884,7 +1918,7 @@ var D=[
 /* ================= estado ================= */
 var LS='cyp_s1_fund_v1';
 /* en el mismo orden en que aparecen las diapositivas */
-var CLAVES=['q1','el','r1','r2','p0','p1','p2','mg','er','er2','ev','ev2','ev3'];
+var CLAVES=['q1','el','r1','r2','p0','p1','p2','mg','ee1','ee2','ee3','er','er2','ev','ev2','ev3'];
 function vacio(){ var g={ visto:{}, mal:{}, hoja:{} };
                   CLAVES.forEach(function(k){ g[k]={}; }); return g; }
 var G=vacio();
