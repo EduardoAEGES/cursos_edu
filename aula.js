@@ -226,6 +226,7 @@ function pintaControles(){
           (conFicha()?'Apellidos y nombres':(conLista()?'Escribe y elige tu nombre de la lista':'Nombre y apellido'))+'" autocomplete="off"'+
           (conLista()?' list="aulaAlLista"':'')+'></label>'+
         (conLista() ? '<datalist id="aulaAlLista">'+cfg.alumnos.map(function(n){ return '<option value="'+esc(n)+'">'; }).join('')+'</datalist>' : '')+
+        (conLista() ? '<label class="aula-campo" id="aulaCnuevo" style="flex-direction:row;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="aulaNuevo" style="width:auto;margin:0"> Soy estudiante nuevo (no estoy en la lista)</label>' : '')+
         '<label class="aula-campo" id="aulaCsala"'+((simple() && !pin())?' hidden':'')+'>'+
           (pin()?'Código de la sesión':'Código de sala')+
           (pin() ? '<input id="aulaSala" type="text" inputmode="numeric" maxlength="4" '+
@@ -282,7 +283,12 @@ function pintaControles(){
       '</div>'+
     '</div>';
 
-  if(!conFicha()) $('aulaNombre').value = conLista() ? buscaAlumno(leeLocal('nombre')) : leeLocal('nombre');   /* con lista, solo se recuerda un nombre que esté en ella */
+  if(!conFicha()){
+    var nomG=leeLocal('nombre');
+    if(conLista() && !buscaAlumno(nomG) && leeLocal('nuevo')==='1' && nomG){ $('aulaNombre').value=nomG; $('aulaNuevo').checked=true; aplicaNuevo(); }
+    else $('aulaNombre').value = conLista() ? buscaAlumno(nomG) : nomG;
+  }
+  if(conLista()) $('aulaNuevo').addEventListener('change', function(){ aplicaNuevo(); $('aulaNombre').value=''; $('aulaNombre').focus(); });   /* con lista, solo se recuerda un nombre que esté en ella */
   $('aulaSala').value = pin() ? (pinBueno(leeLocal(claveSala())) ? leeLocal(claveSala()) : '')
                               : (simple() ? codigoClase() : (leeLocal(claveSala())||codigoClase()));
 
@@ -417,6 +423,13 @@ function entraPractica(){
   estado('solo','Práctica libre: nada se guarda ni se comparte con el docente');
   if(cfg.alModo) cfg.alModo(false);
 }
+/* alumno nuevo: sin lista, con nombre y apellido */
+function esNuevo(){ var c=$('aulaNuevo'); return !!(c && c.checked); }
+function aplicaNuevo(){
+  var nu=esNuevo(), i=$('aulaNombre');
+  if(nu){ i.removeAttribute('list'); i.placeholder='Escribe tu nombre y apellido'; }
+  else { i.setAttribute('list','aulaAlLista'); i.placeholder='Escribe y elige tu nombre de la lista'; }
+}
 function sigueAlumno(s){
   if(!conFicha()){
     var n0=$('aulaNombre').value.trim();
@@ -424,12 +437,20 @@ function sigueAlumno(s){
       n0=leeLocal('anonimo') || ('Participante '+(100+Math.floor(Math.random()*900)));
       guardaLocal('anonimo', n0);
     }
-    if(conLista()){
+    if(conLista() && esNuevo()){
+      n0=n0.replace(/\s+/g,' ');
+      if(n0.split(' ').length<2 || n0.length<5){
+        $('aulaCnom').classList.add('falta'); $('aulaNombre').focus();
+        estado('malo','Escribe tu nombre y tu apellido para entrar'); return;
+      }
+      n0=n0.toUpperCase(); $('aulaNombre').value=n0; guardaLocal('nuevo','1');
+    } else if(conLista()){
+      guardaLocal('nuevo','0');
       var enLista=buscaAlumno(n0);
       if(!enLista){
         $('aulaCnom').classList.add('falta'); $('aulaNombre').focus();
         estado('malo', n0.length<2 ? 'Escribe tu nombre y elígelo de la lista para entrar'
-                                   : 'Ese nombre no está en la lista: elígelo de las sugerencias o avisa a tu docente');
+                                   : 'Ese nombre no está en la lista: elígelo de las sugerencias o marca «Soy estudiante nuevo»');
         return;
       }
       n0=enLista; $('aulaNombre').value=n0;
