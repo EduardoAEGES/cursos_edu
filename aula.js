@@ -282,7 +282,7 @@ function pintaControles(){
       '</div>'+
     '</div>';
 
-  if(!conFicha()) $('aulaNombre').value=leeLocal('nombre');
+  if(!conFicha()) $('aulaNombre').value = conLista() ? buscaAlumno(leeLocal('nombre')) : leeLocal('nombre');   /* con lista, solo se recuerda un nombre que esté en ella */
   $('aulaSala').value = pin() ? (pinBueno(leeLocal(claveSala())) ? leeLocal(claveSala()) : '')
                               : (simple() ? codigoClase() : (leeLocal(claveSala())||codigoClase()));
 
