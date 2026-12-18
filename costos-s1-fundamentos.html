@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="version" content="2026-12-18-d">
+<meta name="version" content="2026-12-18-f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -981,6 +981,42 @@
   .tars div{ display:flex; gap:14px; align-items:center; background:#fff; border:2px solid var(--linea); border-radius:12px; padding:12px 16px; font-size:21px; line-height:1.4; }
   .tars div > b{ flex:none; display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:#FC0045; color:#fff !important; font-size:22px; }
   @media (max-width:640px){ .agg,.roles,.dos2,.ents,.trescol,.tres,.datos,.ram,.hojas{ grid-template-columns:1fr; } .sub3{ margin-left:0; width:100%; grid-template-columns:1fr; } .bar{ grid-template-columns:1fr 56px; } .bar .bn{ grid-column:1/-1; } .fmc{ grid-template-columns:1fr; } .fmc .fh{ grid-row:auto; } }
+
+  /* cabecera compacta: sin borde rojo y, ya dentro de la sala, la lámina ocupa casi todo el alto */
+  .puerta{ border-left:2px dashed var(--linea); }
+  .ai:has(#mazo:not([hidden])) .marca{ padding-bottom:8px; gap:10px; }
+  .ai:has(#mazo:not([hidden])) .marca .lgc{ height:30px; }
+  .ai:has(#mazo:not([hidden])) .marca .tx{ min-width:0; }
+  .ai:has(#mazo:not([hidden])) .marca .tx h1{ font-size:21px; }
+  .ai:has(#mazo:not([hidden])) .marca .tx p{ display:none; }
+  .ai:has(#mazo:not([hidden])) .marca .bts .o-btn{ padding:4px 10px; font-size:14px; }
+  .ai:has(#mazo:not([hidden])) #puerta{ padding:5px 10px; margin-top:8px; border-radius:10px; }
+  .ai:has(#mazo:not([hidden])) #puerta h2{ display:none; }
+  .ai:has(#mazo:not([hidden])) #puerta #aula, .ai:has(#mazo:not([hidden])) #puerta .aula-filas, .ai:has(#mazo:not([hidden])) #puerta .aula-fila{ display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin:0; }
+  .ai:has(#mazo:not([hidden])) #mazo{ margin-top:8px; }
+  .o-sheet:has(#mazo:not([hidden])){ padding-top:12px; padding-bottom:12px; }
+  .tabenv{ overflow-x:auto; }
+  @media (max-width:640px){
+    .o-navbar .menu, .o-cp .o-crumb .largo{ display:none; }
+    .o-content, .o-wrap{ padding-left:6px !important; padding-right:6px !important; }
+    .o-sheet{ padding:10px !important; }
+    .marca .tx h1{ font-size:19px; } .marca .bts{ width:100%; } .marca .bts .o-btn{ flex:1; font-size:13px; padding:5px 6px; }
+    .lam{ padding:12px !important; }
+    .lam .teo-def, .clave, .props{ font-size:17px !important; }
+    table.t{ font-size:16px; } table.t th, table.t td{ padding:6px 7px; }
+    .bar{ font-size:16px; } .brk span{ font-size:20px; }
+    .raiz{ font-size:19px; } .ram b{ font-size:22px; } .form{ font-size:19px !important; padding:10px 12px; }
+    .fmc .fb{ font-size:21px; } .cad div{ grid-template-columns:38px 1fr; } .cad i{ grid-column:2; }
+    .nivs, .datos{ grid-template-columns:repeat(2,1fr); }
+    .esc:not(.full){ height:calc(100vh - 70px); height:calc(100dvh - 70px); min-height:0; margin-top:8px; }
+    .nav .pts{ display:none; } .nav{ justify-content:space-between; padding:8px 62px 8px 8px; }
+    .avance{ padding:4px 10px; }
+    .lam > *, .teo2 > *{ min-width:0; max-width:100%; }
+    table.t.cuadro{ min-width:520px; }
+    .lam{ font-size:17px !important; } .lam .sub{ font-size:17px !important; margin-bottom:10px !important; }
+    .datos b{ font-size:26px; } .datos span, .tres div{ font-size:16px; } .logrob{ font-size:18px; padding:14px; }
+    .agc .at{ font-size:18px; } .agc span{ font-size:16px; } .agc .hr{ font-size:17px; }
+  }
 </style>
 <link rel="stylesheet" href="pl-certus.css?v=20261025">
 </head>
@@ -1582,7 +1618,7 @@ var D=[
     ag('4','Caso en Excel','Paso 1: cuadro de costos y gastos. Paso 2: fórmulas y valor de venta')+
     ag('5','La AA1','Qué se entrega y cómo se evalúa')+
     ag('6','Evaluación final','8 preguntas individuales e indicaciones de la próxima semana')+
-    '</div><div class="clave">Poca teoría y <b>mucha práctica en equipo</b>.</div>' },
+    '</div>' },
 
 { et:"Logro", t:"Logro de la sesión", pdf:'',
   h:'<div class="logrob">Al finalizar la sesión, el estudiante <b>reconoce los aspectos básicos de la contabilidad de costos</b> y los diferentes tipos de costos, a través del análisis de casos.</div>'+
@@ -3419,35 +3455,7 @@ pinta();
 })();
 </script>
 
-<script>
-/* las láminas sin actividad para arrastrar o escribir se agrandan para ocupar todo el alto */
-(function(){
-var lam=document.getElementById('lam'), t=null, ocupado=false;
-function ajusta(){
-  if(ocupado||!lam) return; ocupado=true;
-  try{
-    var hs=[].slice.call(lam.children);
-    hs.forEach(function(c){ c.style.zoom=''; });
-    if(!hs.length || lam.querySelector('.ficha,input,select,textarea,.tapa')) return;
-    var libre=lam.clientHeight-lam.scrollHeight;
-    if(libre<50) return;
-    var z=Math.min(1.8, 0.96*lam.clientHeight/lam.scrollHeight);
-    for(var k=0;k<12;k++){
-      hs.forEach(function(c){ c.style.zoom=z; });
-      if(lam.scrollHeight<=lam.clientHeight+1 || z<=1.02) break;
-      z-=0.04;
-    }
-  }finally{ ocupado=false; }
-}
-function prog(){ clearTimeout(t); t=setTimeout(ajusta,140); }
-if(lam){
-  new MutationObserver(function(m){ if(ocupado) return; for(var i=0;i<m.length;i++) for(var j=0;j<m[i].addedNodes.length;j++){ var n=m[i].addedNodes[j]; if(n.nodeType===1&&!n.classList.contains('relleno')){ prog(); return; } } }).observe(lam,{childList:true});
-  if(window.ResizeObserver) new ResizeObserver(prog).observe(lam);
-  window.addEventListener('load',prog);
-}
-})();
-</script>
-<script>window.CERTUS_SIN_PIE=true; window.CERTUS_SIN_RELLENO_FINAL=true;</script>
-<script src="pl-certus.js?v=20261218"></script>
+<script>window.CERTUS_SIN_PIE=true;</script>
+<script src="pl-certus.js?v=20261218b"></script>
 </body>
 </html>

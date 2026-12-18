@@ -198,13 +198,17 @@ function rellena(){
     }
 
     /* 2. espacio libre al final de la lámina */
-    if(!window.CERTUS_SIN_RELLENO_FINAL && lam.scrollHeight<=lam.clientHeight+2){
+    if(lam.scrollHeight<=lam.clientHeight+2){
       var ult=null, hijos=lam.children;
       for(var j=hijos.length-1;j>=0;j--){ if(!hijos[j].classList.contains('relleno')){ ult=hijos[j]; break; } }
       if(ult){
         var rl=lam.getBoundingClientRect(), padB=parseFloat(getComputedStyle(lam).paddingBottom)||0;
         var libre=(rl.bottom - ult.getBoundingClientRect().bottom)/z - padB - 26;
-        if(libre>=64) lam.appendChild(tarjeta(n+1, Math.min(libre, 380), false));
+        if(libre>=64){
+          var tj=tarjeta(n+1, Math.min(libre-28, 380), false);
+          tj.style.maxHeight=Math.max(60,libre-28)+'px'; tj.style.overflow='hidden';
+          lam.appendChild(tj);
+        }
       }
     }
   }finally{ ocupado=false; }
