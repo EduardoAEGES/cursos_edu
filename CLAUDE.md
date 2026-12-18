@@ -12,6 +12,13 @@ en una rama aparte ni esperar a que alguien fusione un pull request.
 Al terminar un cambio: `commit` y `git push origin main`. Si la rama local se
 quedó atrás, traer `origin/main` antes de empujar.
 
+## Cloudflare
+
+Además de GitHub Pages, el sitio se publica con Cloudflare Workers (proyecto
+`cursos-edu`, rama de producción `main`, comando `npx wrangler deploy`). La
+configuración está en `wrangler.jsonc` y lo que no se publica, en
+`.assetsignore`. Cada commit a `main` lanza una compilación nueva.
+
 ## Cómo se arman las clases
 
 Las sesiones interactivas se hacen copiando la estructura de
