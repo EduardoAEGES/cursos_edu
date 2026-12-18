@@ -9,33 +9,35 @@
 
 var css=''+
 '.ca-btn{ position:fixed; right:16px; bottom:16px; z-index:70; width:54px; height:54px;'+
-'  border-radius:50%; border:1px solid #F0871F; cursor:pointer; color:#FFD9A8; font-size:23px;'+
-'  background:radial-gradient(circle at 34% 28%, #46225E 0%, #21102F 62%, #120A1B 100%);'+
-'  box-shadow:0 6px 18px rgba(0,0,0,.45), 0 0 16px rgba(240,135,31,.42);'+
+'  border-radius:50%; border:1px solid #F5C542; cursor:pointer; color:#FFF3C4; font-size:23px;'+
+'  background:radial-gradient(circle at 34% 28%, #1F8A55 0%, #0F4A2E 62%, #072A1A 100%);'+
+'  box-shadow:0 6px 18px rgba(0,0,0,.45), 0 0 16px rgba(245,197,66,.42);'+
 '  display:grid; place-items:center; }'+
-'.ca-btn:hover{ box-shadow:0 6px 20px rgba(0,0,0,.5), 0 0 26px rgba(240,135,31,.75); }'+
+'.ca-btn{ box-shadow:0 6px 18px rgba(0,0,0,.45), 0 0 16px rgba(214,40,40,.55) !important; }'+
+'.ca-btn:hover{ box-shadow:0 6px 20px rgba(0,0,0,.5), 0 0 26px rgba(245,197,66,.75); }'+
+'@media (max-width:640px){ .ca-btn{ width:44px; height:44px; font-size:20px; right:10px; bottom:10px; } .ca-p{ bottom:62px; right:10px; } }'+
 '.ca-p{ position:fixed; right:16px; bottom:82px; z-index:71; width:280px; max-width:calc(100vw - 24px);'+
-'  background:#1A0F26; border:1px solid #4A2A66; border-radius:13px;'+
-'  box-shadow:0 18px 44px rgba(0,0,0,.6), 0 0 0 1px rgba(240,135,31,.18);'+
+'  background:#0B2A1C; border:1px solid #2F7A52; border-radius:13px;'+
+'  box-shadow:0 18px 44px rgba(0,0,0,.6), 0 0 0 1px rgba(245,197,66,.18);'+
 '  overflow:hidden; font-family:inherit; color:#EDE6DA; }'+
 '.ca-p[hidden]{ display:none !important; }'+
-'.ca-h{ display:flex; align-items:center; gap:8px; padding:9px 11px; color:#FFD9A8;'+
-'  background:linear-gradient(180deg,#3B1B52 0%,#261236 100%); border-bottom:1px solid #F0871F;'+
+'.ca-h{ display:flex; align-items:center; gap:8px; padding:9px 11px; color:#FFF3C4;'+
+'  background:linear-gradient(180deg,#3B1B52 0%,#261236 100%); border-bottom:1px solid #F5C542;'+
 '  cursor:move; touch-action:none; user-select:none; }'+
 '.ca-h b{ font-size:13px; flex:1; letter-spacing:.6px; font-weight:700; }'+
-'.ca-h button{ border:0; background:transparent; color:#FFD9A8; cursor:pointer; font-size:18px;'+
+'.ca-h button{ border:0; background:transparent; color:#FFF3C4; cursor:pointer; font-size:18px;'+
 '  line-height:1; padding:2px 5px; border-radius:5px; }'+
-'.ca-h button:hover{ background:rgba(240,135,31,.28); }'+
-'.ca-v{ padding:10px 12px 8px; text-align:right; background:#120A1B;'+
+'.ca-h button:hover{ background:rgba(245,197,66,.28); }'+
+'.ca-v{ padding:10px 12px 8px; text-align:right; background:#072A1A;'+
 '  border-bottom:1px solid #3A2150; }'+
 '.ca-e{ font-size:16px; color:#D7C9EA; min-height:22px; text-align:left;'+
 '  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:.5px;'+
 '  overflow-x:auto; overflow-y:hidden; white-space:nowrap; scrollbar-width:none; }'+
 '.ca-e::-webkit-scrollbar{ display:none; }'+
-'.ca-e .cur{ border-left:2px solid #F0871F; margin-left:1px; animation:caLat 1s steps(1) infinite; }'+
+'.ca-e .cur{ border-left:2px solid #F5C542; margin-left:1px; animation:caLat 1s steps(1) infinite; }'+
 '@keyframes caLat{ 50%{ border-color:transparent; } }'+
 '.ca-n{ font-size:26px; font-weight:800; color:#FFB25C; font-variant-numeric:tabular-nums;'+
-'  text-shadow:0 0 12px rgba(240,135,31,.45);'+
+'  text-shadow:0 0 12px rgba(245,197,66,.45);'+
 '  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; line-height:1.25; }'+
 '.ca-n.err{ color:#FF7A6B; font-size:18px; text-shadow:none; }'+
 '.ca-t{ display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:#3A2150; }'+
@@ -46,7 +48,7 @@ var css=''+
 '.ca-t .fn{ background:#1D1129; color:#A78BC4; font-size:14px; }'+
 '.ca-t .fn:hover{ background:#2A1A3C; }'+
 '.ca-t .op{ color:#FFB25C; }'+
-'.ca-t .ig{ background:linear-gradient(180deg,#F0871F 0%,#C9660B 100%); color:#1A0F26; }'+
+'.ca-t .ig{ background:linear-gradient(180deg,#F5C542 0%,#C9660B 100%); color:#0B2A1C; }'+
 '.ca-t .ig:hover{ filter:brightness(1.12); }'+
 '.ca-pie{ font-size:10.5px; color:#9A86B4; text-align:center; padding:7px 8px; background:#160D20; }';
 
@@ -133,7 +135,7 @@ function crea(){
   var btn=document.createElement('button');
   btn.className='ca-btn'; btn.type='button';
   btn.setAttribute('aria-label','Calculadora');
-  btn.textContent='🎃';
+  btn.textContent='🎄';
 
   var p=document.createElement('div');
   p.className='ca-p'; p.hidden=true;

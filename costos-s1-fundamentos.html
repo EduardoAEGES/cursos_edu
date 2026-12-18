@@ -7,12 +7,12 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="version" content="2026-12-18-g">
+<meta name="version" content="2026-12-18-h">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="odoo.css">
-<link rel="stylesheet" href="aula.css">
+<link rel="stylesheet" href="aula.css?v=20261218c">
 <style>
   /* colores de la plantilla institucional Certus 2026 */
   :root{
@@ -1024,6 +1024,18 @@
   .ai:has(#mazo:not([hidden])):has(#hojaMuro[hidden]) > p.aviso{ display:none; }
   .ai:has(#mazo:not([hidden])):has(#hojaMuro[hidden]) #mazo{ margin-top:0; }
   .ai:has(#mazo:not([hidden])):has(#hojaMuro[hidden]) .esc{ margin-top:0; }
+
+  .kp{ position:fixed; left:0; right:0; bottom:0; z-index:10010; background:#0B2A1C; padding:8px 8px calc(8px + env(safe-area-inset-bottom)); box-shadow:0 -6px 22px rgba(0,0,0,.35); border-top:3px solid #D62828; }
+  .kp[hidden]{ display:none !important; }
+  .kp .kg{ display:grid; grid-template-columns:repeat(4,1fr); gap:7px; max-width:420px; margin:0 auto; }
+  .kp button{ font:inherit; font-size:24px; font-weight:800; height:52px; border:0; border-radius:12px; background:#fff; color:#0B1B3F; touch-action:manipulation; }
+  .kp button:active{ background:#CFE8D8; }
+  .kp .bx{ background:#F5C542; } .kp .ok{ background:#D62828; color:#fff; }
+  body.kp-on .aula-av, body.kp-on .ca-btn{ display:none !important; }
+  body.kp-on{ padding-bottom:300px; }
+  @media (max-width:640px){
+    .ai > p.aviso, .ai > .o-acciones{ display:none; }
+  }
 </style>
 <link rel="stylesheet" href="pl-certus.css?v=20261025">
 </head>
@@ -1133,9 +1145,9 @@
 
 <div id="impreso" class="ai" aria-hidden="true"></div>
 
-<script src="aula.js?v=20261218b"></script>
+<script src="aula.js?v=20261218c"></script>
 <script src="reiniciar.js"></script>
-<script src="calculadora.js"></script>
+<script src="calculadora.js?v=20261218"></script>
 <script>
 (function(){
 'use strict';
@@ -3462,6 +3474,36 @@ pinta();
 })();
 </script>
 
+<script>
+/* teclado numérico flotante para el celular: incluye el signo menos, que el teclado del sistema no siempre da */
+(function(){
+if(!window.matchMedia || !matchMedia('(pointer:coarse)').matches) return;
+var kp=document.createElement('div'); kp.className='kp'; kp.hidden=true; kp.setAttribute('aria-label','Teclado numérico');
+var T=['7','8','9','⌫','4','5','6','−','1','2','3','.','0','00','±','✓'], g='';
+T.forEach(function(t){ g+='<button type="button" data-k="'+t+'" class="'+(t==='⌫'||t==='−'||t==='±'?'bx':(t==='✓'?'ok':''))+'">'+t+'</button>'; });
+kp.innerHTML='<div class="kg">'+g+'</div>'; document.body.appendChild(kp);
+var cur=null, cierra=null;
+function esNum(el){ return el && el.tagName==='INPUT' && /\bcel\b/.test(el.className) && !el.readOnly; }
+function sinNativo(){ [].forEach.call(document.querySelectorAll('input.cel'), function(i){ i.setAttribute('inputmode','none'); }); }
+sinNativo(); new MutationObserver(sinNativo).observe(document.getElementById('lam')||document.body,{childList:true,subtree:true});
+document.addEventListener('focusin',function(e){
+  if(!esNum(e.target)) return; clearTimeout(cierra); cur=e.target; kp.hidden=false; document.body.classList.add('kp-on');
+  setTimeout(function(){ try{ cur.scrollIntoView({block:'center',behavior:'smooth'}); }catch(x){} },60);
+});
+document.addEventListener('focusout',function(){ cierra=setTimeout(function(){ if(!esNum(document.activeElement)){ kp.hidden=true; document.body.classList.remove('kp-on'); cur=null; } },150); });
+function pon(t){
+  if(!cur) return; var v=cur.value, s=cur.selectionStart==null?v.length:cur.selectionStart, f=cur.selectionEnd==null?v.length:cur.selectionEnd;
+  if(t==='⌫'){ if(s!==f) v=v.slice(0,s)+v.slice(f), s=f=s; else if(s>0){ v=v.slice(0,s-1)+v.slice(s); s--; } f=s; }
+  else if(t==='±'||t==='−'){ if(v.charAt(0)==='-'){ v=v.slice(1); s=Math.max(0,s-1); } else { v='-'+v; s++; } f=s; }
+  else if(t==='✓'){ cur.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true})); cur.blur(); return; }
+  else { v=v.slice(0,s)+t+v.slice(f); s+=t.length; f=s; }
+  cur.value=v; try{ cur.setSelectionRange(s,f); }catch(x){}
+  cur.dispatchEvent(new Event('input',{bubbles:true}));
+}
+kp.addEventListener('pointerdown',function(e){ e.preventDefault(); });
+kp.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) pon(b.getAttribute('data-k')); });
+})();
+</script>
 <script>window.CERTUS_SIN_PIE=true;</script>
 <script src="pl-certus.js?v=20261218b"></script>
 </body>
