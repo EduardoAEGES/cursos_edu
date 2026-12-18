@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="version" content="2026-12-18-r">
+<meta name="version" content="2026-12-18-s">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -1048,6 +1048,9 @@
   .clave{ background:#FFF4F7; } .dos2 .cc, .dos2 .cg{ border-top-width:2px !important; }
   .hojas div{ border:2px dashed #C3CCE4 !important; } .hojas .hoy{ border:2px dashed #FC0045 !important; }
   .relleno::before{ display:none !important; } .relleno{ padding-left:22px !important; }
+
+  .xlb{ display:flex; gap:12px; flex-wrap:wrap; margin:6px 0 12px; }
+  .xlb .o-btn{ font-size:21px; padding:12px 22px; text-decoration:none; } .xlb .o-btn-secondary{ background:#fff; color:#071767; border:2px solid #071767; }
 </style>
 <link rel="stylesheet" href="pl-certus.css?v=20261025">
 </head>
@@ -1686,12 +1689,11 @@ var D=[
   h:'<p class="sub" style="margin:0 0 6px">Clasifica cada concepto con la sigla: <b>costos</b> (MPD, MOD, CIF) o <b>gastos</b> (GA, GV, G. financiero).</p>' },
 
 { et:"Caso", t:"Caso: Calzados Misti SAC", pdf:'',
-  h:'<p class="sub" style="margin:0 0 8px">Fábrica de calzado. Costos y gastos del período, en soles (S/).</p>'+
-    '<div class="trescol">'+
-    tblCaso('Materiales',[['Cuero de res','180,000'],['Suela de caucho','60,000'],['Pegamento','3,000'],['Hilos y clavos','2,000']])+
-    tblCaso('Mano de obra',[['Cortadores de cuero','120,000'],['Costureros (aparadores)','150,000'],['Armadores','90,000'],['Supervisor de planta','40,000'],['Vigilante de la fábrica','20,000']])+
-    tblCaso('Otros',[['Alquiler de la fábrica','36,000'],['Energía y agua de planta','14,000'],['Depreciación de maquinaria','12,000'],['Alquiler de tienda','15,000'],['Sueldo de vendedores','30,000'],['Sueldo administrativo','45,000'],['Depreciación de equipo de cómputo','5,000'],['Intereses del préstamo','8,000']])+
-    '</div><div class="form" style="font-size:clamp(19px,2.3vw,25px)">Total de los 17 rubros: S/ 830,000</div>' },
+  h:'<p class="sub" style="margin:0 0 10px">Fábrica de calzado. Los costos y gastos del período están en el Excel, en soles (S/).</p>'+
+    '<div class="datos"><div><b>17</b><span>rubros</span></div><div><b>S/ 830,000</b><span>total del caso</span></div><div><b>2 pasos</b><span>cuadro y valor de venta</span></div></div>'+
+    '<div class="xlb"><a class="o-btn o-btn-primary" href="https://docs.google.com/spreadsheets/d/14o2VUAbwblnODbwj0LXTaBpkm4Y3qp3wHm7qyASThjU/edit?usp=sharing" target="_blank" rel="noopener">&#128196; Abrir el Excel del caso</a>'+
+    '<a class="o-btn o-btn-secondary" href="costos-s1-caso-calzados-misti.xlsx" download>&#11015; Descargar el Excel</a></div>'+
+    '<div class="clave">Haz una copia del Excel y trabaja en tu copia: en el <b>Paso 1</b> armas el cuadro de costos y gastos y en el <b>Paso 2</b> calculas el valor de venta.</div>' },
 
 { et:"Paso 1", t:"Paso 1: arma el cuadro de costos y gastos", claves:["s1"], lado:1,
   pdf:'<div class="resuelto"><h5>Totales</h5><div class="tabenv"><table class="t chica"><tbody><tr><td>MPD</td><td>240,000</td></tr><tr><td>MOD</td><td>360,000</td></tr><tr><td>MPI</td><td>5,000</td></tr><tr><td>MOI</td><td>60,000</td></tr><tr><td>OCIF</td><td>62,000</td></tr><tr><td>GA</td><td>50,000</td></tr><tr><td>GV</td><td>45,000</td></tr><tr><td>G. financiero</td><td>8,000</td></tr><tr><td><b>Total</b></td><td><b>830,000</b></td></tr></tbody></table></div></div>',
