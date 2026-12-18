@@ -179,7 +179,7 @@ function tarjeta(n, alto, angosta){
 var ocupado=false;
 function zoomDe(el){ var z=parseFloat(getComputedStyle(el).zoom); return (z && isFinite(z)) ? z : 1; }
 function rellena(){
-  if(ocupado) return;
+  if(ocupado || window.CERTUS_SIN_RELLENO) return;
   ocupado=true;
   try{
     var viejos=lam.querySelectorAll('.relleno');

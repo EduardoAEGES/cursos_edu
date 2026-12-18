@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="version" content="2026-12-18-x">
+<meta name="version" content="2026-12-18-z">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -1632,6 +1632,55 @@ ev3:{"tipo":"quiz","titulo":"Evaluación final individual (preguntas 7 y 8)",
 /* ================= las diapositivas ================= */
 function ag(h,t,d){ return '<div class="agc"><b class="hr">'+h+'</b><div><b class="at">'+t+'</b><span>'+d+'</span></div></div>'; }
 function rol(t,d){ return '<div class="rolc"><b>'+t+'</b><span>'+d+'</span></div>'; }
+/* ---- gráficos de los ejemplos (SVG) ---- */
+var GA='#071767', GB='#FC0045', GC='#6F8CE8', GG='#8A93AD';
+function gTit(t){ return '<div style="font-weight:800;color:#071767;font-size:20px;margin:0 0 4px">'+t+'</div>'; }
+function gBarras(filas, max){
+  /* filas: [[titulo,[[valor,color,texto],...],total]] barras horizontales apiladas */
+  var W=1000, x0=290, ancho=640, h=54, g=18, H=filas.length*(h+g)+8, o='';
+  filas.forEach(function(f,i){
+    var y=i*(h+g)+4, x=x0;
+    o+='<text x="'+(x0-14)+'" y="'+(y+h/2+7)+'" text-anchor="end" font-size="21" font-weight="800" fill="#071767">'+f[0]+'</text>';
+    f[1].forEach(function(b){
+      var w=b[0]/max*ancho;
+      o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+b[1]+'" rx="4"/><text x="'+(x+w/2)+'" y="'+(y+h/2+7)+'" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">'+b[2]+'</text>';
+      x+=w;
+    });
+    o+='<text x="'+(x+10)+'" y="'+(y+h/2+7)+'" font-size="20" font-weight="800" fill="#FC0045">'+f[2]+'</text>';
+  });
+  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-height:230px" role="img">'+o+'</svg>';
+}
+function gLineas(titulo, series, xmax, ymax, ylab){
+  var W=480,H=250,l=58,r=18,t=34,b=44,pw=W-l-r,ph=H-t-b,o='';
+  for(var k=0;k<=4;k++){
+    var yy=t+ph-ph*k/4;
+    o+='<line x1="'+l+'" y1="'+yy+'" x2="'+(W-r)+'" y2="'+yy+'" stroke="#D5DAEA"/><text x="'+(l-6)+'" y="'+(yy+5)+'" text-anchor="end" font-size="15" fill="#55607F">'+ylab(ymax*k/4)+'</text>';
+  }
+  [0,100,200].forEach(function(u){ var xx=l+pw*u/xmax; o+='<text x="'+xx+'" y="'+(H-22)+'" text-anchor="middle" font-size="15" fill="#55607F">'+u+'</text>'; });
+  o+='<text x="'+(l+pw/2)+'" y="'+(H-3)+'" text-anchor="middle" font-size="15" fill="#55607F">unidades producidas</text>';
+  series.forEach(function(se){
+    var d=se.pts.map(function(q,i){ return (i?'L':'M')+(l+pw*q[0]/xmax).toFixed(1)+' '+(t+ph-ph*q[1]/ymax).toFixed(1); }).join(' ');
+    o+='<path d="'+d+'" fill="none" stroke="'+se.c+'" stroke-width="5" stroke-linecap="round"/>';
+    var e=se.pts[se.pts.length-1];
+    o+='<text x="'+(l+pw*e[0]/xmax-6)+'" y="'+(t+ph-ph*e[1]/ymax-(se.arriba?10:-24))+'" text-anchor="end" font-size="17" font-weight="800" fill="'+se.c+'">'+se.n+'</text>';
+  });
+  return '<div>'+gTit(titulo)+'<svg viewBox="0 0 '+W+' '+H+'" style="width:100%" role="img">'+o+'</svg></div>';
+}
+function gColumnas(cols, max){
+  /* cols: [[titulo,[[valor,color,texto],...],total]] columnas apiladas */
+  var W=1000,H=300,base=250,alto=210,cw=170,gap=120,x=110,o='';
+  o+='<line x1="60" y1="'+base+'" x2="'+(W-40)+'" y2="'+base+'" stroke="#8A93AD" stroke-width="2"/>';
+  cols.forEach(function(c){
+    var y=base;
+    c[1].forEach(function(b){
+      var h=b[0]/max*alto; y-=h;
+      o+='<rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+h+'" fill="'+b[1]+'" rx="4"/><text x="'+(x+cw/2)+'" y="'+(y+h/2+6)+'" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">'+b[2]+'</text>';
+    });
+    o+='<text x="'+(x+cw/2)+'" y="'+(y-8)+'" text-anchor="middle" font-size="21" font-weight="800" fill="#FC0045">'+c[2]+'</text><text x="'+(x+cw/2)+'" y="'+(base+28)+'" text-anchor="middle" font-size="19" font-weight="800" fill="#071767">'+c[0]+'</text>';
+    x+=cw+gap;
+  });
+  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-height:270px" role="img">'+o+'</svg>';
+}
 function fm(t,s,c){ return '<div class="fmc"><div class="fh">'+t+'</div><div class="fb">'+s+'</div><div class="fp">'+c+'</div></div>'; }
 function ent(t,l){ return '<div class="entc"><div class="eh">'+t+'</div><ul>'+l.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul></div>'; }
 function barra(n,v,c){ return '<div class="bar"><span class="bn">'+n+'</span><span class="bv"><i style="width:'+(v*2.6)+'%"></i></span><b>'+c+'</b></div>'; }
@@ -1678,17 +1727,14 @@ var D=[
 
 { et:"Teoría", t:"Costo primo y costo de conversión", pdf:'<div class="resuelto"><h5>Costo primo y conversión</h5><div class="tabenv"><table class="t chica"><tbody><tr><td><b>Costo primo</b></td><td>MPD + MOD</td></tr><tr><td><b>Costo de conversión</b></td><td>MOD + CIF</td></tr><tr><td><b>Costo de fabricación</b></td><td>MPD + MOD + CIF</td></tr></tbody></table></div><p>CIF = MPI + MOI + OCIF.</p></div>',
   h:'<div class="fms">'+fm('Costo primo','MPD + MOD','Los elementos directos de la producción')+fm('Costo de conversión','MOD + CIF','Lo que cuesta transformar la materia prima')+fm('Costo de fabricación','MPD + MOD + CIF','Es el costo de producción')+'</div>'+
-    '<div class="tabenv"><table class="t cas"><thead><tr><th>Ejemplo (S/)</th><th>Cálculo</th><th>Resultado</th></tr></thead><tbody>'+
-    '<tr><td>MPD 10,000.00, MOD 6,000.00, CIF 4,000.00</td><td class="num">10,000.00 + 6,000.00</td><td class="num">Costo primo: S/ 16,000.00</td></tr>'+
-    '<tr><td>Costo de conversión</td><td class="num">6,000.00 + 4,000.00</td><td class="num">S/ 10,000.00</td></tr>'+
-    '<tr><td>Costo de fabricación</td><td class="num">10,000.00 + 6,000.00 + 4,000.00</td><td class="num">S/ 20,000.00</td></tr></tbody></table></div>'+
+    gTit('Ejemplo: MPD 10,000.00, MOD 6,000.00 y CIF 4,000.00 (S/)')+gBarras([['Costo primo',[[10000,GA,'MPD 10,000.00'],[6000,GB,'MOD 6,000.00']],'16,000.00'],['Costo de conversión',[[6000,GB,'MOD 6,000.00'],[4000,GC,'CIF 4,000.00']],'10,000.00'],['Costo de fabricación',[[10000,GA,'MPD 10,000.00'],[6000,GB,'MOD 6,000.00'],[4000,GC,'CIF 4,000.00']],'20,000.00']],20500)+
     '<div class="clave">CIF = MPI + MOI + OCIF. Los gastos (GA, GV y gasto financiero) <b>no forman parte</b> del costo de fabricación.</div>' },
 
 { et:"Teoría", t:"Costos fijos y costos variables", pdf:'<div class="resuelto"><h5>Fijos y variables</h5><div class="tabenv"><table class="t chica"><tbody><tr><td><b>Costo fijo</b></td><td>No cambia con el volumen de producción (alquiler, sueldo del supervisor)</td></tr><tr><td><b>Costo variable</b></td><td>Cambia en proporción al volumen (materia prima, jornal por pieza)</td></tr></tbody></table></div></div>',
   h:'<div class="dfs"><div class="dfc"><b>Costo fijo</b><p>Costo total que no cambia mientras el volumen de producción se mantenga dentro de un rango relevante. Ejemplos: alquiler de la fábrica, sueldo del supervisor, depreciación en línea recta.</p><small>(Horngren, Datar y Rajan, <i>Contabilidad de costos: un enfoque gerencial</i>)</small></div><div class="dfc"><b>Costo variable</b><p>Costo total que cambia en proporción al volumen de producción. Ejemplos: tela, suela, jornal por pieza, energía de las máquinas.</p><small>(Horngren, Datar y Rajan, <i>Contabilidad de costos: un enfoque gerencial</i>)</small></div></div>'+
-    '<div class="tabenv"><table class="t cas"><thead><tr><th>Si la producción sube de 100 a 200 unidades</th><th>Costo total</th><th>Costo por unidad</th></tr></thead><tbody>'+
-    '<tr><td>Costo fijo (alquiler S/ 2,000.00)</td><td class="num">No cambia: S/ 2,000.00</td><td class="num">Baja: de S/ 20.00 a S/ 10.00</td></tr>'+
-    '<tr><td>Costo variable (S/ 8.00 por unidad)</td><td class="num">Sube: de S/ 800.00 a S/ 1,600.00</td><td class="num">No cambia: S/ 8.00</td></tr></tbody></table></div>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 10px">'+
+      gLineas('Costo total (S/)',[{n:'Fijo',c:GA,pts:[[0,2000],[200,2000]],arriba:1},{n:'Variable',c:GB,pts:[[0,0],[200,1600]],arriba:1}],200,2000,function(v){ return Math.round(v).toLocaleString('es-PE'); })+
+      gLineas('Costo por unidad (S/)',[{n:'Fijo',c:GA,pts:[[50,40],[75,26.67],[100,20],[150,13.33],[200,10]],arriba:1},{n:'Variable',c:GB,pts:[[0,8],[200,8]],arriba:0}],200,40,function(v){ return v.toFixed(2); })+'</div>'+
     '<div class="clave">Un costo puede ser directo o indirecto <b>y</b> fijo o variable: son dos formas distintas de clasificarlo.</div>' },
 
 { et:"Reto", t:"Reto (1 de 2): clasifica en MPD, MOD, MPI, MOI y OCIF", claves:["r1"],
@@ -1714,10 +1760,8 @@ var D=[
 { et:"Valor de venta", t:"Cómo calcular el valor de venta: dos tipos de margen", pdf:'<div class="resuelto"><h5>Dos tipos de margen</h5><div class="tabenv"><table class="t chica"><tbody><tr><td><b>Sobre el costo</b></td><td>Costo × (1 + m)</td></tr><tr><td><b>Sobre la venta</b></td><td>Costo ÷ (1 − m)</td></tr></tbody></table></div><p>Ejemplo: costo S/ 500.00 y margen 30 %. Sobre el costo: S/ 650.00. Sobre la venta: S/ 714.29.</p></div>',
   h:'<p class="sub" style="margin:0 0 8px">Al costo se le suma la utilidad. Esa utilidad (el margen <b>m</b>) se puede calcular de dos formas.</p>'+
     '<div class="fms">'+fm('Margen sobre el costo','Valor de venta = Costo × (1 + m)','La utilidad es un % del costo')+fm('Margen sobre la venta','Valor de venta = Costo ÷ (1 − m)','La utilidad es un % del valor de venta')+'</div>'+
-    '<div class="tabenv"><table class="t cas"><thead><tr><th>Ejemplo: costo S/ 500.00 y m = 30 %</th><th>Cálculo</th><th>Valor de venta</th><th>Utilidad</th></tr></thead><tbody>'+
-    '<tr><td>Margen sobre el costo</td><td class="num">500.00 × 1.30</td><td class="num">S/ 650.00</td><td class="num">S/ 150.00 (23.08 % de la venta)</td></tr>'+
-    '<tr><td>Margen sobre la venta</td><td class="num">500.00 ÷ 0.70</td><td class="num">S/ 714.29</td><td class="num">S/ 214.29 (30.00 % de la venta)</td></tr></tbody></table></div>'+
-    '<div class="clave">Con el mismo 30 %, el margen sobre la venta da un precio mayor. En el Perú los decimales se escriben con <b>punto</b> y con <b>2 decimales</b>: S/ 714.29.</div>' },
+    gTit('Ejemplo: costo de S/ 500.00 con m = 30 %')+gColumnas([['Costo',[[500,GA,'Costo 500.00']],'S/ 500.00'],['Sobre el costo',[[500,GA,'Costo 500.00'],[150,GB,'Utilidad 150.00']],'S/ 650.00'],['Sobre la venta',[[500,GA,'Costo 500.00'],[214.29,GB,'Utilidad 214.29']],'S/ 714.29']],760)+
+    '<div class="clave">Con el mismo 30 %, el margen sobre la venta da un precio mayor (la utilidad de S/ 150.00 es el 23.08 % de la venta). En el Perú los decimales se escriben con <b>punto</b> y con <b>2 decimales</b>: S/ 714.29.</div>' },
 
 { et:"Valor de venta", t:"Práctica de márgenes", claves:["mg"], lado:1,
   pdf:'<div class="resuelto"><h5>Práctica resuelta</h5><ol class="pasos"><li>Sobre el costo: 800.00 × 1.20 = <b>S/ 960.00</b></li><li>Sobre la venta: 800.00 ÷ 0.80 = <b>S/ 1,000.00</b></li><li>Utilidad: <b>S/ 200.00</b></li></ol></div>',
@@ -3521,7 +3565,7 @@ kp.addEventListener('pointerdown',function(e){ e.preventDefault(); });
 kp.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) pon(b.getAttribute('data-k')); });
 })();
 </script>
-<script>window.CERTUS_SIN_PIE=true;</script>
-<script src="pl-certus.js?v=20261218d"></script>
+<script>window.CERTUS_SIN_PIE=true; window.CERTUS_SIN_RELLENO=true;</script>
+<script src="pl-certus.js?v=20261218e"></script>
 </body>
 </html>
