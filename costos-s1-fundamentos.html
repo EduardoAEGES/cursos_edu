@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="version" content="2026-12-18-m">
+<meta name="version" content="2026-12-18-n">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -1455,6 +1455,7 @@ function ruta6(){
 }
 
 /* ================= las actividades ================= */
+var RC=['MPD','MOD','MPI','MOI','OCIF','Gasto'];
 var CG=['Costo','Gasto'];
 var CHIP=['Materia prima','Mano de obra','CIF'];
 var SIG=['MPD','MOD','CIF','GA','GV','G. financiero'];
@@ -1473,18 +1474,29 @@ q1:{"tipo":"quiz","titulo":"Costo o gasto: ¿dónde se consume?",
    "pq":"La máquina produce: su desgaste es costo."}
  ]},
 
-r1:{"tipo":"tabla","titulo":"Reto: ¿costo o gasto? Marca y sustenta tu respuesta",
- "cols":["Actividad","Costo o gasto"],"tipos":["t","t"],
+r1:{"tipo":"tabla","titulo":"Reto (1 de 2): Confecciones Andinas, fábrica de polos",
+ "cols":["Rubro","Importe","Clasificación"],"tipos":["t","t","t"],
  "filas":[
-  [{"t":"1. Se adquiere materia prima"},{"ops":CG,"ok":0}],
-  [{"t":"2. Pago de planilla del personal administrativo"},{"ops":CG,"ok":1}],
-  [{"t":"3. Pago de servicios básicos (de oficina)"},{"ops":CG,"ok":1}],
-  [{"t":"4. Pago de transporte de materia prima"},{"ops":CG,"ok":0}],
-  [{"t":"5. Compra de materiales auxiliares"},{"ops":CG,"ok":0}],
-  [{"t":"6. Pago de planilla del personal de producción"},{"ops":CG,"ok":0}],
-  [{"t":"7. Pago de los sueldos del jefe de producción"},{"ops":CG,"ok":0}],
-  [{"t":"8. Compra de envases y embalajes"},{"ops":CG,"ok":0}]],
- "fin":'<p class="pq">Si el recurso se consume en <b>producir</b> (materia prima, su transporte, auxiliares, personal y jefe de producción, envases): <b>costo</b>. Si apoya la <b>administración o las ventas</b>: <b>gasto</b>.</p>'},
+  [{"t":"Tela de algodón"},{"t":"S/ 410,000"},{"ops":RC,"ok":0}],
+  [{"t":"Hilos y botones"},{"t":"S/ 6,200"},{"ops":RC,"ok":2}],
+  [{"t":"Etiquetas y bolsas de empaque"},{"t":"S/ 4,800"},{"ops":RC,"ok":2}],
+  [{"t":"Cortadores de tela"},{"t":"S/ 290,000"},{"ops":RC,"ok":1}],
+  [{"t":"Costureras"},{"t":"S/ 380,000"},{"ops":RC,"ok":1}],
+  [{"t":"Supervisor de planta"},{"t":"S/ 85,000"},{"ops":RC,"ok":3}],
+  [{"t":"Seguridad de la fábrica"},{"t":"S/ 48,000"},{"ops":RC,"ok":4}]],
+ "fin":'<p class="pq">Materia prima y mano de obra que se identifican en el producto: <b>MPD</b> y <b>MOD</b>. Hilos, botones y etiquetas: <b>MPI</b>. El supervisor es <b>MOI</b>. Lo demás de la fábrica (seguridad, alquiler, energía, depreciación) es <b>OCIF</b>.</p>'},
+
+r2:{"tipo":"tabla","titulo":"Reto (2 de 2): Confecciones Andinas, fábrica de polos",
+ "cols":["Rubro","Importe","Clasificación"],"tipos":["t","t","t"],
+ "filas":[
+  [{"t":"Alquiler de la fábrica"},{"t":"S/ 66,000"},{"ops":RC,"ok":4}],
+  [{"t":"Energía de las máquinas de coser"},{"t":"S/ 31,000"},{"ops":RC,"ok":4}],
+  [{"t":"Depreciación de máquinas de coser"},{"t":"S/ 19,000"},{"ops":RC,"ok":4}],
+  [{"t":"Alquiler de la oficina"},{"t":"S/ 24,000"},{"ops":RC,"ok":5}],
+  [{"t":"Sueldo del personal de oficina"},{"t":"S/ 88,000"},{"ops":RC,"ok":5}],
+  [{"t":"Depreciación de equipos de oficina"},{"t":"S/ 8,500"},{"ops":RC,"ok":5}],
+  [{"t":"Comisión de los vendedores"},{"t":"S/ 15,000"},{"ops":RC,"ok":5}]],
+ "fin":'<p class="pq">Alquiler, energía y depreciación de la fábrica son <b>OCIF</b>. Lo de la oficina y las ventas es <b>gasto</b>, no costo de producción.</p>'},
 
 el:{"tipo":"par","titulo":"Une cada ejemplo con su elemento",
  "fichas":[
@@ -1635,9 +1647,13 @@ var D=[
     '<div class="cg"><h4>GASTO</h4><p>Consumo de recursos para actividades operativas que apoyan la producción: <b>administración, ventas y financiamiento</b>.</p><ul><li>Sueldo administrativo</li><li>Alquiler de la oficina</li><li>Depreciación de equipos de cómputo</li><li>Publicidad y comisiones de venta</li></ul></div></div>'+
     '<div class="clave">Los dos se restan de las ventas del período: cambia el <b>lugar donde se consume</b> el recurso.</div>' },
 
-{ et:"Reto", t:"Reto: ¿costo o gasto?", claves:["r1"],
-  pdf:'<div class="resuelto"><h5>Reto resuelto</h5><div class="tabenv"><table class="t chica"><tbody><tr><td>1. Materia prima</td><td>Costo</td></tr><tr><td>2. Planilla administrativa</td><td>Gasto</td></tr><tr><td>3. Servicios básicos (oficina)</td><td>Gasto</td></tr><tr><td>4. Transporte de materia prima</td><td>Costo</td></tr><tr><td>5. Materiales auxiliares</td><td>Costo</td></tr><tr><td>6. Planilla de producción</td><td>Costo</td></tr><tr><td>7. Sueldos del jefe de producción</td><td>Costo</td></tr><tr><td>8. Envases y embalajes</td><td>Costo</td></tr></tbody></table></div></div>',
-  h:'<p class="sub" style="margin:0 0 6px">Marca la columna y <b>sustenta tu respuesta</b>.</p>' },
+{ et:"Reto", t:"Reto (1 de 2): clasifica los rubros de una fábrica de polos", claves:["r1"],
+  pdf:'<div class="resuelto"><h5>Reto resuelto</h5><div class="tabenv"><table class="t chica"><tbody><tr><td>Tela de algodón</td><td>S/ 410,000</td><td>MPD</td></tr><tr><td>Hilos y botones</td><td>S/ 6,200</td><td>MPI</td></tr><tr><td>Etiquetas y bolsas de empaque</td><td>S/ 4,800</td><td>MPI</td></tr><tr><td>Cortadores de tela</td><td>S/ 290,000</td><td>MOD</td></tr><tr><td>Costureras</td><td>S/ 380,000</td><td>MOD</td></tr><tr><td>Supervisor de planta</td><td>S/ 85,000</td><td>MOI</td></tr><tr><td>Seguridad de la fábrica</td><td>S/ 48,000</td><td>OCIF</td></tr></tbody></table></div></div>',
+  h:'<p class="sub" style="margin:0 0 6px">Confecciones Andinas fabrica polos de algodón. Clasifica cada rubro en su columna del cuadro de costos: <b>MPD, MOD, MPI, MOI, OCIF</b> o <b>gasto</b>.</p>' },
+
+{ et:"Reto", t:"Reto (2 de 2): clasifica los rubros de una fábrica de polos", claves:["r2"],
+  pdf:'<div class="resuelto"><h5>Reto resuelto</h5><div class="tabenv"><table class="t chica"><tbody><tr><td>Alquiler de la fábrica</td><td>S/ 66,000</td><td>OCIF</td></tr><tr><td>Energía de las máquinas de coser</td><td>S/ 31,000</td><td>OCIF</td></tr><tr><td>Depreciación de máquinas de coser</td><td>S/ 19,000</td><td>OCIF</td></tr><tr><td>Alquiler de la oficina</td><td>S/ 24,000</td><td>Gasto</td></tr><tr><td>Sueldo del personal de oficina</td><td>S/ 88,000</td><td>Gasto</td></tr><tr><td>Depreciación de equipos de oficina</td><td>S/ 8,500</td><td>Gasto</td></tr><tr><td>Comisión de los vendedores</td><td>S/ 15,000</td><td>Gasto</td></tr></tbody></table></div></div>',
+  h:'<p class="sub" style="margin:0 0 6px">Confecciones Andinas fabrica polos de algodón. Clasifica cada rubro en su columna del cuadro de costos: <b>MPD, MOD, MPI, MOI, OCIF</b> o <b>gasto</b>.</p>' },
 
 { et:"Elementos", t:"Elementos del costo de producción", claves:["el"], lado:1,
   pdf:'<div class="resuelto"><h5>Elementos del costo</h5><div class="tabenv"><table class="t chica"><tbody><tr><td><b>MPD</b></td><td>Madera, tela, harina</td></tr><tr><td><b>MOD</b></td><td>Carpintero, costurero, panadero</td></tr><tr><td><b>MPI</b></td><td>Pegamento, hilos</td></tr><tr><td><b>MOI</b></td><td>Supervisor, vigilante</td></tr><tr><td><b>OCIF</b></td><td>Alquiler, energía, depreciación</td></tr></tbody></table></div><p><b>CIF = MPI + MOI + OCIF</b></p></div>',
@@ -1740,7 +1756,7 @@ var D=[
 /* ================= estado ================= */
 var LS='cyp_s1_fund_v1';
 /* en el mismo orden en que aparecen las diapositivas */
-var CLAVES=['q1','r1','el','p0','p1','p2','s1','f1','s2','a1','ev','ev2','ev3'];
+var CLAVES=['q1','r1','r2','el','p0','p1','p2','s1','f1','s2','a1','ev','ev2','ev3'];
 function vacio(){ var g={ visto:{}, mal:{}, hoja:{} };
                   CLAVES.forEach(function(k){ g[k]={}; }); return g; }
 var G=vacio();
