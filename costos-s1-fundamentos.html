@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="version" content="2026-12-18-k">
+<meta name="version" content="2026-12-18-l">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -1036,6 +1036,11 @@
   @media (max-width:640px){
     .ai > p.aviso, .ai > .o-acciones{ display:none; }
   }
+
+  .dfs{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:0 0 10px; }
+  .dfc{ background:#fff; border:2px solid var(--linea); border-left:6px solid #071767; border-radius:12px; padding:10px 14px; }
+  .dfc b{ display:block; font-size:20px; color:#071767; } .dfc p{ margin:4px 0 6px !important; font-size:18px; line-height:1.4; } .dfc small{ font-size:16px; color:#55607F; }
+  @media (max-width:640px){ .dfs{ grid-template-columns:1fr; } }
 </style>
 <link rel="stylesheet" href="pl-certus.css?v=20261025">
 </head>
@@ -1613,27 +1618,16 @@ var D=[
 
 { et:"Agenda", t:"Agenda de hoy", pdf:'',
   h:'<div class="agg">'+
-    ag('1','Sílabo','Conocemos la unidad y cómo se evalúa')+
-    ag('2','Costo vs gasto','Teoría breve y reto en equipos')+
-    ag('3','Elementos del costo','MPD, MOD y CIF con dos prácticas cortas')+
-    ag('4','Caso en Excel','Paso 1: cuadro de costos y gastos. Paso 2: fórmulas y valor de venta')+
-    ag('5','La AA1','Qué se entrega y cómo se evalúa')+
-    ag('6','Evaluación final','8 preguntas individuales e indicaciones de la próxima semana')+
+    ag('1','Costo vs gasto','Teoría breve y reto en equipos')+
+    ag('2','Elementos del costo','MPD, MOD y CIF con dos prácticas cortas')+
+    ag('3','Caso en Excel','Paso 1: cuadro de costos y gastos. Paso 2: fórmulas y valor de venta')+
+    ag('4','La AA1','Qué se entrega y cómo se evalúa')+
+    ag('5','Evaluación final','8 preguntas individuales e indicaciones de la próxima semana')+
     '</div>' },
 
 { et:"Logro", t:"Logro de la sesión", pdf:'',
   h:'<div class="logrob">Al finalizar la sesión, el estudiante <b>reconoce los aspectos básicos de la contabilidad de costos</b> y los diferentes tipos de costos, a través del análisis de casos.</div>'+
     '<div class="tres"><div><b>1</b><span>Clasificas costos y gastos</span></div><div><b>2</b><span>Identificas MPD, MOD y CIF</span></div><div><b>3</b><span>Calculas costo primo, de conversión y de fabricación</span></div></div>' },
-
-{ et:"La unidad", t:"La unidad didáctica en una mirada", pdf:'',
-  h:'<div class="datos"><div><b>64 h</b><span>de la unidad</span></div><div><b>3</b><span>créditos</span></div><div><b>4</b><span>actividades de aprendizaje</span></div></div>'+
-    '<div class="props"><div><b class="cp">AA1</b> Costos y gastos según el tipo de empresa</div><div><b class="cp">AA2</b> Elementos del costo de existencias y suministros</div><div><b class="cp">AA3</b> Sistemas de costeo</div><div><b class="cp">AA4</b> Libro diario y auxiliares con el PCGE</div></div>'+
-    '<div class="clave">Metodología: <b>estudio de casos</b>. El detalle de la AA1 se explica al final de la sesión.</div>' },
-
-{ et:"Calificación", t:"Cómo se califica la unidad", pdf:'',
-  h:'<div class="bars">'+barra('E1 Informe caso 1',15,'15 %')+barra('E2 Video e informe caso 2',20,'20 %')+barra('E3 Exposición caso 3',30,'30 %')+barra('E4 Exposición y libros caso 4',35,'35 %')+'</div>'+
-    '<div class="props"><div><b class="cp">Nota mínima</b> 13 (escala vigesimal)</div><div><b class="cp">Asistencia</b> obligatoria; máximo 30 % de inasistencias</div><div><b class="cp">E4</b> PF4 × 0.70 + Participación × 0.30</div></div>'+
-    '<div class="form" style="font-size:clamp(18px,2.2vw,23px)">Calificación final = E1×0.15 + E2×0.20 + E3×0.30 + E4×0.35</div>' },
 
 { et:"Costo vs gasto", t:"Costo vs gasto: ¿dónde se consume?", claves:["q1"], lado:1,
   pdf:'<div class="resuelto"><h5>Respuestas</h5><div class="tabenv"><table class="t chica"><thead><tr><th>Costo</th><th>Gasto</th></tr></thead><tbody><tr><td>Tela e hilos; depreciación de la maquinaria de producción</td><td>Publicidad y distribución; alquiler de la oficina</td></tr></tbody></table></div></div>',
@@ -1685,6 +1679,10 @@ var D=[
   h:'<div class="fms">'+fm('Costo primo','MPD + MOD','Los elementos directos de la producción')+fm('Costo de conversión','MOD + CIF','Lo que cuesta transformar la materia prima')+fm('Costo de fabricación','MPD + MOD + CIF','Es el costo de producción')+'</div>'+
     '<div class="form" style="font-size:clamp(19px,2.3vw,25px)">CIF = MPI + MOI + OCIF</div>'+
     '<div class="clave">Los gastos (GA, GV y gasto financiero) <b>no forman parte</b> del costo de fabricación.</div>' },
+
+{ et:"Definiciones", t:"Definiciones con su fuente", pdf:'',
+  h:'<div class="dfs"><div class="dfc"><b>Costo primo</b><p>Suma de los costos directos de la producción: materiales directos y mano de obra directa.</p><small>(Horngren, Datar y Rajan, <i>Contabilidad de costos: un enfoque gerencial</i>)</small></div><div class="dfc"><b>Costo de conversión</b><p>Costo de transformar los materiales directos en producto terminado: mano de obra directa más costos indirectos de fabricación.</p><small>(Horngren, Datar y Rajan, <i>Contabilidad de costos: un enfoque gerencial</i>)</small></div><div class="dfc"><b>Costos indirectos de fabricación (CIF)</b><p>Costos de producción que no se pueden rastrear directamente al producto: materiales indirectos, mano de obra indirecta y otros costos de la planta.</p><small>(Horngren, Datar y Rajan, <i>Contabilidad de costos: un enfoque gerencial</i>)</small></div><div class="dfc"><b>Costo de fabricación</b><p>Total de materiales directos, mano de obra directa y CIF consumidos en la producción del período.</p><small>(Horngren, Datar y Rajan, <i>Contabilidad de costos: un enfoque gerencial</i>)</small></div></div>'+
+    '<div class="clave"><b>Referencia:</b> Horngren, C. T., Datar, S. M. y Rajan, M. V. <i>Contabilidad de costos: un enfoque gerencial</i>. Pearson Educación. Definiciones adaptadas; para tu informe, cita textual del libro con página.</div>' },
 
 { et:"Paso 2", t:"Paso 2: del costo al valor de venta", claves:["s2"], lado:1,
   pdf:'<div class="resuelto"><h5>Paso 2 resuelto</h5><ol class="pasos"><li>Costo de fabricación: <b>S/ 727,000</b></li><li>Costos totales: <b>S/ 830,000</b></li><li>Utilidad (40 %): <b>S/ 290,800</b></li><li>Valor de venta: <b>S/ 1,120,800</b></li></ol></div>',
@@ -3481,6 +3479,6 @@ kp.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b)
 })();
 </script>
 <script>window.CERTUS_SIN_PIE=true;</script>
-<script src="pl-certus.js?v=20261218b"></script>
+<script src="pl-certus.js?v=20261218c"></script>
 </body>
 </html>

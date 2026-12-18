@@ -194,7 +194,11 @@ function rellena(){
       var rt=teo.getBoundingClientRect(), ra=act.getBoundingClientRect();
       var lado = Math.abs(rt.top-ra.top)<40;            /* están lado a lado, no apiladas */
       var hueco=(ra.bottom-rt.bottom)/z - 18;
-      if(lado && hueco>=110) teo.appendChild(tarjeta(n, Math.min(hueco, 420), teo.getBoundingClientRect().width/z<620));
+      if(lado && hueco>=110){
+        var tj1=tarjeta(n, Math.min(hueco, 420), teo.getBoundingClientRect().width/z<620);
+        tj1.style.maxHeight=Math.round(hueco)+'px'; tj1.style.overflow='hidden';
+        teo.appendChild(tj1);
+      }
     }
 
     /* 2. espacio libre al final de la lámina */
