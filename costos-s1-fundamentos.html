@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="version" content="2026-12-19-c">
+<meta name="version" content="2026-12-19-d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -1587,20 +1587,20 @@ mg:{"tipo":"cal","titulo":"Práctica de márgenes (S/)",
   {"q":"Utilidad en soles con el margen sobre la venta","f":"Valor de venta − costo","d":"1,000.00 − 800.00","e":200,"tol":0.01,"u":"soles","pq":"S/ 200.00 de utilidad."}
  ]},
 
-er:{"tipo":"cal","titulo":"Estado de Resultados de Calzados Paso Firme (S/)",
+er:{"tipo":"cal","titulo":"Estado de Resultados de Comercial Horizonte SAC (S/)",
  "intro":"Escribe solo el número, con punto decimal y 2 decimales.",
  "lista":[
-  {"q":"Utilidad bruta","f":"Ventas − costo de ventas","d":"1,120,800.00 − 727,000.00","e":393800,"tol":0.01,"u":"soles","pq":"S/ 393,800.00."},
-  {"q":"Utilidad operativa","f":"Utilidad bruta − GA − GV","d":"393,800.00 − 50,000.00 − 45,000.00","e":298800,"tol":0.01,"u":"soles","pq":"S/ 298,800.00."},
-  {"q":"Utilidad antes de impuesto","f":"Operativa + ingresos fin. − gastos fin. + otros ingresos − otros egresos","d":"298,800.00 + 3,000.00 − 8,000.00 + 5,000.00 − 4,000.00","e":294800,"tol":0.01,"u":"soles","pq":"S/ 294,800.00."}
+  {"q":"Utilidad bruta","f":"Ventas − costo de ventas","d":"850,000.00 − 510,000.00","e":340000,"tol":0.01,"u":"soles","pq":"S/ 340,000.00."},
+  {"q":"Utilidad operativa","f":"Utilidad bruta − GA − GV","d":"340,000.00 − 95,000.00 − 70,000.00","e":175000,"tol":0.01,"u":"soles","pq":"S/ 175,000.00."},
+  {"q":"Utilidad antes de impuesto","f":"Operativa + ingresos fin. − gastos fin. + otros ingresos − otros egresos","d":"175,000.00 + 4,000.00 − 12,000.00 + 6,000.00 − 3,000.00","e":170000,"tol":0.01,"u":"soles","pq":"S/ 170,000.00."}
  ]},
 
-er2:{"tipo":"cal","titulo":"Estado de Resultados: impuesto, utilidad neta y rentabilidad (S/)",
- "intro":"Usa tu utilidad antes de impuesto de S/ 294,800.00. Escribe solo el número, con punto decimal y 2 decimales.",
+er2:{"tipo":"cal","titulo":"Impuesto, utilidad neta y rentabilidad (S/)",
+ "intro":"Usa tu utilidad antes de impuesto de S/ 170,000.00. Escribe solo el número, con punto decimal y 2 decimales.",
  "lista":[
-  {"q":"Impuesto a la renta (MYPE tributario, UIT S/ 5,500.00)","f":"15 UIT × 10 % + exceso × 29.5 %","d":"82,500.00 × 10 % + (294,800.00 − 82,500.00) × 29.5 %","e":70878.5,"tol":0.01,"u":"soles","pq":"8,250.00 + 62,628.50 = S/ 70,878.50."},
-  {"q":"Utilidad neta","f":"Antes de impuesto − impuesto","d":"294,800.00 − 70,878.50","e":223921.5,"tol":0.01,"u":"soles","pq":"S/ 223,921.50."},
-  {"q":"Rentabilidad neta (%, 2 decimales)","f":"Utilidad neta ÷ ventas × 100","d":"223,921.50 ÷ 1,120,800.00 × 100","e":19.98,"tol":0.01,"u":"%","pq":"19.98 %. Por cada S/ 100.00 vendidos quedan S/ 19.98 netos."}
+  {"q":"Impuesto a la renta (MYPE tributario, UIT S/ 5,500.00)","f":"15 UIT × 10 % + exceso × 29.5 %","d":"82,500.00 × 10 % + (170,000.00 − 82,500.00) × 29.5 %","e":34062.5,"tol":0.01,"u":"soles","pq":"8,250.00 + 25,812.50 = S/ 34,062.50."},
+  {"q":"Utilidad neta","f":"Antes de impuesto − impuesto","d":"170,000.00 − 34,062.50","e":135937.5,"tol":0.01,"u":"soles","pq":"S/ 135,937.50."},
+  {"q":"Rentabilidad neta (%, 2 decimales)","f":"Utilidad neta ÷ ventas × 100","d":"135,937.50 ÷ 850,000.00 × 100","e":15.99,"tol":0.01,"u":"%","pq":"15.99 %. Por cada S/ 100.00 vendidos quedan S/ 15.99 netos."}
  ]},
 
 s2:{"tipo":"cal","titulo":"Paso 2: Del costo al valor de venta (Calzados Paso Firme, S/)",
@@ -1826,27 +1826,26 @@ var D=[
     gTit('Ejemplo: utilidad antes de impuesto de S/ 120,000.00')+gBarras([['Impuesto',[[82500,GA,'10 %: 8,250.00'],[37500,GB,'29.5 %: 11,062.50']],'S/ 19,312.50']],150000)+
     '<div class="clave"><b>Cálculo:</b> 82,500.00 × 10 % = 8,250.00 y (120,000.00 − 82,500.00) × 29.5 % = 11,062.50. Impuesto total: S/ 19,312.50.</div>' },
 
-{ et:"Práctica Excel", t:"Práctica en Excel: Estado de Resultados de Calzados Paso Firme", pdf:'',
-  h:'<p class="sub" style="margin:0 0 8px">En la hoja <b>Estado de Resultados</b> del mismo Excel, elabora el estado, calcula el análisis vertical e indica la rentabilidad bruta, operativa y neta.</p>'+
-    '<div class="tabenv"><table class="t cas"><thead><tr><th>Partida</th><th>De dónde sale</th><th>Importe (S/)</th></tr></thead><tbody>'+
-    '<tr><td>Ventas</td><td>Valor de venta del caso</td><td class="num">1,120,800.00</td></tr>'+
-    '<tr><td>Costo de ventas</td><td>Costo de fabricación</td><td class="num">727,000.00</td></tr>'+
-    '<tr><td>Gastos administrativos y de ventas</td><td>Tu cuadro del caso</td><td class="num">50,000.00 y 45,000.00</td></tr>'+
-    '<tr><td>Ingresos y gastos financieros</td><td>Dato adicional y tu cuadro</td><td class="num">3,000.00 y 8,000.00</td></tr>'+
-    '<tr><td>Otros ingresos y otros egresos</td><td>Dato adicional</td><td class="num">5,000.00 y 4,000.00</td></tr></tbody></table></div>'+
+{ et:"Caso 2", t:"Caso 2: Estado de Resultados de Comercial Horizonte SAC", pdf:'',
+  h:'<p class="sub" style="margin:0 0 8px">Comercial Horizonte SAC vende útiles de oficina. Elabora su <b>Estado de Resultados</b> en Excel, calcula el análisis vertical e indica la rentabilidad bruta, operativa y neta.</p>'+
+    '<div class="tabenv"><table class="t cas"><thead><tr><th>Partida</th><th>Importe (S/)</th><th>Partida</th><th>Importe (S/)</th></tr></thead><tbody>'+
+    '<tr><td>Ventas</td><td class="num">850,000.00</td><td>Ingresos financieros</td><td class="num">4,000.00</td></tr>'+
+    '<tr><td>Costo de ventas</td><td class="num">510,000.00</td><td>Gastos financieros</td><td class="num">12,000.00</td></tr>'+
+    '<tr><td>Gastos administrativos</td><td class="num">95,000.00</td><td>Otros ingresos</td><td class="num">6,000.00</td></tr>'+
+    '<tr><td>Gastos de ventas</td><td class="num">70,000.00</td><td>Otros egresos</td><td class="num">3,000.00</td></tr></tbody></table></div>'+
     '<div class="xlb"><a class="o-btn o-btn-primary" href="https://docs.google.com/spreadsheets/d/14o2VUAbwblnODbwj0LXTaBpkm4Y3qp3wHm7qyASThjU/edit?usp=sharing" target="_blank" rel="noopener">&#128196; Abrir el Excel del caso</a>'+
-    '<a class="o-btn o-btn-secondary" href="costos-s1-caso-calzados-paso-firme.xlsx" download>&#11015; Descargar el Excel</a></div>'+
-    '<div class="clave">Usa fórmulas, escribe los importes con punto decimal y 2 decimales, y comenta tus resultados.</div>' },
+    '<a class="o-btn o-btn-secondary" href="costos-s1-estado-resultados.xlsx" download>&#11015; Descargar el Excel</a></div>'+
+    '<div class="clave">Usa fórmulas, escribe los importes con punto decimal y 2 decimales, y comenta tus resultados. UIT: S/ 5,500.00.</div>' },
 
 { et:"Práctica Excel", t:"Revisa tu Estado de Resultados (1 de 2)", claves:["er"], lado:1,
-  pdf:'<div class="resuelto"><h5>Estado de Resultados resuelto</h5><div class="tabenv"><table class="t chica"><tbody><tr><td>Ventas</td><td>1,120,800.00</td><td>100.00 %</td></tr><tr><td>Costo de ventas</td><td>727,000.00</td><td>64.86 %</td></tr><tr><td><b>Utilidad bruta</b></td><td>393,800.00</td><td>35.14 %</td></tr><tr><td>Gastos administrativos</td><td>50,000.00</td><td>4.46 %</td></tr><tr><td>Gastos de ventas</td><td>45,000.00</td><td>4.01 %</td></tr><tr><td><b>Utilidad operativa</b></td><td>298,800.00</td><td>26.66 %</td></tr><tr><td><b>Utilidad antes de impuesto</b></td><td>294,800.00</td><td>26.30 %</td></tr><tr><td>Impuesto a la renta</td><td>70,878.50</td><td>6.32 %</td></tr><tr><td><b>Utilidad neta</b></td><td>223,921.50</td><td>19.98 %</td></tr></tbody></table></div></div>',
+  pdf:'<div class="resuelto"><h5>Estado de Resultados resuelto</h5><div class="tabenv"><table class="t chica"><tbody><tr><td>Ventas</td><td>850,000.00</td><td>100.00 %</td></tr><tr><td>Costo de ventas</td><td>510,000.00</td><td>60.00 %</td></tr><tr><td><b>Utilidad bruta</b></td><td>340,000.00</td><td>40.00 %</td></tr><tr><td>Gastos administrativos</td><td>95,000.00</td><td>11.18 %</td></tr><tr><td>Gastos de ventas</td><td>70,000.00</td><td>8.24 %</td></tr><tr><td><b>Utilidad operativa</b></td><td>175,000.00</td><td>20.59 %</td></tr><tr><td><b>Utilidad antes de impuesto</b></td><td>170,000.00</td><td>20.00 %</td></tr><tr><td>Impuesto a la renta</td><td>34,062.50</td><td>4.01 %</td></tr><tr><td><b>Utilidad neta</b></td><td>135,937.50</td><td>15.99 %</td></tr></tbody></table></div></div>',
   h:'<p class="sub" style="margin:0 0 6px">Compara tu Excel con estos resultados.</p>'+
     '<div class="fms">'+fm('Utilidad antes de impuesto','Operativa + ingresos − gastos financieros + otros ingresos − otros egresos','Es la base del impuesto')+fm('Impuesto MYPE tributario','10 % hasta 15 UIT y 29.5 % del exceso','UIT: S/ 5,500.00')+'</div>' },
 
 { et:"Práctica Excel", t:"Revisa tu Estado de Resultados (2 de 2)", claves:["er2"], lado:1,
   pdf:'',
   h:'<p class="sub" style="margin:0 0 6px">Impuesto, utilidad neta y rentabilidad neta.</p>'+
-    '<div class="fms">'+fm('Rentabilidad neta','Utilidad neta ÷ ventas × 100','Cuánto de cada S/ 100.00 vendidos queda como utilidad')+fm('Comenta','Bruta 35.14 %, operativa 26.66 % y neta 19.98 %','Después del costo de ventas queda poco más de un tercio')+'</div>' },
+    '<div class="fms">'+fm('Rentabilidad neta','Utilidad neta ÷ ventas × 100','Cuánto de cada S/ 100.00 vendidos queda como utilidad')+fm('Comenta','Bruta 40.00 %, operativa 20.59 % y neta 15.99 %','Del costo de ventas al impuesto, cada partida reduce la utilidad')+'</div>' },
 
 { et:"La AA1", t:"La AA1: tu primera evidencia", pdf:'',
   h:'<div class="logrob"><b>Indicación:</b> Informe grupal del caso <b>Costo de Producción</b>: cómo se evalúa y cuál es su rúbrica.</div>'+
