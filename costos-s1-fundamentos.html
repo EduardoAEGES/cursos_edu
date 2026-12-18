@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="version" content="2026-12-18-p">
+<meta name="version" content="2026-12-18-q">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -1647,20 +1647,24 @@ var D=[
     '<div class="cg"><h4>GASTO</h4><p>Consumo de recursos para actividades operativas que apoyan la producción: <b>administración, ventas y financiamiento</b>.</p><ul><li>Sueldo administrativo</li><li>Alquiler de la oficina</li><li>Depreciación de equipos de cómputo</li><li>Publicidad y comisiones de venta</li></ul></div></div>'+
     '<div class="clave">Los dos se restan de las ventas del período: cambia el <b>lugar donde se consume</b> el recurso.</div>' },
 
-{ et:"Reto", t:"Reto (1 de 2): clasifica los rubros de una fábrica de polos", claves:["r1"],
-  pdf:'<div class="resuelto"><h5>Reto resuelto</h5><div class="tabenv"><table class="t chica"><tbody><tr><td>Tela de algodón</td><td>S/ 410,000</td><td>MPD</td></tr><tr><td>Hilos y botones</td><td>S/ 6,200</td><td>MPI</td></tr><tr><td>Etiquetas y bolsas de empaque</td><td>S/ 4,800</td><td>MPI</td></tr><tr><td>Cortadores de tela (jornal)</td><td>S/ 290,000</td><td>MOD</td></tr><tr><td>Costureras (sueldo)</td><td>S/ 380,000</td><td>MOD</td></tr><tr><td>Supervisor de planta (sueldo)</td><td>S/ 85,000</td><td>MOI</td></tr><tr><td>Seguridad de la fábrica</td><td>S/ 48,000</td><td>OCIF</td></tr></tbody></table></div></div>',
-  h:'<p class="sub" style="margin:0 0 6px">Polos Rayo fabrica polos de algodón. Clasifica cada rubro en su columna del cuadro de costos: <b>MPD, MOD, MPI, MOI, OCIF</b> o <b>gasto</b>.</p>' },
-
-{ et:"Reto", t:"Reto (2 de 2): clasifica los rubros de una fábrica de polos", claves:["r2"],
-  pdf:'<div class="resuelto"><h5>Reto resuelto</h5><div class="tabenv"><table class="t chica"><tbody><tr><td>Alquiler de la fábrica</td><td>S/ 66,000</td><td>OCIF</td></tr><tr><td>Energía de las máquinas de coser</td><td>S/ 31,000</td><td>OCIF</td></tr><tr><td>Depreciación de máquinas de coser</td><td>S/ 19,000</td><td>OCIF</td></tr><tr><td>Alquiler de la oficina</td><td>S/ 24,000</td><td>Gasto</td></tr><tr><td>Sueldo del personal de oficina</td><td>S/ 88,000</td><td>Gasto</td></tr><tr><td>Depreciación de equipos de oficina</td><td>S/ 8,500</td><td>Gasto</td></tr><tr><td>Comisión de los vendedores</td><td>S/ 15,000</td><td>Gasto</td></tr></tbody></table></div></div>',
-  h:'<p class="sub" style="margin:0 0 6px">Polos Rayo fabrica polos de algodón. Clasifica cada rubro en su columna del cuadro de costos: <b>MPD, MOD, MPI, MOI, OCIF</b> o <b>gasto</b>.</p>' },
-
 { et:"Elementos", t:"Elementos del costo de producción", claves:["el"], lado:1,
   pdf:'<div class="resuelto"><h5>Elementos del costo</h5><div class="tabenv"><table class="t chica"><tbody><tr><td><b>MPD</b></td><td>Madera, tela, harina</td></tr><tr><td><b>MOD</b></td><td>Carpintero, costurero, panadero</td></tr><tr><td><b>MPI</b></td><td>Pegamento, hilos</td></tr><tr><td><b>MOI</b></td><td>Supervisor, vigilante</td></tr><tr><td><b>OCIF</b></td><td>Alquiler, energía, depreciación</td></tr></tbody></table></div><p><b>CIF = MPI + MOI + OCIF</b></p></div>',
   h:'<div class="arbol"><div class="raiz">Costo de producción</div>'+
     '<div class="ram"><div class="dir"><b>MPD</b><span>Materia prima directa</span><i>Directo</i></div><div class="dir"><b>MOD</b><span>Mano de obra directa</span><i>Directo</i></div><div class="ind"><b>CIF</b><span>Costos indirectos de fabricación</span><i>Indirecto</i></div></div>'+
     '<div class="sub3"><div><b>MPI</b> Materia prima indirecta</div><div><b>MOI</b> Mano de obra indirecta</div><div><b>OCIF</b> Otros costos indirectos</div></div></div>'+
     '<div class="form" style="font-size:clamp(20px,2.4vw,26px)">CIF = MPI + MOI + OCIF</div>' },
+
+{ et:"Definiciones", t:"Definiciones con su fuente", pdf:'',
+  h:'<div class="dfs"><div class="dfc"><b>Costo primo</b><p>Suma de los costos directos de la producción: materiales directos y mano de obra directa.</p><small>(Horngren, Datar y Rajan, <i>Contabilidad de costos: un enfoque gerencial</i>)</small></div><div class="dfc"><b>Costo de conversión</b><p>Costo de transformar los materiales directos en producto terminado: mano de obra directa más costos indirectos de fabricación.</p><small>(Horngren, Datar y Rajan, <i>Contabilidad de costos: un enfoque gerencial</i>)</small></div><div class="dfc"><b>Costos indirectos de fabricación (CIF)</b><p>Costos de producción que no se pueden rastrear directamente al producto: materiales indirectos, mano de obra indirecta y otros costos de la planta.</p><small>(Horngren, Datar y Rajan, <i>Contabilidad de costos: un enfoque gerencial</i>)</small></div><div class="dfc"><b>Costo de fabricación</b><p>Total de materiales directos, mano de obra directa y CIF consumidos en la producción del período.</p><small>(Horngren, Datar y Rajan, <i>Contabilidad de costos: un enfoque gerencial</i>)</small></div></div>'+
+    '<div class="clave"><b>Referencia:</b> Horngren, C. T., Datar, S. M. y Rajan, M. V. <i>Contabilidad de costos: un enfoque gerencial</i>. Pearson Educación. Definiciones adaptadas; para tu informe, cita textual del libro con página.</div>' },
+
+{ et:"Reto", t:"Reto (1 de 2): clasifica en MPD, MOD, MPI, MOI y OCIF", claves:["r1"],
+  pdf:'<div class="resuelto"><h5>Reto resuelto</h5><div class="tabenv"><table class="t chica"><tbody><tr><td>Tela de algodón</td><td>S/ 410,000</td><td>MPD</td></tr><tr><td>Hilos y botones</td><td>S/ 6,200</td><td>MPI</td></tr><tr><td>Etiquetas y bolsas de empaque</td><td>S/ 4,800</td><td>MPI</td></tr><tr><td>Cortadores de tela (jornal)</td><td>S/ 290,000</td><td>MOD</td></tr><tr><td>Costureras (sueldo)</td><td>S/ 380,000</td><td>MOD</td></tr><tr><td>Supervisor de planta (sueldo)</td><td>S/ 85,000</td><td>MOI</td></tr><tr><td>Seguridad de la fábrica</td><td>S/ 48,000</td><td>OCIF</td></tr></tbody></table></div></div>',
+  h:'<p class="sub" style="margin:0 0 6px">Polos Rayo fabrica polos de algodón. Clasifica cada rubro en su columna del cuadro de costos: <b>MPD, MOD, MPI, MOI, OCIF</b> o <b>gasto</b>.</p>' },
+
+{ et:"Reto", t:"Reto (2 de 2): clasifica en MPD, MOD, MPI, MOI y OCIF", claves:["r2"],
+  pdf:'<div class="resuelto"><h5>Reto resuelto</h5><div class="tabenv"><table class="t chica"><tbody><tr><td>Alquiler de la fábrica</td><td>S/ 66,000</td><td>OCIF</td></tr><tr><td>Energía de las máquinas de coser</td><td>S/ 31,000</td><td>OCIF</td></tr><tr><td>Depreciación de máquinas de coser</td><td>S/ 19,000</td><td>OCIF</td></tr><tr><td>Alquiler de la oficina</td><td>S/ 24,000</td><td>Gasto</td></tr><tr><td>Sueldo del personal de oficina</td><td>S/ 88,000</td><td>Gasto</td></tr><tr><td>Depreciación de equipos de oficina</td><td>S/ 8,500</td><td>Gasto</td></tr><tr><td>Comisión de los vendedores</td><td>S/ 15,000</td><td>Gasto</td></tr></tbody></table></div></div>',
+  h:'<p class="sub" style="margin:0 0 6px">Polos Rayo fabrica polos de algodón. Clasifica cada rubro en su columna del cuadro de costos: <b>MPD, MOD, MPI, MOI, OCIF</b> o <b>gasto</b>.</p>' },
 
 { et:"Práctica", t:"Práctica: CHIP S.A., galletas", claves:["p0"],
   pdf:'<div class="resuelto"><h5>Práctica resuelta</h5><div class="tabenv"><table class="t chica"><tbody><tr><td>1. Harina integral</td><td>Materia prima</td></tr><tr><td>2. Miel de abeja</td><td>Materia prima</td></tr><tr><td>3. Envases y envolturas</td><td>CIF</td></tr><tr><td>4. Ajonjolí y canela</td><td>CIF</td></tr><tr><td>5. Encargado de mezcla</td><td>Mano de obra</td></tr><tr><td>6. Aceite de soya</td><td>Materia prima</td></tr><tr><td>7. Aceite para máquinas</td><td>CIF</td></tr><tr><td>8. Esencia de vainilla</td><td>CIF</td></tr></tbody></table></div></div>',
@@ -1695,10 +1699,6 @@ var D=[
   h:'<div class="fms">'+fm('Costo primo','MPD + MOD','Los elementos directos de la producción')+fm('Costo de conversión','MOD + CIF','Lo que cuesta transformar la materia prima')+fm('Costo de fabricación','MPD + MOD + CIF','Es el costo de producción')+'</div>'+
     '<div class="form" style="font-size:clamp(19px,2.3vw,25px)">CIF = MPI + MOI + OCIF</div>'+
     '<div class="clave">Los gastos (GA, GV y gasto financiero) <b>no forman parte</b> del costo de fabricación.</div>' },
-
-{ et:"Definiciones", t:"Definiciones con su fuente", pdf:'',
-  h:'<div class="dfs"><div class="dfc"><b>Costo primo</b><p>Suma de los costos directos de la producción: materiales directos y mano de obra directa.</p><small>(Horngren, Datar y Rajan, <i>Contabilidad de costos: un enfoque gerencial</i>)</small></div><div class="dfc"><b>Costo de conversión</b><p>Costo de transformar los materiales directos en producto terminado: mano de obra directa más costos indirectos de fabricación.</p><small>(Horngren, Datar y Rajan, <i>Contabilidad de costos: un enfoque gerencial</i>)</small></div><div class="dfc"><b>Costos indirectos de fabricación (CIF)</b><p>Costos de producción que no se pueden rastrear directamente al producto: materiales indirectos, mano de obra indirecta y otros costos de la planta.</p><small>(Horngren, Datar y Rajan, <i>Contabilidad de costos: un enfoque gerencial</i>)</small></div><div class="dfc"><b>Costo de fabricación</b><p>Total de materiales directos, mano de obra directa y CIF consumidos en la producción del período.</p><small>(Horngren, Datar y Rajan, <i>Contabilidad de costos: un enfoque gerencial</i>)</small></div></div>'+
-    '<div class="clave"><b>Referencia:</b> Horngren, C. T., Datar, S. M. y Rajan, M. V. <i>Contabilidad de costos: un enfoque gerencial</i>. Pearson Educación. Definiciones adaptadas; para tu informe, cita textual del libro con página.</div>' },
 
 { et:"Paso 2", t:"Paso 2: del costo al valor de venta", claves:["s2"], lado:1,
   pdf:'<div class="resuelto"><h5>Paso 2 resuelto</h5><ol class="pasos"><li>Costo de fabricación: <b>S/ 727,000</b></li><li>Costos totales: <b>S/ 830,000</b></li><li>Utilidad (40 %): <b>S/ 290,800</b></li><li>Valor de venta: <b>S/ 1,120,800</b></li></ol></div>',
@@ -1751,12 +1751,13 @@ var D=[
     '<div><b>2</b><span><b>Lee el Anexo 01</b>: el caso Costo de Producción completo.</span></div>'+
     '<div><b>3</b><span><b>Avanza el informe</b>: preguntas 1 y 2, y empieza las definiciones de la pregunta 4 con cita textual del libro.</span></div></div>'+
     '<div class="clave">Las definiciones salen <b>del libro</b>, no de internet ni de IA.</div>' }
+
 ];
 
 /* ================= estado ================= */
 var LS='cyp_s1_fund_v1';
 /* en el mismo orden en que aparecen las diapositivas */
-var CLAVES=['q1','r1','r2','el','p0','p1','p2','s1','f1','s2','a1','ev','ev2','ev3'];
+var CLAVES=['q1','el','r1','r2','p0','p1','p2','s1','f1','s2','a1','ev','ev2','ev3'];
 function vacio(){ var g={ visto:{}, mal:{}, hoja:{} };
                   CLAVES.forEach(function(k){ g[k]={}; }); return g; }
 var G=vacio();
