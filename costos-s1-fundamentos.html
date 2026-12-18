@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="version" content="2026-12-19-a">
+<meta name="version" content="2026-12-19-c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -1587,6 +1587,22 @@ mg:{"tipo":"cal","titulo":"Práctica de márgenes (S/)",
   {"q":"Utilidad en soles con el margen sobre la venta","f":"Valor de venta − costo","d":"1,000.00 − 800.00","e":200,"tol":0.01,"u":"soles","pq":"S/ 200.00 de utilidad."}
  ]},
 
+er:{"tipo":"cal","titulo":"Estado de Resultados de Calzados Paso Firme (S/)",
+ "intro":"Escribe solo el número, con punto decimal y 2 decimales.",
+ "lista":[
+  {"q":"Utilidad bruta","f":"Ventas − costo de ventas","d":"1,120,800.00 − 727,000.00","e":393800,"tol":0.01,"u":"soles","pq":"S/ 393,800.00."},
+  {"q":"Utilidad operativa","f":"Utilidad bruta − GA − GV","d":"393,800.00 − 50,000.00 − 45,000.00","e":298800,"tol":0.01,"u":"soles","pq":"S/ 298,800.00."},
+  {"q":"Utilidad antes de impuesto","f":"Operativa + ingresos fin. − gastos fin. + otros ingresos − otros egresos","d":"298,800.00 + 3,000.00 − 8,000.00 + 5,000.00 − 4,000.00","e":294800,"tol":0.01,"u":"soles","pq":"S/ 294,800.00."}
+ ]},
+
+er2:{"tipo":"cal","titulo":"Estado de Resultados: impuesto, utilidad neta y rentabilidad (S/)",
+ "intro":"Usa tu utilidad antes de impuesto de S/ 294,800.00. Escribe solo el número, con punto decimal y 2 decimales.",
+ "lista":[
+  {"q":"Impuesto a la renta (MYPE tributario, UIT S/ 5,500.00)","f":"15 UIT × 10 % + exceso × 29.5 %","d":"82,500.00 × 10 % + (294,800.00 − 82,500.00) × 29.5 %","e":70878.5,"tol":0.01,"u":"soles","pq":"8,250.00 + 62,628.50 = S/ 70,878.50."},
+  {"q":"Utilidad neta","f":"Antes de impuesto − impuesto","d":"294,800.00 − 70,878.50","e":223921.5,"tol":0.01,"u":"soles","pq":"S/ 223,921.50."},
+  {"q":"Rentabilidad neta (%, 2 decimales)","f":"Utilidad neta ÷ ventas × 100","d":"223,921.50 ÷ 1,120,800.00 × 100","e":19.98,"tol":0.01,"u":"%","pq":"19.98 %. Por cada S/ 100.00 vendidos quedan S/ 19.98 netos."}
+ ]},
+
 s2:{"tipo":"cal","titulo":"Paso 2: Del costo al valor de venta (Calzados Paso Firme, S/)",
  "intro":"Usa las sumas de tu cuadro. Escribe solo el número.",
  "lista":[
@@ -1680,6 +1696,22 @@ function gColumnas(cols, max){
     x+=cw+gap;
   });
   return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-height:270px" role="img">'+o+'</svg>';
+}
+function gCascada(pasos, max){
+  var W=1000,H=300,base=240,alto=200,n=pasos.length,cw=96,gap=(W-80-n*cw)/(n-1),x=40,nivel=0,o='';
+  o+='<line x1="30" y1="'+base+'" x2="'+(W-30)+'" y2="'+base+'" stroke="#8A93AD" stroke-width="2"/>';
+  pasos.forEach(function(q,i){
+    var v=q[1], desde, hasta, col, txt;
+    if(q[2]==='t'){ desde=0; hasta=v; nivel=v; col=GA; txt=v.toLocaleString('es-PE',{minimumFractionDigits:2}); }
+    else if(q[2]==='n'){ desde=nivel-v; hasta=nivel; nivel-=v; col=GB; txt='−'+v.toLocaleString('es-PE',{minimumFractionDigits:2}); }
+    else { desde=nivel; hasta=nivel+v; nivel+=v; col=GC; txt='+'+v.toLocaleString('es-PE',{minimumFractionDigits:2}); }
+    var y1=base-hasta/max*alto, h=Math.max((hasta-desde)/max*alto,3);
+    o+='<rect x="'+x+'" y="'+y1+'" width="'+cw+'" height="'+h+'" fill="'+col+'" rx="4"/>';
+    o+='<text x="'+(x+cw/2)+'" y="'+(y1-8)+'" text-anchor="middle" font-size="17" font-weight="800" fill="'+(q[2]==='t'?'#071767':col)+'">'+txt+'</text>';
+    var lab=q[0].split(' '); lab.forEach(function(w,k){ o+='<text x="'+(x+cw/2)+'" y="'+(base+24+k*20)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#071767">'+w+'</text>'; });
+    x+=cw+gap;
+  });
+  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-height:300px" role="img">'+o+'</svg>';
 }
 function fm(t,s,c){ return '<div class="fmc"><div class="fh">'+t+'</div><div class="fb">'+s+'</div><div class="fp">'+c+'</div></div>'; }
 function ent(t,l){ return '<div class="entc"><div class="eh">'+t+'</div><ul>'+l.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul></div>'; }
@@ -1776,6 +1808,46 @@ var D=[
     '<a class="o-btn o-btn-secondary" href="costos-s1-caso-calzados-paso-firme.xlsx" download>&#11015; Descargar el Excel</a></div>'+
     '<div class="clave">Haz una copia del Excel y trabaja en tu copia: en el <b>Paso 1</b> armas el cuadro de costos y gastos y en el <b>Paso 2</b> calculas el valor de venta.</div>' },
 
+{ et:"Estado de Resultados", t:"El Estado de Resultados", pdf:'<div class="resuelto"><h5>Estado de Resultados</h5><div class="tabenv"><table class="t chica"><tbody><tr><td>Ventas − costo de ventas</td><td>Utilidad bruta</td></tr><tr><td>− gastos administrativos − gastos de ventas</td><td>Utilidad operativa</td></tr><tr><td>± ingresos y gastos financieros, otros ingresos y egresos</td><td>Utilidad antes de impuesto</td></tr><tr><td>− impuesto a la renta</td><td>Utilidad neta</td></tr></tbody></table></div></div>',
+  h:'<p class="sub" style="margin:0 0 6px">Muestra cuánto ganó o perdió la empresa en un período: parte de las <b>ventas</b> y va restando costos y gastos hasta llegar a la <b>utilidad neta</b>.</p>'+
+    gTit('Ejemplo (S/): ventas 100,000.00 y costo de ventas 60,000.00')+
+    gCascada([['Ventas',100000,'t'],['Costo ventas',60000,'n'],['Utilidad bruta',40000,'t'],['Gastos',16000,'n'],['Utilidad operativa',24000,'t'],['Otros netos',-1000,'n'],['Antes impuesto',23000,'t'],['Impuesto',2300,'n'],['Utilidad neta',20700,'t']].map(function(q){ return q[1]<0 ? [q[0],-q[1],'n'] : q; }),100000)+
+    '<div class="clave"><b>Cuatro utilidades:</b> bruta = ventas − costo de ventas; operativa = bruta − gastos administrativos − gastos de ventas; antes de impuesto = operativa ± partidas financieras y otras; neta = antes de impuesto − impuesto a la renta.</div>' },
+
+{ et:"Estado de Resultados", t:"Análisis vertical y rentabilidad", pdf:'<div class="resuelto"><h5>Rentabilidad</h5><div class="tabenv"><table class="t chica"><tbody><tr><td>Bruta</td><td>Utilidad bruta ÷ ventas × 100</td></tr><tr><td>Operativa</td><td>Utilidad operativa ÷ ventas × 100</td></tr><tr><td>Neta</td><td>Utilidad neta ÷ ventas × 100</td></tr></tbody></table></div></div>',
+  h:'<p class="sub" style="margin:0 0 6px"><b>Análisis vertical:</b> cada partida se divide entre las ventas, que valen el 100 %. Así se ve cuánto de cada S/ 100.00 vendidos queda como utilidad.</p>'+
+    '<div class="fms">'+fm('Rentabilidad bruta','Utilidad bruta ÷ ventas × 100','Cuánto deja la venta después del costo')+fm('Rentabilidad operativa','Utilidad operativa ÷ ventas × 100','Después de los gastos de administración y ventas')+fm('Rentabilidad neta','Utilidad neta ÷ ventas × 100','Lo que finalmente queda para la empresa')+'</div>'+
+    gTit('Ejemplo con ventas de S/ 100,000.00')+gBarras([['Ventas',[[100,GA,'100.00 %']],'S/ 100,000.00'],['Rentab. bruta',[[40,GB,'40.00 %']],'S/ 40,000.00'],['Rentab. operativa',[[24,GB,'24.00 %']],'S/ 24,000.00'],['Rentab. neta',[[20.7,GC,'20.70 %']],'S/ 20,700.00']],100)+
+    '<div class="clave"><b>Comenta así:</b> «Por cada S/ 100.00 vendidos, la empresa gana S/ 20.70 netos; lo que más pesa en el resultado es el costo de ventas.»</div>' },
+
+{ et:"Estado de Resultados", t:"Impuesto a la renta: régimen MYPE tributario", pdf:'<div class="resuelto"><h5>Impuesto MYPE tributario</h5><ol class="pasos"><li>Hasta 15 UIT (S/ 82,500.00): <b>10 %</b></li><li>Sobre el exceso: <b>29.5 %</b></li></ol></div>',
+  h:'<p class="sub" style="margin:0 0 6px">El impuesto se calcula sobre la <b>utilidad antes de impuesto</b>, en dos tramos. UIT: S/ 5,500.00, por lo que 15 UIT son S/ 82,500.00.</p>'+
+    '<div class="fms">'+fm('Hasta 15 UIT','10 % de la utilidad','Primeros S/ 82,500.00')+fm('Más de 15 UIT','29.5 % del exceso','Lo que pasa de S/ 82,500.00')+'</div>'+
+    gTit('Ejemplo: utilidad antes de impuesto de S/ 120,000.00')+gBarras([['Impuesto',[[82500,GA,'10 %: 8,250.00'],[37500,GB,'29.5 %: 11,062.50']],'S/ 19,312.50']],150000)+
+    '<div class="clave"><b>Cálculo:</b> 82,500.00 × 10 % = 8,250.00 y (120,000.00 − 82,500.00) × 29.5 % = 11,062.50. Impuesto total: S/ 19,312.50.</div>' },
+
+{ et:"Práctica Excel", t:"Práctica en Excel: Estado de Resultados de Calzados Paso Firme", pdf:'',
+  h:'<p class="sub" style="margin:0 0 8px">En la hoja <b>Estado de Resultados</b> del mismo Excel, elabora el estado, calcula el análisis vertical e indica la rentabilidad bruta, operativa y neta.</p>'+
+    '<div class="tabenv"><table class="t cas"><thead><tr><th>Partida</th><th>De dónde sale</th><th>Importe (S/)</th></tr></thead><tbody>'+
+    '<tr><td>Ventas</td><td>Valor de venta del caso</td><td class="num">1,120,800.00</td></tr>'+
+    '<tr><td>Costo de ventas</td><td>Costo de fabricación</td><td class="num">727,000.00</td></tr>'+
+    '<tr><td>Gastos administrativos y de ventas</td><td>Tu cuadro del caso</td><td class="num">50,000.00 y 45,000.00</td></tr>'+
+    '<tr><td>Ingresos y gastos financieros</td><td>Dato adicional y tu cuadro</td><td class="num">3,000.00 y 8,000.00</td></tr>'+
+    '<tr><td>Otros ingresos y otros egresos</td><td>Dato adicional</td><td class="num">5,000.00 y 4,000.00</td></tr></tbody></table></div>'+
+    '<div class="xlb"><a class="o-btn o-btn-primary" href="https://docs.google.com/spreadsheets/d/14o2VUAbwblnODbwj0LXTaBpkm4Y3qp3wHm7qyASThjU/edit?usp=sharing" target="_blank" rel="noopener">&#128196; Abrir el Excel del caso</a>'+
+    '<a class="o-btn o-btn-secondary" href="costos-s1-caso-calzados-paso-firme.xlsx" download>&#11015; Descargar el Excel</a></div>'+
+    '<div class="clave">Usa fórmulas, escribe los importes con punto decimal y 2 decimales, y comenta tus resultados.</div>' },
+
+{ et:"Práctica Excel", t:"Revisa tu Estado de Resultados (1 de 2)", claves:["er"], lado:1,
+  pdf:'<div class="resuelto"><h5>Estado de Resultados resuelto</h5><div class="tabenv"><table class="t chica"><tbody><tr><td>Ventas</td><td>1,120,800.00</td><td>100.00 %</td></tr><tr><td>Costo de ventas</td><td>727,000.00</td><td>64.86 %</td></tr><tr><td><b>Utilidad bruta</b></td><td>393,800.00</td><td>35.14 %</td></tr><tr><td>Gastos administrativos</td><td>50,000.00</td><td>4.46 %</td></tr><tr><td>Gastos de ventas</td><td>45,000.00</td><td>4.01 %</td></tr><tr><td><b>Utilidad operativa</b></td><td>298,800.00</td><td>26.66 %</td></tr><tr><td><b>Utilidad antes de impuesto</b></td><td>294,800.00</td><td>26.30 %</td></tr><tr><td>Impuesto a la renta</td><td>70,878.50</td><td>6.32 %</td></tr><tr><td><b>Utilidad neta</b></td><td>223,921.50</td><td>19.98 %</td></tr></tbody></table></div></div>',
+  h:'<p class="sub" style="margin:0 0 6px">Compara tu Excel con estos resultados.</p>'+
+    '<div class="fms">'+fm('Utilidad antes de impuesto','Operativa + ingresos − gastos financieros + otros ingresos − otros egresos','Es la base del impuesto')+fm('Impuesto MYPE tributario','10 % hasta 15 UIT y 29.5 % del exceso','UIT: S/ 5,500.00')+'</div>' },
+
+{ et:"Práctica Excel", t:"Revisa tu Estado de Resultados (2 de 2)", claves:["er2"], lado:1,
+  pdf:'',
+  h:'<p class="sub" style="margin:0 0 6px">Impuesto, utilidad neta y rentabilidad neta.</p>'+
+    '<div class="fms">'+fm('Rentabilidad neta','Utilidad neta ÷ ventas × 100','Cuánto de cada S/ 100.00 vendidos queda como utilidad')+fm('Comenta','Bruta 35.14 %, operativa 26.66 % y neta 19.98 %','Después del costo de ventas queda poco más de un tercio')+'</div>' },
+
 { et:"La AA1", t:"La AA1: tu primera evidencia", pdf:'',
   h:'<div class="logrob"><b>Indicación:</b> Informe grupal del caso <b>Costo de Producción</b>: cómo se evalúa y cuál es su rúbrica.</div>'+
     gm(P.idea,'Ahora sí','Recién ahora explicamos la AA1, porque ya practicaste buena parte del trabajo.') },
@@ -1813,7 +1885,7 @@ var D=[
 /* ================= estado ================= */
 var LS='cyp_s1_fund_v1';
 /* en el mismo orden en que aparecen las diapositivas */
-var CLAVES=['q1','el','r1','r2','p0','p1','p2','mg','ev','ev2','ev3'];
+var CLAVES=['q1','el','r1','r2','p0','p1','p2','mg','er','er2','ev','ev2','ev3'];
 function vacio(){ var g={ visto:{}, mal:{}, hoja:{} };
                   CLAVES.forEach(function(k){ g[k]={}; }); return g; }
 var G=vacio();
